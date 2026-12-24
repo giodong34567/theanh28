@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mảng 1 chiều | CodeViet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<!-- File này được sinh tự động từ content/c/c-mang-1-chieu.md. Sửa file .md rồi chạy: python3 tools/build.py -->
+<body data-course="c" data-slug="c-mang-1-chieu">
+  <header class="header">
+    <button class="icon-btn menu-btn" id="menu-btn" aria-label="Menu">☰</button>
+    <a class="logo" href="../index.html">Code<span>Viet</span></a>
+    <nav class="nav" id="nav"></nav>
+    <div class="header-right">
+      <input class="search" id="search" placeholder="Tìm bài học... (Enter)" />
+      <button class="icon-btn" id="theme-btn" aria-label="Đổi giao diện">Nền tối</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="article">
+      <div class="breadcrumb" id="breadcrumb"></div>
+      <h1>Mảng 1 chiều</h1>
+      <div class="meta"><span>3 phút đọc</span><span>24/12/2026</span></div>
+<p><b>Mảng</b> là tập hợp nhiều phần tử <b>cùng kiểu</b>, nằm liên tiếp trong bộ nhớ và truy cập qua <b>chỉ số</b>. Thay vì khai báo 100 biến, ta dùng một mảng 100 phần tử.</p>
+      <div class="toc-inline" id="toc-inline"></div>
+<h2>1. Khai báo mảng</h2>
+<pre><code class="language-c">int a[5];                       // 5 số nguyên, giá trị rác
+int b[5] = {1, 2, 3, 4, 5};     // khởi tạo đầy đủ
+int c[5] = {1, 2};              // các phần tử còn lại = 0
+int d[] = {7, 8, 9};            // tự tính kích thước = 3
+int e[100] = {0};               // tất cả bằng 0</code></pre>
+<p>Chỉ số bắt đầu từ <b>0</b>: mảng n phần tử có chỉ số từ <code>0</code> đến <code>n - 1</code>.</p>
+<h2>2. Nhập và xuất mảng</h2>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    int n, a[100];
+    scanf(&quot;%d&quot;, &amp;n);
+    for (int i = 0; i &lt; n; i++) {
+        scanf(&quot;%d&quot;, &amp;a[i]);
+    }
+    for (int i = 0; i &lt; n; i++) {
+        printf(&quot;a[%d] = %d\n&quot;, i, a[i]);
+    }
+    return 0;
+}</code></pre>
+<div class="output input"><div class="output-label">INPUT</div><pre>4
+10 20 30 40</pre></div>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>a[0] = 10
+a[1] = 20
+a[2] = 30
+a[3] = 40</pre></div>
+<div class="callout warn"><div class="callout-title">Truy cập ngoài mảng</div><p>C <b>không</b> kiểm tra chỉ số. Truy cập <code>a[n]</code> hoặc <code>a[-1]</code> vẫn biên dịch được nhưng đọc/ghi vào vùng nhớ khác, gây kết quả sai hoặc crash. Đây là một trong những lỗi nguy hiểm nhất trong C.</p></div>
+<h2>3. Các thao tác cơ bản</h2>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    int a[] = {5, -2, 9, 0, 7, 3};
+    int n = sizeof(a) / sizeof(a[0]);    // số phần tử
+    int tong = 0, max = a[0], min = a[0], viTriMax = 0;
+    for (int i = 0; i &lt; n; i++) {
+        tong += a[i];
+        if (a[i] &gt; max) { max = a[i]; viTriMax = i; }
+        if (a[i] &lt; min) min = a[i];
+    }
+    printf(&quot;n = %d\n&quot;, n);
+    printf(&quot;Tong = %d\n&quot;, tong);
+    printf(&quot;Max = %d tai vi tri %d\n&quot;, max, viTriMax);
+    printf(&quot;Min = %d\n&quot;, min);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>n = 6
+Tong = 22
+Max = 9 tai vi tri 2
+Min = -2</pre></div>
+<h2>4. Truyền mảng vào hàm</h2>
+<p>Khi truyền mảng vào hàm, C truyền <b>địa chỉ</b> của mảng, nên hàm <b>có thể thay đổi</b> phần tử của mảng gốc. Cần truyền thêm số phần tử.</p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+void nhanDoi(int a[], int n) {
+    for (int i = 0; i &lt; n; i++) a[i] *= 2;
+}
+
+void inMang(int a[], int n) {
+    for (int i = 0; i &lt; n; i++) printf(&quot;%d &quot;, a[i]);
+    printf(&quot;\n&quot;);
+}
+
+int main() {
+    int a[] = {1, 2, 3, 4};
+    nhanDoi(a, 4);
+    inMang(a, 4);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>2 4 6 8</pre></div>
+<h2>5. Bài tập</h2>
+<div class="exercise"><b>Bài 1: Nhập mảng n số nguyên, in ra các số chẵn theo thứ tự ngược lại.</b><details><summary>Xem lời giải</summary><pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    int n, a[100];
+    scanf(&quot;%d&quot;, &amp;n);
+    for (int i = 0; i &lt; n; i++) scanf(&quot;%d&quot;, &amp;a[i]);
+    for (int i = n - 1; i &gt;= 0; i--)
+        if (a[i] % 2 == 0) printf(&quot;%d &quot;, a[i]);
+    printf(&quot;\n&quot;);
+    return 0;
+}</code></pre>
+<div class="output input"><div class="output-label">INPUT</div><pre>6
+1 4 7 8 10 3</pre></div>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>10 8 4</pre></div></details></div>
+      <nav class="pager" id="pager"></nav>
+    </main>
+
+    <aside class="toc" id="toc"></aside>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="../assets/lessons.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

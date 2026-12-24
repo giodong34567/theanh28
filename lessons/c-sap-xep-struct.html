@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sắp xếp mảng cấu trúc | CodeViet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<!-- File này được sinh tự động từ content/c/c-sap-xep-struct.md. Sửa file .md rồi chạy: python3 tools/build.py -->
+<body data-course="c" data-slug="c-sap-xep-struct">
+  <header class="header">
+    <button class="icon-btn menu-btn" id="menu-btn" aria-label="Menu">☰</button>
+    <a class="logo" href="../index.html">Code<span>Viet</span></a>
+    <nav class="nav" id="nav"></nav>
+    <div class="header-right">
+      <input class="search" id="search" placeholder="Tìm bài học... (Enter)" />
+      <button class="icon-btn" id="theme-btn" aria-label="Đổi giao diện">Nền tối</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="article">
+      <div class="breadcrumb" id="breadcrumb"></div>
+      <h1>Sắp xếp mảng cấu trúc</h1>
+      <div class="meta"><span>3 phút đọc</span><span>24/12/2026</span></div>
+<p>Sắp xếp danh sách theo một hoặc nhiều tiêu chí (điểm giảm dần, tên tăng dần…) là yêu cầu rất phổ biến. Cách gọn nhất là dùng <a href="c-qsort.html">qsort</a> với hàm so sánh cho struct.</p>
+      <div class="toc-inline" id="toc-inline"></div>
+<h2>1. Sắp xếp theo một tiêu chí</h2>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+typedef struct {
+    char ten[30];
+    double diem;
+} SinhVien;
+
+int theoDiemGiam(const void *a, const void *b) {
+    const SinhVien *x = a, *y = b;
+    if (x-&gt;diem &gt; y-&gt;diem) return -1;
+    if (x-&gt;diem &lt; y-&gt;diem) return 1;
+    return 0;
+}
+
+int main() {
+    SinhVien ds[] = {{&quot;An&quot;, 7.5}, {&quot;Binh&quot;, 9.0}, {&quot;Chi&quot;, 6.0}, {&quot;Dung&quot;, 8.25}};
+    int n = 4;
+    qsort(ds, n, sizeof(SinhVien), theoDiemGiam);
+    for (int i = 0; i &lt; n; i++) printf(&quot;%d. %s %.2f\n&quot;, i + 1, ds[i].ten, ds[i].diem);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>1. Binh 9.00
+2. Dung 8.25
+3. An 7.50
+4. Chi 6.00</pre></div>
+<div class="callout warn"><div class="callout-title">Không trả về hiệu số thực</div><p><code>return x-&gt;diem - y-&gt;diem;</code> là sai, vì hàm so sánh trả về <code>int</code> nên hiệu như 0.5 sẽ bị cắt thành 0. Hãy so sánh rồi trả về -1, 0, 1 như trên.</p></div>
+<h2>2. Sắp xếp nhiều tiêu chí</h2>
+<p>Điểm giảm dần, nếu bằng điểm thì tên tăng dần theo từ điển:</p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;string.h&gt;
+
+typedef struct {
+    char ten[30];
+    int diem;
+} SinhVien;
+
+int cmp(const void *a, const void *b) {
+    const SinhVien *x = a, *y = b;
+    if (x-&gt;diem != y-&gt;diem) return y-&gt;diem - x-&gt;diem;   // điểm giảm
+    return strcmp(x-&gt;ten, y-&gt;ten);                      // tên tăng
+}
+
+int main() {
+    SinhVien ds[] = {{&quot;Minh&quot;, 8}, {&quot;Anh&quot;, 9}, {&quot;Hoa&quot;, 8}, {&quot;Binh&quot;, 9}, {&quot;Dat&quot;, 7}};
+    int n = 5;
+    qsort(ds, n, sizeof(SinhVien), cmp);
+    for (int i = 0; i &lt; n; i++) printf(&quot;%s %d\n&quot;, ds[i].ten, ds[i].diem);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>Anh 9
+Binh 9
+Hoa 8
+Minh 8
+Dat 7</pre></div>
+<h2>3. Tự cài đặt sắp xếp</h2>
+<p>Nếu không dùng <code>qsort</code>, có thể dùng sắp xếp chọn và <b>đổi chỗ cả struct</b>:</p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+typedef struct {
+    char ten[30];
+    int tuoi;
+} Nguoi;
+
+int main() {
+    Nguoi ds[] = {{&quot;An&quot;, 25}, {&quot;Binh&quot;, 19}, {&quot;Chi&quot;, 31}, {&quot;Dung&quot;, 22}};
+    int n = 4;
+    for (int i = 0; i &lt; n - 1; i++)
+        for (int j = i + 1; j &lt; n; j++)
+            if (ds[j].tuoi &lt; ds[i].tuoi) {
+                Nguoi t = ds[i];
+                ds[i] = ds[j];
+                ds[j] = t;
+            }
+    for (int i = 0; i &lt; n; i++) printf(&quot;%s %d\n&quot;, ds[i].ten, ds[i].tuoi);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>Binh 19
+Dung 22
+An 25
+Chi 31</pre></div>
+<h2>4. Bài tập</h2>
+<div class="exercise"><b>Bài 1: Sắp xếp danh sách sản phẩm theo giá tăng dần, nếu cùng giá thì theo tên giảm dần.</b><details><summary>Xem lời giải</summary><pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;string.h&gt;
+
+typedef struct { char ten[30]; int gia; } SanPham;
+
+int cmp(const void *a, const void *b) {
+    const SanPham *x = a, *y = b;
+    if (x-&gt;gia != y-&gt;gia) return (x-&gt;gia &gt; y-&gt;gia) - (x-&gt;gia &lt; y-&gt;gia);
+    return strcmp(y-&gt;ten, x-&gt;ten);
+}
+
+int main() {
+    SanPham ds[] = {{&quot;Vo&quot;, 12000}, {&quot;But&quot;, 5000}, {&quot;Tay&quot;, 5000}, {&quot;Thuoc&quot;, 8000}};
+    qsort(ds, 4, sizeof(SanPham), cmp);
+    for (int i = 0; i &lt; 4; i++) printf(&quot;%s %d\n&quot;, ds[i].ten, ds[i].gia);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>Tay 5000
+But 5000
+Thuoc 8000
+Vo 12000</pre></div></details></div>
+      <nav class="pager" id="pager"></nav>
+    </main>
+
+    <aside class="toc" id="toc"></aside>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="../assets/lessons.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

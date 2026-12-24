@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bài tập nhập xuất | CodeViet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<!-- File này được sinh tự động từ content/c/c-bai-tap-nhap-xuat.md. Sửa file .md rồi chạy: python3 tools/build.py -->
+<body data-course="c" data-slug="c-bai-tap-nhap-xuat">
+  <header class="header">
+    <button class="icon-btn menu-btn" id="menu-btn" aria-label="Menu">☰</button>
+    <a class="logo" href="../index.html">Code<span>Viet</span></a>
+    <nav class="nav" id="nav"></nav>
+    <div class="header-right">
+      <input class="search" id="search" placeholder="Tìm bài học... (Enter)" />
+      <button class="icon-btn" id="theme-btn" aria-label="Đổi giao diện">Nền tối</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="article">
+      <div class="breadcrumb" id="breadcrumb"></div>
+      <h1>Bài tập nhập xuất</h1>
+      <div class="meta"><span>5 phút đọc</span><span>24/12/2026</span></div>
+<p>10 bài tập cơ bản để luyện <code>printf</code> và <code>scanf</code>. Mỗi bài đều có <b>ví dụ</b>, <b>gợi ý</b> và <b>lời giải</b>.</p>
+<p>Cách làm hiệu quả: đọc đề, tự viết code, chạy thử với ví dụ. Nếu bí thì mở <b>Gợi ý</b> trước, chỉ xem <b>Lời giải</b> sau khi đã tự làm xong hoặc đã cố gắng hết sức.</p>
+      <div class="toc-inline" id="toc-inline"></div>
+<h2>Bài tập</h2>
+<div class="exercise"><b>Bài 1: In lại số vừa nhập</b><p>Nhập một số nguyên n. In ra màn hình theo mẫu.</p>
+<div class="output input"><div class="output-label">INPUT</div><pre>5</pre></div>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>Ban vua nhap so 5</pre></div>
+<details><summary>Gợi ý</summary><p>Dùng <code>scanf(&quot;%d&quot;, &amp;n);</code> để nhập, rồi <code>printf</code> với đặc tả <code>%d</code> để in n. Đừng quên dấu <code>&amp;</code> trước tên biến khi <code>scanf</code>.</p></details>
+<details><summary>Xem lời giải</summary><pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    int n;
+    scanf(&quot;%d&quot;, &amp;n);
+    printf(&quot;Ban vua nhap so %d\n&quot;, n);
+    return 0;
+}</code></pre></details></div>
+<div class="exercise"><b>Bài 2: Tổng hai số</b><p>Nhập hai số nguyên a và b. In ra tổng của chúng.</p>
+<div class="output input"><div class="output-label">INPUT</div><pre>3 4</pre></div>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>7</pre></div>
+<details><summary>Gợi ý</summary><p>Một lệnh <code>scanf</code> có thể đọc hai số: <code>scanf(&quot;%d %d&quot;, &amp;a, &amp;b);</code>. Sau đó in <code>a + b</code>.</p></details>
+<details><summary>Xem lời giải</summary><pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    int a, b;
+    scanf(&quot;%d %d&quot;, &amp;a, &amp;b);
+    printf(&quot;%d\n&quot;, a + b);
+    return 0;
+}</code></pre></details></div>
+<div class="exercise"><b>Bài 3: Tổng, hiệu, tích</b><p>Nhập hai số nguyên a và b. In ra tổng, hiệu và tích, mỗi kết quả một dòng.</p>
+<div class="output input"><div class="output-label">INPUT</div><pre>10 3</pre></div>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>Tong = 13
+Hieu = 7
+Tich = 30</pre></div>
+<details><summary>Gợi ý</summary><p>Dùng ba lệnh <code>printf</code>, mỗi lệnh kết thúc bằng <code>\n</code> để xuống dòng.</p></details>
+<details><summary>Xem lời giải</summary><pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    int a, b;
+    scanf(&quot;%d %d&quot;, &amp;a, &amp;b);
+    printf(&quot;Tong = %d\n&quot;, a + b);
+    printf(&quot;Hieu = %d\n&quot;, a - b);
+    printf(&quot;Tich = %d\n&quot;, a * b);
+    return 0;
+}</code></pre></details></div>
+<div class="exercise"><b>Bài 4: Hình vuông</b><p>Nhập độ dài cạnh hình vuông (số nguyên). In ra chu vi và diện tích.</p>
+<div class="output input"><div class="output-label">INPUT</div><pre>5</pre></div>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>Chu vi: 20
+Dien tich: 25</pre></div>
+<details><summary>Gợi ý</summary><p>Chu vi hình vuông = cạnh × 4. Diện tích = cạnh × cạnh.</p></details>
+<details><summary>Xem lời giải</summary><pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    int a;
+    scanf(&quot;%d&quot;, &amp;a);
+    printf(&quot;Chu vi: %d\n&quot;, a * 4);
+    printf(&quot;Dien tich: %d\n&quot;, a * a);
+    return 0;
+}</code></pre></details></div>
+<div class="exercise"><b>Bài 5: Diện tích hình chữ nhật</b><p>Nhập chiều dài và chiều rộng hình chữ nhật (có thể là số thực). In ra diện tích, lấy 2 chữ số sau dấu phẩy.</p>
+<div class="output input"><div class="output-label">INPUT</div><pre>4.5 2</pre></div>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>9.00</pre></div>
+<details><summary>Gợi ý</summary><p>Số thực dùng kiểu <code>double</code>. Khi nhập dùng <code>%lf</code>, khi in dùng <code>%.2f</code> để lấy 2 chữ số sau dấu phẩy.</p></details>
+<details><summary>Xem lời giải</summary><pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    double dai, rong;
+    scanf(&quot;%lf %lf&quot;, &amp;dai, &amp;rong);
+    printf(&quot;%.2f\n&quot;, dai * rong);
+    return 0;
+}</code></pre></details></div>
+<div class="exercise"><b>Bài 6: Bình phương và lập phương</b><p>Nhập số nguyên n. In ra bình phương (n × n) và lập phương (n × n × n) của n.</p>
+<div class="output input"><div class="output-label">INPUT</div><pre>3</pre></div>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>3 binh phuong = 9
+3 lap phuong = 27</pre></div>
+<details><summary>Gợi ý</summary><p>Một lệnh <code>printf</code> có thể in nhiều giá trị: <code>printf(&quot;%d binh phuong = %d\n&quot;, n, n * n);</code></p></details>
+<details><summary>Xem lời giải</summary><pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    int n;
+    scanf(&quot;%d&quot;, &amp;n);
+    printf(&quot;%d binh phuong = %d\n&quot;, n, n * n);
+    printf(&quot;%d lap phuong = %d\n&quot;, n, n * n * n);
+    return 0;
+}</code></pre></details></div>
+<div class="exercise"><b>Bài 7: Tính tuổi</b><p>Nhập năm sinh của bạn. In ra số tuổi của bạn vào năm 2026.</p>
+<div class="output input"><div class="output-label">INPUT</div><pre>2010</pre></div>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>Nam 2026 ban 16 tuoi</pre></div>
+<details><summary>Gợi ý</summary><p>Tuổi = 2026 - năm sinh.</p></details>
+<details><summary>Xem lời giải</summary><pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    int namSinh;
+    scanf(&quot;%d&quot;, &amp;namSinh);
+    printf(&quot;Nam 2026 ban %d tuoi\n&quot;, 2026 - namSinh);
+    return 0;
+}</code></pre></details></div>
+<div class="exercise"><b>Bài 8: Điểm trung bình</b><p>Nhập điểm 3 môn Toán, Văn, Anh (số thực). In ra điểm trung bình, lấy 1 chữ số sau dấu phẩy.</p>
+<div class="output input"><div class="output-label">INPUT</div><pre>8 7.5 9</pre></div>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>Diem trung binh: 8.2</pre></div>
+<details><summary>Gợi ý</summary><p>Điểm trung bình = (Toán + Văn + Anh) / 3. Nhớ đặt phép cộng trong dấu ngoặc, và in bằng <code>%.1f</code>.</p></details>
+<details><summary>Xem lời giải</summary><pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    double toan, van, anh;
+    scanf(&quot;%lf %lf %lf&quot;, &amp;toan, &amp;van, &amp;anh);
+    printf(&quot;Diem trung binh: %.1f\n&quot;, (toan + van + anh) / 3);
+    return 0;
+}</code></pre>
+<div class="callout warn"><div class="callout-title">Lỗi hay gặp</div><p>Viết <code>toan + van + anh / 3</code> (thiếu ngoặc) thì máy chỉ chia điểm Anh cho 3, vì phép chia được làm trước phép cộng.</p></div></details></div>
+<div class="exercise"><b>Bài 9: Mã ASCII của ký tự</b><p>Nhập một ký tự. In ra ký tự đó và mã ASCII của nó.</p>
+<div class="output input"><div class="output-label">INPUT</div><pre>A</pre></div>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>Ky tu A co ma ASCII la 65</pre></div>
+<details><summary>Gợi ý</summary><p>Ký tự dùng kiểu <code>char</code> và đặc tả <code>%c</code>. In cùng một biến bằng <code>%d</code> sẽ ra mã số của ký tự đó.</p></details>
+<details><summary>Xem lời giải</summary><pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    char c;
+    scanf(&quot;%c&quot;, &amp;c);
+    printf(&quot;Ky tu %c co ma ASCII la %d\n&quot;, c, c);
+    return 0;
+}</code></pre></details></div>
+<div class="exercise"><b>Bài 10: Đổi phút ra giờ</b><p>Nhập số phút (số nguyên). Đổi ra bao nhiêu giờ và bao nhiêu phút.</p>
+<div class="output input"><div class="output-label">INPUT</div><pre>135</pre></div>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>2 gio 15 phut</pre></div>
+<details><summary>Gợi ý</summary><p>Một giờ có 60 phút. Số giờ = số phút <code>/</code> 60 (chia lấy phần nguyên). Số phút còn lại = số phút <code>%</code> 60 (chia lấy dư).</p></details>
+<details><summary>Xem lời giải</summary><pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    int n;
+    scanf(&quot;%d&quot;, &amp;n);
+    printf(&quot;%d gio %d phut\n&quot;, n / 60, n % 60);
+    return 0;
+}</code></pre></details></div>
+      <nav class="pager" id="pager"></nav>
+    </main>
+
+    <aside class="toc" id="toc"></aside>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="../assets/lessons.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

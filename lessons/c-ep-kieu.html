@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ép kiểu dữ liệu | CodeViet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<!-- File này được sinh tự động từ content/c/c-ep-kieu.md. Sửa file .md rồi chạy: python3 tools/build.py -->
+<body data-course="c" data-slug="c-ep-kieu">
+  <header class="header">
+    <button class="icon-btn menu-btn" id="menu-btn" aria-label="Menu">☰</button>
+    <a class="logo" href="../index.html">Code<span>Viet</span></a>
+    <nav class="nav" id="nav"></nav>
+    <div class="header-right">
+      <input class="search" id="search" placeholder="Tìm bài học... (Enter)" />
+      <button class="icon-btn" id="theme-btn" aria-label="Đổi giao diện">Nền tối</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="article">
+      <div class="breadcrumb" id="breadcrumb"></div>
+      <h1>Ép kiểu dữ liệu</h1>
+      <div class="meta"><span>3 phút đọc</span><span>24/12/2026</span></div>
+<p>Ép kiểu (type casting) là chuyển một giá trị từ kiểu này sang kiểu khác. C có hai loại: ép kiểu <b>ngầm định</b> (tự động) và ép kiểu <b>tường minh</b> (do lập trình viên chỉ định).</p>
+      <div class="toc-inline" id="toc-inline"></div>
+<h2>1. Ép kiểu ngầm định</h2>
+<p>Khi một biểu thức có nhiều kiểu khác nhau, C tự chuyển kiểu "nhỏ" sang kiểu "lớn" hơn theo thứ tự: <code>char</code> → <code>int</code> → <code>long long</code> → <code>float</code> → <code>double</code>.</p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    int a = 5;
+    double b = 2.5;
+    double tong = a + b;     // a được chuyển sang double
+    int c = 3.99;            // phần thập phân bị cắt bỏ
+    char ch = &#x27;a&#x27;;
+    int ma = ch;             // char -&gt; int
+    printf(&quot;%.1f\n&quot;, tong);
+    printf(&quot;%d\n&quot;, c);
+    printf(&quot;%d\n&quot;, ma);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>7.5
+3
+97</pre></div>
+<div class="callout warn"><div class="callout-title">Mất dữ liệu</div><p>Gán số thực cho biến nguyên sẽ <b>cắt bỏ</b> phần thập phân (không làm tròn): <code>3.99</code> thành <code>3</code>, <code>-3.99</code> thành <code>-3</code>.</p></div>
+<h2>2. Ép kiểu tường minh</h2>
+<p>Cú pháp: <code>(kiểu_mới) biểu_thức</code>. Trường hợp hay dùng nhất là <b>chia lấy kết quả thực</b> giữa hai số nguyên:</p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    int tong = 17, n = 4;
+    printf(&quot;Sai : %f\n&quot;, (double)(tong / n));
+    printf(&quot;Dung: %f\n&quot;, (double)tong / n);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>Sai : 4.000000
+Dung: 4.250000</pre></div>
+<p>Ở dòng "Sai", phép chia <code>17 / 4</code> giữa hai số nguyên cho ra <code>4</code> trước rồi mới ép kiểu. Ở dòng "Đúng", <code>tong</code> được ép sang <code>double</code> trước nên phép chia là chia số thực.</p>
+<h2>3. Làm tròn số</h2>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;math.h&gt;
+
+int main() {
+    double x = 7.6;
+    printf(&quot;Cat bo  : %d\n&quot;, (int)x);
+    printf(&quot;Lam tron: %d\n&quot;, (int)round(x));
+    printf(&quot;Lam tron 2.5: %.0f\n&quot;, round(2.5));
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>Cat bo  : 7
+Lam tron: 8
+Lam tron 2.5: 3</pre></div>
+<h2>4. Ép kiểu với ký tự</h2>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    char c = &#x27;7&#x27;;
+    int so = c - &#x27;0&#x27;;        // chuyển ký tự số thành số
+    char kt = (char)(65 + 2);
+    printf(&quot;%d\n&quot;, so * 2);
+    printf(&quot;%c\n&quot;, kt);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>14
+C</pre></div>
+<h2>5. Bài tập</h2>
+<div class="exercise"><b>Bài 1: Nhập 3 số nguyên, in ra trung bình cộng với 2 chữ số thập phân.</b><details><summary>Xem lời giải</summary><pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    int a, b, c;
+    scanf(&quot;%d %d %d&quot;, &amp;a, &amp;b, &amp;c);
+    printf(&quot;%.2f\n&quot;, (double)(a + b + c) / 3);
+    return 0;
+}</code></pre>
+<div class="output input"><div class="output-label">INPUT</div><pre>4 5 7</pre></div>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>5.33</pre></div></details></div>
+      <nav class="pager" id="pager"></nav>
+    </main>
+
+    <aside class="toc" id="toc"></aside>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="../assets/lessons.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

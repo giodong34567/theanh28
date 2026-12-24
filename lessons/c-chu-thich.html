@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chú thích - Comment | CodeViet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<!-- File này được sinh tự động từ content/c/c-chu-thich.md. Sửa file .md rồi chạy: python3 tools/build.py -->
+<body data-course="c" data-slug="c-chu-thich">
+  <header class="header">
+    <button class="icon-btn menu-btn" id="menu-btn" aria-label="Menu">☰</button>
+    <a class="logo" href="../index.html">Code<span>Viet</span></a>
+    <nav class="nav" id="nav"></nav>
+    <div class="header-right">
+      <input class="search" id="search" placeholder="Tìm bài học... (Enter)" />
+      <button class="icon-btn" id="theme-btn" aria-label="Đổi giao diện">Nền tối</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="article">
+      <div class="breadcrumb" id="breadcrumb"></div>
+      <h1>Chú thích - Comment</h1>
+      <div class="meta"><span>3 phút đọc</span><span>24/12/2026</span></div>
+<p>Chú thích (comment) là những ghi chú trong code dành cho <b>người đọc</b>. Trình biên dịch bỏ qua hoàn toàn chú thích, nên chúng không ảnh hưởng tới chương trình.</p>
+      <div class="toc-inline" id="toc-inline"></div>
+<h2>1. Vì sao cần chú thích?</h2>
+<ul><li>Giải thích <b>ý tưởng</b> hoặc <b>lý do</b> của một đoạn code khó.</li><li>Mô tả các bước của thuật toán.</li><li>Ghi thông tin về file: tác giả, ngày viết, mục đích.</li><li>Tạm "tắt" một dòng code khi gỡ lỗi mà không cần xóa nó.</li></ul>
+<h2>2. Chú thích một dòng <code>//</code></h2>
+<p>Mọi thứ từ <code>//</code> đến hết dòng là chú thích:</p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    // In ra lời chào
+    printf(&quot;Xin chao\n&quot;);
+    int x = 10;       // chú thích đặt cuối dòng
+    // printf(&quot;%d&quot;, x);  dòng này đã bị tắt
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>Xin chao</pre></div>
+<div class="callout tip"><div class="callout-title">Phím tắt</div><p>Trong hầu hết IDE, bôi đen nhiều dòng rồi nhấn <kbd>Ctrl</kbd> + <kbd>/</kbd> để bật hoặc tắt chú thích cho cả khối.</p></div>
+<h2>3. Chú thích nhiều dòng <code>/* ... */</code></h2>
+<p>Mọi thứ nằm giữa <code>/*</code> và <code>*/</code> là chú thích, có thể kéo dài nhiều dòng:</p>
+<pre><code class="language-c">/*
+   Chương trình tính diện tích hình chữ nhật
+   Tác giả: CodeViet
+*/
+#include &lt;stdio.h&gt;
+
+int main() {
+    int dai = 5, rong = 3;
+    /* diện tích = dài x rộng */
+    printf(&quot;Dien tich = %d\n&quot;, dai * rong);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>Dien tich = 15</pre></div>
+<div class="callout warn"><div class="callout-title">Không lồng chú thích nhiều dòng</div><p><code>/* a /* b */ c */</code> gây lỗi, vì <code>*/</code> đầu tiên đã kết thúc chú thích, phần <code>c */</code> còn lại bị coi là code.</p></div>
+<h2>4. Chú thích thế nào cho tốt?</h2>
+<ul><li>Giải thích <b>tại sao</b>, không lặp lại <b>cái gì</b> mà code đã thể hiện rõ. Ví dụ <code>i++; // tăng i lên 1</code> là chú thích thừa.</li><li>Nhớ cập nhật chú thích khi sửa code, chú thích sai còn tệ hơn không có.</li><li>Đặt tên biến, tên hàm rõ nghĩa sẽ giảm bớt nhu cầu chú thích.</li></ul>
+<h2>5. Bài tập</h2>
+<div class="exercise"><b>Bài 1: Chương trình sau in ra gì?</b><pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    printf(&quot;1&quot;);  // printf(&quot;2&quot;);
+    /* printf(&quot;3&quot;); */
+    printf(&quot;4&quot;);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>14</pre></div></div>
+      <nav class="pager" id="pager"></nav>
+    </main>
+
+    <aside class="toc" id="toc"></aside>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="../assets/lessons.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

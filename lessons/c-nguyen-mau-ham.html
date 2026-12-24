@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Khai báo nguyên mẫu hàm | CodeViet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<!-- File này được sinh tự động từ content/c/c-nguyen-mau-ham.md. Sửa file .md rồi chạy: python3 tools/build.py -->
+<body data-course="c" data-slug="c-nguyen-mau-ham">
+  <header class="header">
+    <button class="icon-btn menu-btn" id="menu-btn" aria-label="Menu">☰</button>
+    <a class="logo" href="../index.html">Code<span>Viet</span></a>
+    <nav class="nav" id="nav"></nav>
+    <div class="header-right">
+      <input class="search" id="search" placeholder="Tìm bài học... (Enter)" />
+      <button class="icon-btn" id="theme-btn" aria-label="Đổi giao diện">Nền tối</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="article">
+      <div class="breadcrumb" id="breadcrumb"></div>
+      <h1>Khai báo nguyên mẫu hàm</h1>
+      <div class="meta"><span>3 phút đọc</span><span>24/12/2026</span></div>
+<p>Trong C, một hàm phải được <b>khai báo trước khi gọi</b>. Nếu muốn viết hàm <code>main</code> ở trên và các hàm khác ở dưới, ta dùng <b>nguyên mẫu hàm</b> (function prototype).</p>
+      <div class="toc-inline" id="toc-inline"></div>
+<h2>1. Vấn đề</h2>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    printf(&quot;%d\n&quot;, binhPhuong(5));   // lỗi/cảnh báo: binhPhuong chưa được khai báo
+    return 0;
+}
+
+int binhPhuong(int x) {
+    return x * x;
+}</code></pre>
+<p>Trình biên dịch đọc code từ trên xuống, khi gặp <code>binhPhuong</code> trong <code>main</code> nó chưa biết hàm này là gì.</p>
+<h2>2. Khai báo nguyên mẫu</h2>
+<p>Nguyên mẫu là dòng đầu của hàm, kết thúc bằng dấu <code>;</code>, đặt trước <code>main</code>:</p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int binhPhuong(int x);          // nguyên mẫu
+double trungBinh(int a, int b);  // nguyên mẫu
+void chao(void);                  // hàm không có tham số
+
+int main() {
+    chao();
+    printf(&quot;%d\n&quot;, binhPhuong(5));
+    printf(&quot;%.1f\n&quot;, trungBinh(4, 7));
+    return 0;
+}
+
+int binhPhuong(int x) {
+    return x * x;
+}
+
+double trungBinh(int a, int b) {
+    return (a + b) / 2.0;
+}
+
+void chao(void) {
+    printf(&quot;Xin chao!\n&quot;);
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>Xin chao!
+25
+5.5</pre></div>
+<div class="callout"><div class="callout-title">Lưu ý</div><p>Trong nguyên mẫu có thể bỏ tên tham số, chỉ cần kiểu: <code>double trungBinh(int, int);</code>. Tuy vậy, giữ tên tham số giúp người đọc hiểu ý nghĩa.</p></div>
+<h2>3. Lợi ích</h2>
+<ul><li><code>main</code> nằm ở đầu file, người đọc thấy ngay luồng chính của chương trình.</li><li>Các hàm có thể gọi lẫn nhau theo bất kỳ thứ tự nào.</li><li>Là nền tảng của <b>file header</b> (<code>.h</code>): các nguyên mẫu được đặt vào file <code>.h</code>, phần định nghĩa nằm ở file <code>.c</code>. Chính <code>stdio.h</code> cũng chứa nguyên mẫu của <code>printf</code>, <code>scanf</code>.</li></ul>
+<div class="callout warn"><div class="callout-title">Nguyên mẫu phải khớp định nghĩa</div><p>Kiểu trả về, số lượng và kiểu tham số trong nguyên mẫu phải trùng với phần định nghĩa hàm, nếu không sẽ gây lỗi biên dịch.</p></div>
+      <nav class="pager" id="pager"></nav>
+    </main>
+
+    <aside class="toc" id="toc"></aside>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="../assets/lessons.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

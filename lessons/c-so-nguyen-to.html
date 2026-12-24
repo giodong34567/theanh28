@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Số nguyên tố | CodeViet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<!-- File này được sinh tự động từ content/c/c-so-nguyen-to.md. Sửa file .md rồi chạy: python3 tools/build.py -->
+<body data-course="c" data-slug="c-so-nguyen-to">
+  <header class="header">
+    <button class="icon-btn menu-btn" id="menu-btn" aria-label="Menu">☰</button>
+    <a class="logo" href="../index.html">Code<span>Viet</span></a>
+    <nav class="nav" id="nav"></nav>
+    <div class="header-right">
+      <input class="search" id="search" placeholder="Tìm bài học... (Enter)" />
+      <button class="icon-btn" id="theme-btn" aria-label="Đổi giao diện">Nền tối</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="article">
+      <div class="breadcrumb" id="breadcrumb"></div>
+      <h1>Số nguyên tố</h1>
+      <div class="meta"><span>3 phút đọc</span><span>24/12/2026</span></div>
+<p><b>Số nguyên tố</b> là số tự nhiên lớn hơn 1, chỉ có đúng hai ước là 1 và chính nó: 2, 3, 5, 7, 11, 13… Kiểm tra số nguyên tố là một trong những bài toán kinh điển nhất.</p>
+      <div class="toc-inline" id="toc-inline"></div>
+<h2>1. Kiểm tra số nguyên tố</h2>
+<p>Nếu n có một ước d với 1 &lt; d &lt; n thì luôn có một ước nhỏ hơn hoặc bằng √n. Vì vậy chỉ cần thử chia n cho các số từ 2 đến √n:</p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int laNguyenTo(long long n) {
+    if (n &lt; 2) return 0;
+    for (long long i = 2; i * i &lt;= n; i++) {
+        if (n % i == 0) return 0;
+    }
+    return 1;
+}
+
+int main() {
+    long long a[] = {1, 2, 17, 21, 97, 1000000007};
+    for (int i = 0; i &lt; 6; i++) {
+        printf(&quot;%lld: %s\n&quot;, a[i], laNguyenTo(a[i]) ? &quot;YES&quot; : &quot;NO&quot;);
+    }
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>1: NO
+2: YES
+17: YES
+21: NO
+97: YES
+1000000007: YES</pre></div>
+<div class="callout warn"><div class="callout-title">Số 0 và 1</div><p>0 và 1 <b>không</b> phải số nguyên tố. Đừng quên điều kiện <code>n &lt; 2</code>.</p></div>
+<h2>2. Liệt kê số nguyên tố</h2>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int laNguyenTo(int n) {
+    if (n &lt; 2) return 0;
+    for (int i = 2; i * i &lt;= n; i++)
+        if (n % i == 0) return 0;
+    return 1;
+}
+
+int main() {
+    for (int i = 1; i &lt;= 50; i++) {
+        if (laNguyenTo(i)) printf(&quot;%d &quot;, i);
+    }
+    printf(&quot;\n&quot;);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>2 3 5 7 11 13 17 19 23 29 31 37 41 43 47</pre></div>
+<h2>3. Sàng Eratosthenes</h2>
+<p>Khi cần liệt kê <b>rất nhiều</b> số nguyên tố (ví dụ mọi số ≤ 10^6), sàng Eratosthenes nhanh hơn nhiều. Ý tưởng: lần lượt lấy mỗi số nguyên tố p và gạch bỏ tất cả bội của nó.</p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+#define N 100
+
+int nt[N + 1];
+
+int main() {
+    for (int i = 0; i &lt;= N; i++) nt[i] = 1;
+    nt[0] = nt[1] = 0;
+    for (int p = 2; p * p &lt;= N; p++) {
+        if (nt[p]) {
+            for (int j = p * p; j &lt;= N; j += p) nt[j] = 0;
+        }
+    }
+    int dem = 0;
+    for (int i = 2; i &lt;= N; i++) if (nt[i]) dem++;
+    printf(&quot;Co %d so nguyen to &lt;= %d\n&quot;, dem, N);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>Co 25 so nguyen to &lt;= 100</pre></div>
+<div class="callout tip"><div class="callout-title">Vì sao bắt đầu từ p * p?</div><p>Các bội nhỏ hơn p² như 2p, 3p… đã bị gạch bởi các số nguyên tố nhỏ hơn p trước đó rồi.</p></div>
+<h2>4. Bài tập</h2>
+<div class="exercise"><b>Bài 1: Nhập n, in ra tổng các số nguyên tố nhỏ hơn hoặc bằng n.</b><details><summary>Xem lời giải</summary><pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int laNguyenTo(int n) {
+    if (n &lt; 2) return 0;
+    for (int i = 2; i * i &lt;= n; i++)
+        if (n % i == 0) return 0;
+    return 1;
+}
+
+int main() {
+    int n;
+    scanf(&quot;%d&quot;, &amp;n);
+    long long tong = 0;
+    for (int i = 2; i &lt;= n; i++)
+        if (laNguyenTo(i)) tong += i;
+    printf(&quot;%lld\n&quot;, tong);
+    return 0;
+}</code></pre>
+<div class="output input"><div class="output-label">INPUT</div><pre>20</pre></div>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>77</pre></div></details></div>
+      <nav class="pager" id="pager"></nav>
+    </main>
+
+    <aside class="toc" id="toc"></aside>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="../assets/lessons.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

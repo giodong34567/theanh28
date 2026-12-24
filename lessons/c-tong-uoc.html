@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tính tổng ước số nguyên | CodeViet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<!-- File này được sinh tự động từ content/c/c-tong-uoc.md. Sửa file .md rồi chạy: python3 tools/build.py -->
+<body data-course="c" data-slug="c-tong-uoc">
+  <header class="header">
+    <button class="icon-btn menu-btn" id="menu-btn" aria-label="Menu">☰</button>
+    <a class="logo" href="../index.html">Code<span>Viet</span></a>
+    <nav class="nav" id="nav"></nav>
+    <div class="header-right">
+      <input class="search" id="search" placeholder="Tìm bài học... (Enter)" />
+      <button class="icon-btn" id="theme-btn" aria-label="Đổi giao diện">Nền tối</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="article">
+      <div class="breadcrumb" id="breadcrumb"></div>
+      <h1>Tính tổng ước số nguyên</h1>
+      <div class="meta"><span>3 phút đọc</span><span>24/12/2026</span></div>
+<p>Bài toán: cho số nguyên dương n, tính tổng các ước của n. Ví dụ các ước của 12 là 1, 2, 3, 4, 6, 12, tổng bằng 28.</p>
+      <div class="toc-inline" id="toc-inline"></div>
+<h2>1. Cách 1: duyệt từ 1 đến n</h2>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+long long tongUoc(int n) {
+    long long tong = 0;
+    for (int i = 1; i &lt;= n; i++) {
+        if (n % i == 0) tong += i;
+    }
+    return tong;
+}
+
+int main() {
+    printf(&quot;%lld\n&quot;, tongUoc(12));
+    printf(&quot;%lld\n&quot;, tongUoc(28));
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>28
+56</pre></div>
+<p>Cách này cần n phép thử. Với n khoảng 10^9, chương trình chạy rất chậm.</p>
+<h2>2. Cách 2: duyệt đến căn bậc hai của n</h2>
+<p>Nếu <code>i</code> là ước của n thì <code>n / i</code> cũng là ước. Các ước luôn đi theo <b>cặp</b> (i, n/i) với i ≤ √n, nên ta chỉ cần duyệt i từ 1 đến √n:</p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+long long tongUoc(long long n) {
+    long long tong = 0;
+    for (long long i = 1; i * i &lt;= n; i++) {
+        if (n % i == 0) {
+            tong += i;
+            if (i != n / i) tong += n / i;   // tránh cộng 2 lần khi n là số chính phương
+        }
+    }
+    return tong;
+}
+
+int main() {
+    printf(&quot;%lld\n&quot;, tongUoc(12));
+    printf(&quot;%lld\n&quot;, tongUoc(36));
+    printf(&quot;%lld\n&quot;, tongUoc(1000000000));
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>28
+91
+2497558338</pre></div>
+<div class="callout tip"><div class="callout-title">Dùng <code>i * i &lt;= n</code> thay vì <code>i &lt;= sqrt(n)</code></div><p>Cách viết <code>i * i &lt;= n</code> tránh sai số số thực và không phải gọi hàm <code>sqrt</code> mỗi vòng lặp. Độ phức tạp giảm từ O(n) xuống O(√n).</p></div>
+<h2>3. Đếm số ước</h2>
+<p>Cùng ý tưởng, ta đếm số ước:</p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int demUoc(int n) {
+    int dem = 0;
+    for (int i = 1; i * i &lt;= n; i++) {
+        if (n % i == 0) {
+            dem++;
+            if (i != n / i) dem++;
+        }
+    }
+    return dem;
+}
+
+int main() {
+    printf(&quot;%d %d %d\n&quot;, demUoc(12), demUoc(36), demUoc(13));
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>6 9 2</pre></div>
+<h2>4. Bài tập</h2>
+<div class="exercise"><b>Bài 1: Tính tổng các ước <b>chẵn</b> của n.</b><details><summary>Xem lời giải</summary><pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    int n;
+    scanf(&quot;%d&quot;, &amp;n);
+    long long tong = 0;
+    for (int i = 1; i * i &lt;= n; i++) {
+        if (n % i == 0) {
+            if (i % 2 == 0) tong += i;
+            int j = n / i;
+            if (j != i &amp;&amp; j % 2 == 0) tong += j;
+        }
+    }
+    printf(&quot;%lld\n&quot;, tong);
+    return 0;
+}</code></pre>
+<div class="output input"><div class="output-label">INPUT</div><pre>12</pre></div>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>24</pre></div></details></div>
+      <nav class="pager" id="pager"></nav>
+    </main>
+
+    <aside class="toc" id="toc"></aside>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="../assets/lessons.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

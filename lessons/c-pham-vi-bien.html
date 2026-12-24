@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phạm vi của biến | CodeViet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<!-- File này được sinh tự động từ content/c/c-pham-vi-bien.md. Sửa file .md rồi chạy: python3 tools/build.py -->
+<body data-course="c" data-slug="c-pham-vi-bien">
+  <header class="header">
+    <button class="icon-btn menu-btn" id="menu-btn" aria-label="Menu">☰</button>
+    <a class="logo" href="../index.html">Code<span>Viet</span></a>
+    <nav class="nav" id="nav"></nav>
+    <div class="header-right">
+      <input class="search" id="search" placeholder="Tìm bài học... (Enter)" />
+      <button class="icon-btn" id="theme-btn" aria-label="Đổi giao diện">Nền tối</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="article">
+      <div class="breadcrumb" id="breadcrumb"></div>
+      <h1>Phạm vi của biến</h1>
+      <div class="meta"><span>3 phút đọc</span><span>24/12/2026</span></div>
+<p><b>Phạm vi</b> (scope) của biến là vùng code mà biến đó có thể được sử dụng. Hiểu phạm vi giúp tránh lỗi đặt trùng tên và lỗi dùng biến ngoài vùng hợp lệ.</p>
+      <div class="toc-inline" id="toc-inline"></div>
+<h2>1. Biến cục bộ</h2>
+<p>Biến khai báo <b>trong một khối</b> <code>{ }</code> (trong hàm, trong <code>if</code>, trong vòng lặp) chỉ dùng được bên trong khối đó, và bị hủy khi ra khỏi khối.</p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+void ham() {
+    int x = 10;       // x chỉ tồn tại trong ham()
+    printf(&quot;x trong ham = %d\n&quot;, x);
+}
+
+int main() {
+    ham();
+    for (int i = 0; i &lt; 2; i++) {
+        int binhPhuong = i * i;    // chỉ tồn tại trong vòng for
+        printf(&quot;%d &quot;, binhPhuong);
+    }
+    printf(&quot;\n&quot;);
+    // printf(&quot;%d&quot;, i);  &lt;- lỗi: i không còn tồn tại
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>x trong ham = 10
+0 1</pre></div>
+<h2>2. Biến toàn cục</h2>
+<p>Biến khai báo <b>ngoài mọi hàm</b> dùng được ở mọi hàm phía dưới nó, tồn tại suốt chương trình và được <b>tự động khởi tạo bằng 0</b>.</p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int dem;   // biến toàn cục, giá trị ban đầu = 0
+
+void tang() {
+    dem++;
+}
+
+int main() {
+    tang();
+    tang();
+    tang();
+    printf(&quot;dem = %d\n&quot;, dem);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>dem = 3</pre></div>
+<div class="callout tip"><div class="callout-title">Khi nào dùng biến toàn cục?</div><p>Biến toàn cục tiện cho mảng lớn (vì không bị giới hạn bởi stack) trong bài thi lập trình. Nhưng trong chương trình thực tế nên hạn chế, vì hàm nào cũng sửa được nên rất khó kiểm soát.</p></div>
+<h2>3. Trùng tên: biến trong che biến ngoài</h2>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int x = 1;
+
+int main() {
+    printf(&quot;%d\n&quot;, x);       // biến toàn cục
+    int x = 2;
+    printf(&quot;%d\n&quot;, x);       // biến cục bộ của main
+    {
+        int x = 3;
+        printf(&quot;%d\n&quot;, x);   // biến trong khối
+    }
+    printf(&quot;%d\n&quot;, x);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>1
+2
+3
+2</pre></div>
+<h2>4. Biến static</h2>
+<p>Biến cục bộ có từ khóa <code>static</code> chỉ được khởi tạo <b>một lần</b> và <b>giữ giá trị</b> giữa các lần gọi hàm:</p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+void goi() {
+    static int soLan = 0;
+    int thuong = 0;
+    soLan++;
+    thuong++;
+    printf(&quot;static = %d, thuong = %d\n&quot;, soLan, thuong);
+}
+
+int main() {
+    goi();
+    goi();
+    goi();
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>static = 1, thuong = 1
+static = 2, thuong = 1
+static = 3, thuong = 1</pre></div>
+<h2>5. Tóm tắt</h2>
+<table><tr><th>Loại biến</th><th>Khai báo ở</th><th>Phạm vi</th><th>Thời gian sống</th><th>Giá trị mặc định</th></tr><tr><td>Cục bộ</td><td>Trong khối</td><td>Trong khối</td><td>Đến khi ra khỏi khối</td><td>Rác</td></tr><tr><td>Toàn cục</td><td>Ngoài hàm</td><td>Cả file</td><td>Suốt chương trình</td><td>0</td></tr><tr><td>Static cục bộ</td><td>Trong hàm</td><td>Trong hàm</td><td>Suốt chương trình</td><td>0</td></tr></table>
+      <nav class="pager" id="pager"></nav>
+    </main>
+
+    <aside class="toc" id="toc"></aside>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="../assets/lessons.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

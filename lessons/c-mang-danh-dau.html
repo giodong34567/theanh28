@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mảng đánh dấu | CodeViet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<!-- File này được sinh tự động từ content/c/c-mang-danh-dau.md. Sửa file .md rồi chạy: python3 tools/build.py -->
+<body data-course="c" data-slug="c-mang-danh-dau">
+  <header class="header">
+    <button class="icon-btn menu-btn" id="menu-btn" aria-label="Menu">☰</button>
+    <a class="logo" href="../index.html">Code<span>Viet</span></a>
+    <nav class="nav" id="nav"></nav>
+    <div class="header-right">
+      <input class="search" id="search" placeholder="Tìm bài học... (Enter)" />
+      <button class="icon-btn" id="theme-btn" aria-label="Đổi giao diện">Nền tối</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="article">
+      <div class="breadcrumb" id="breadcrumb"></div>
+      <h1>Mảng đánh dấu</h1>
+      <div class="meta"><span>3 phút đọc</span><span>24/12/2026</span></div>
+<p><b>Mảng đánh dấu</b> (mảng đếm) dùng chính <b>giá trị</b> của phần tử làm <b>chỉ số</b>. Kỹ thuật này giúp đếm tần suất, kiểm tra tồn tại và loại bỏ trùng lặp rất nhanh.</p>
+      <div class="toc-inline" id="toc-inline"></div>
+<h2>1. Ý tưởng</h2>
+<p>Giả sử các giá trị nằm trong khoảng 0 đến 1000. Tạo mảng <code>dem[1001]</code> toàn số 0, gặp giá trị x thì tăng <code>dem[x]</code>:</p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int dem[1001];
+
+int main() {
+    int a[] = {3, 7, 3, 1, 7, 7, 9};
+    int n = 7;
+    for (int i = 0; i &lt; n; i++) dem[a[i]]++;
+    for (int x = 0; x &lt;= 1000; x++) {
+        if (dem[x] &gt; 0) printf(&quot;%d xuat hien %d lan\n&quot;, x, dem[x]);
+    }
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>1 xuat hien 1 lan
+3 xuat hien 2 lan
+7 xuat hien 3 lan
+9 xuat hien 1 lan</pre></div>
+<div class="callout tip"><div class="callout-title">Khai báo toàn cục</div><p>Mảng đếm thường lớn nên khai báo <b>toàn cục</b> để được tự khởi tạo bằng 0 và không bị giới hạn kích thước stack.</p></div>
+<h2>2. In theo thứ tự xuất hiện</h2>
+<p>Nếu muốn in theo thứ tự xuất hiện trong mảng (không theo giá trị), duyệt lại mảng gốc và "xóa dấu" sau khi in:</p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int dem[1001];
+
+int main() {
+    int a[] = {5, 2, 5, 8, 2, 5};
+    int n = 6;
+    for (int i = 0; i &lt; n; i++) dem[a[i]]++;
+    for (int i = 0; i &lt; n; i++) {
+        if (dem[a[i]] &gt; 0) {
+            printf(&quot;%d: %d\n&quot;, a[i], dem[a[i]]);
+            dem[a[i]] = 0;
+        }
+    }
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>5: 3
+2: 2
+8: 1</pre></div>
+<h2>3. Tìm số nguyên dương nhỏ nhất không có trong mảng</h2>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int co[1002];
+
+int main() {
+    int a[] = {3, 1, 6, 2, 8};
+    int n = 5;
+    for (int i = 0; i &lt; n; i++)
+        if (a[i] &gt;= 1 &amp;&amp; a[i] &lt;= 1001) co[a[i]] = 1;
+    int x = 1;
+    while (co[x]) x++;
+    printf(&quot;%d\n&quot;, x);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>4</pre></div>
+<h2>4. Giá trị âm</h2>
+<p>Nếu giá trị nằm trong khoảng -1000 đến 1000, cộng thêm 1000 để chỉ số luôn không âm: <code>dem[a[i] + 1000]++</code>.</p>
+<div class="callout warn"><div class="callout-title">Giới hạn</div><p>Mảng đánh dấu chỉ dùng được khi khoảng giá trị <b>nhỏ</b> (khoảng 10^6 - 10^7). Với giá trị tới 10^9, hãy sắp xếp mảng rồi đếm các phần tử liền nhau.</p></div>
+<h2>5. Tự luyện</h2>
+<div class="exercise"><b>Bài 1: Cho mảng gồm các chữ số. Đếm xem có bao nhiêu chữ số khác nhau.</b><details><summary>Xem lời giải</summary><pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    int a[] = {1, 0, 1, 9, 9, 3, 0};
+    int n = 7, co[10] = {0}, kq = 0;
+    for (int i = 0; i &lt; n; i++) co[a[i]] = 1;
+    for (int d = 0; d &lt; 10; d++) kq += co[d];
+    printf(&quot;%d\n&quot;, kq);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>4</pre></div></details></div>
+      <nav class="pager" id="pager"></nav>
+    </main>
+
+    <aside class="toc" id="toc"></aside>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="../assets/lessons.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

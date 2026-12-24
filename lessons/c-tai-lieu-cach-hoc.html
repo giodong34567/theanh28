@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tài liệu và cách học lập trình C hiệu quả | CodeViet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<!-- File này được sinh tự động từ content/c/c-tai-lieu-cach-hoc.md. Sửa file .md rồi chạy: python3 tools/build.py -->
+<body data-course="c" data-slug="c-tai-lieu-cach-hoc">
+  <header class="header">
+    <button class="icon-btn menu-btn" id="menu-btn" aria-label="Menu">☰</button>
+    <a class="logo" href="../index.html">Code<span>Viet</span></a>
+    <nav class="nav" id="nav"></nav>
+    <div class="header-right">
+      <input class="search" id="search" placeholder="Tìm bài học... (Enter)" />
+      <button class="icon-btn" id="theme-btn" aria-label="Đổi giao diện">Nền tối</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="article">
+      <div class="breadcrumb" id="breadcrumb"></div>
+      <h1>Tài liệu và cách học lập trình C hiệu quả</h1>
+      <div class="meta"><span>3 phút đọc</span><span>24/12/2026</span></div>
+<p>Học lập trình không khó, nhưng học <b>đúng cách</b> sẽ giúp bạn tiến bộ nhanh hơn rất nhiều. Bài này gợi ý công cụ, tài liệu và lộ trình để học C.</p>
+      <div class="toc-inline" id="toc-inline"></div>
+<h2>1. Cài đặt công cụ</h2>
+<p>Để viết và chạy chương trình C, bạn cần một <b>trình soạn thảo/IDE</b> và một <b>trình biên dịch</b>:</p>
+<ul><li><b>Code::Blocks</b> hoặc <b>Dev-C++</b>: cài một lần là có sẵn trình biên dịch, rất hợp người mới.</li><li><b>Visual Studio Code</b> + <b>GCC/MinGW</b>: nhẹ, đẹp, dùng được cho nhiều ngôn ngữ.</li><li><b>Trình biên dịch online</b>: OnlineGDB, Programiz… chạy ngay trên trình duyệt, không cần cài.</li></ul>
+<p>Trên Linux/macOS, bạn có thể biên dịch bằng terminal:</p>
+<pre><code class="language-bash">gcc hello.c -o hello
+./hello</code></pre>
+<h2>2. Lộ trình học</h2>
+<ol><li>Cú pháp cơ bản: biến, kiểu dữ liệu, nhập xuất, toán tử.</li><li>Rẽ nhánh (<code>if</code>, <code>switch</code>) và vòng lặp (<code>for</code>, <code>while</code>).</li><li>Hàm và các bài toán lý thuyết số (số nguyên tố, ước, UCLN…).</li><li>Mảng 1 chiều, mảng 2 chiều.</li><li>Con trỏ và cấp phát động.</li><li>Chuỗi ký tự, struct, đọc ghi file.</li></ol>
+<p>Lộ trình này cũng chính là thứ tự các chương trong khóa học bên trái.</p>
+<h2>3. Mẹo học hiệu quả</h2>
+<ul><li><b>Gõ lại code, đừng copy</b>: tay gõ giúp não nhớ cú pháp.</li><li><b>Sửa thử và đoán kết quả</b>: thay đổi một con số rồi đoán xem output thay đổi thế nào trước khi chạy.</li><li><b>Đọc thông báo lỗi</b>: trình biên dịch luôn nói lỗi ở dòng nào. Tập đọc lỗi là kỹ năng quan trọng nhất.</li><li><b>Làm bài tập mỗi ngày</b>: 30 phút mỗi ngày tốt hơn 5 tiếng vào cuối tuần.</li><li><b>Vẽ ra giấy</b>: với vòng lặp và mảng, hãy tự chạy tay từng bước.</li></ul>
+<div class="callout warn"><div class="callout-title">Đừng chỉ xem video</div><p>Xem người khác code thì thấy dễ, tự code mới thấy khó. Sau mỗi bài, hãy tắt bài giảng và tự viết lại ví dụ.</p></div>
+<h2>4. Tài liệu tham khảo</h2>
+<ul><li><i>The C Programming Language</i> (Kernighan &amp; Ritchie): cuốn sách kinh điển do chính tác giả của C viết.</li><li><a href="https://en.cppreference.com/w/c">cppreference.com (phần C)</a>: tra cứu hàm thư viện chuẩn.</li><li>Các trang luyện tập: Codeforces, SPOJ, LeetCode, HackerRank.</li></ul>
+      <nav class="pager" id="pager"></nav>
+    </main>
+
+    <aside class="toc" id="toc"></aside>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="../assets/lessons.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

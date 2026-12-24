@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chú thích (comment) trong C++ | CodeViet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body data-course="cpp" data-slug="cpp-chu-thich">
+  <header class="header">
+    <button class="icon-btn menu-btn" id="menu-btn" aria-label="Menu">☰</button>
+    <a class="logo" href="../index.html">Code<span>Viet</span></a>
+    <nav class="nav" id="nav"></nav>
+    <div class="header-right">
+      <input class="search" id="search" placeholder="Tìm bài học... (Enter)" />
+      <button class="icon-btn" id="theme-btn" aria-label="Đổi giao diện">Nền tối</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="article">
+      <div class="breadcrumb" id="breadcrumb"></div>
+      <h1>Chú thích (comment) trong C++</h1>
+      <div class="meta"><span>3 phút đọc</span><span>24/12/2026</span></div>
+
+      <p>Chú thích là những dòng ghi chú bạn viết cho <b>con người</b> đọc, trình biên dịch sẽ bỏ qua hoàn toàn. Viết chú thích tốt giúp code dễ hiểu, dễ sửa và dễ làm việc nhóm.</p>
+      <div class="toc-inline" id="toc-inline"></div>
+
+      <h2>1. Tại sao cần chú thích?</h2>
+      <ul>
+        <li><b>Giải thích ý tưởng</b>: vì sao đoạn code được viết như vậy.</li>
+        <li><b>Mô tả thuật toán</b>: tóm tắt các bước xử lý trước khi vào chi tiết.</li>
+        <li><b>Ghi thông tin</b>: tác giả, ngày viết, mục đích của file.</li>
+        <li><b>Tạm tắt code khi gỡ lỗi</b>: biến một dòng thành chú thích để thử chạy mà không cần xoá.</li>
+      </ul>
+
+      <h2>2. Chú thích một dòng: <code>//</code></h2>
+      <p>Mọi thứ đứng sau <code>//</code> cho tới hết dòng đều là chú thích.</p>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    // In lời chào ra màn hình
+    cout &lt;&lt; "Xin chao!" &lt;&lt; endl;
+    int tuoi = 18; // chú thích có thể đặt cuối dòng lệnh
+    // cout &lt;&lt; tuoi;   &lt;- dòng này bị tắt nên không chạy
+    return 0;
+}</code></pre>
+      <div class="output"><div class="output-label">OUTPUT</div><pre>Xin chao!</pre></div>
+      <div class="callout tip"><div class="callout-title">Phím tắt</div>Trong hầu hết các IDE (VS Code, Code::Blocks, Dev-C++…), bôi đen nhiều dòng rồi nhấn <kbd>Ctrl</kbd> + <kbd>/</kbd> để bật/tắt chú thích cho cả khối.</div>
+
+      <h2>3. Chú thích nhiều dòng: <code>/* ... */</code></h2>
+      <p>Phần nằm giữa <code>/*</code> và <code>*/</code> là chú thích, có thể kéo dài nhiều dòng.</p>
+<pre><code class="language-cpp">/*
+  Chương trình: tính tổng hai số
+  Tác giả: CodeViet
+*/
+#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int a = 5, b = 7;
+    /* Cộng hai số
+       rồi in kết quả */
+    cout &lt;&lt; a + b &lt;&lt; endl;
+    return 0;
+}</code></pre>
+      <div class="output"><div class="output-label">OUTPUT</div><pre>12</pre></div>
+      <div class="callout warn"><div class="callout-title">Không lồng chú thích</div>Không đặt <code>/* */</code> bên trong một <code>/* */</code> khác: dấu <code>*/</code> đầu tiên sẽ kết thúc chú thích và phần còn lại gây lỗi biên dịch.</div>
+
+      <h2>4. Viết chú thích thế nào cho tốt?</h2>
+      <ul>
+        <li>Giải thích <b>tại sao</b>, đừng lặp lại <b>cái gì</b> mà code đã nói rõ.</li>
+        <li>Ngắn gọn, cập nhật chú thích khi sửa code.</li>
+        <li>Đặt tên biến rõ nghĩa thì sẽ cần ít chú thích hơn.</li>
+      </ul>
+
+      <h2>5. Bài tập</h2>
+      <div class="exercise">
+        <b>Bài 1:</b> Chương trình dưới đây in ra gì? Hãy đoán trước khi chạy thử.
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    cout &lt;&lt; "A";   // cout &lt;&lt; "B";
+    /* cout &lt;&lt; "C"; */
+    cout &lt;&lt; "D";
+    return 0;
+}</code></pre>
+        <details><summary>Xem đáp án</summary><p>Kết quả là <code>AD</code>, vì lệnh in <code>B</code> và <code>C</code> đều nằm trong chú thích.</p></details>
+      </div>
+
+      <nav class="pager" id="pager"></nav>
+    </main>
+
+    <aside class="toc" id="toc"></aside>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="../assets/lessons.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

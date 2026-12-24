@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ước chung lớn nhất - Bội chung nhỏ nhất | CodeViet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<!-- File này được sinh tự động từ content/c/c-ucln-bcnn.md. Sửa file .md rồi chạy: python3 tools/build.py -->
+<body data-course="c" data-slug="c-ucln-bcnn">
+  <header class="header">
+    <button class="icon-btn menu-btn" id="menu-btn" aria-label="Menu">☰</button>
+    <a class="logo" href="../index.html">Code<span>Viet</span></a>
+    <nav class="nav" id="nav"></nav>
+    <div class="header-right">
+      <input class="search" id="search" placeholder="Tìm bài học... (Enter)" />
+      <button class="icon-btn" id="theme-btn" aria-label="Đổi giao diện">Nền tối</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="article">
+      <div class="breadcrumb" id="breadcrumb"></div>
+      <h1>Ước chung lớn nhất - Bội chung nhỏ nhất</h1>
+      <div class="meta"><span>3 phút đọc</span><span>24/12/2026</span></div>
+<p><b>Ước chung lớn nhất</b> (UCLN, GCD) của a và b là số lớn nhất chia hết cả a và b. <b>Bội chung nhỏ nhất</b> (BCNN, LCM) là số dương nhỏ nhất chia hết cho cả a và b.</p>
+      <div class="toc-inline" id="toc-inline"></div>
+<h2>1. Thuật toán Euclid</h2>
+<p>Tính chất: UCLN(a, b) = UCLN(b, a % b), và UCLN(a, 0) = a. Lặp lại cho tới khi b = 0:</p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+long long ucln(long long a, long long b) {
+    while (b != 0) {
+        long long r = a % b;
+        a = b;
+        b = r;
+    }
+    return a;
+}
+
+int main() {
+    printf(&quot;%lld\n&quot;, ucln(12, 18));
+    printf(&quot;%lld\n&quot;, ucln(17, 5));
+    printf(&quot;%lld\n&quot;, ucln(1000000000000LL, 750000000000LL));
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>6
+1
+250000000000</pre></div>
+<p>Chạy tay với (12, 18): (12, 18) → (18, 12) → (12, 6) → (6, 0), kết quả 6. Thuật toán rất nhanh, chỉ cần khoảng log(n) bước.</p>
+<h2>2. Bội chung nhỏ nhất</h2>
+<p>Công thức: BCNN(a, b) = a × b / UCLN(a, b).</p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+long long ucln(long long a, long long b) {
+    while (b) { long long r = a % b; a = b; b = r; }
+    return a;
+}
+
+long long bcnn(long long a, long long b) {
+    return a / ucln(a, b) * b;    // chia trước để tránh tràn số
+}
+
+int main() {
+    printf(&quot;%lld\n&quot;, bcnn(4, 6));
+    printf(&quot;%lld\n&quot;, bcnn(21, 6));
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>12
+42</pre></div>
+<div class="callout tip"><div class="callout-title">Chia trước, nhân sau</div><p>Viết <code>a / ucln * b</code> thay vì <code>a * b / ucln</code> để giá trị trung gian nhỏ hơn, tránh tràn số khi a, b lớn.</p></div>
+<h2>3. UCLN của nhiều số</h2>
+<p>UCLN(a, b, c) = UCLN(UCLN(a, b), c):</p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int ucln(int a, int b) {
+    while (b) { int r = a % b; a = b; b = r; }
+    return a;
+}
+
+int main() {
+    int a[] = {24, 36, 60, 84};
+    int g = a[0];
+    for (int i = 1; i &lt; 4; i++) g = ucln(g, a[i]);
+    printf(&quot;%d\n&quot;, g);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>12</pre></div>
+<h2>4. Bài tập</h2>
+<div class="exercise"><b>Bài 1: Rút gọn phân số a/b về dạng tối giản.</b><details><summary>Xem lời giải</summary><pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int ucln(int a, int b) {
+    while (b) { int r = a % b; a = b; b = r; }
+    return a;
+}
+
+int main() {
+    int a, b;
+    scanf(&quot;%d %d&quot;, &amp;a, &amp;b);
+    int g = ucln(a, b);
+    printf(&quot;%d/%d\n&quot;, a / g, b / g);
+    return 0;
+}</code></pre>
+<div class="output input"><div class="output-label">INPUT</div><pre>18 24</pre></div>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>3/4</pre></div></details></div>
+      <nav class="pager" id="pager"></nav>
+    </main>
+
+    <aside class="toc" id="toc"></aside>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="../assets/lessons.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

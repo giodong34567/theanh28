@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sinh số ngẫu nhiên: rand() và srand() | CodeViet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<!-- File này được sinh tự động từ content/c/c-rand-srand.md. Sửa file .md rồi chạy: python3 tools/build.py -->
+<body data-course="c" data-slug="c-rand-srand">
+  <header class="header">
+    <button class="icon-btn menu-btn" id="menu-btn" aria-label="Menu">☰</button>
+    <a class="logo" href="../index.html">Code<span>Viet</span></a>
+    <nav class="nav" id="nav"></nav>
+    <div class="header-right">
+      <input class="search" id="search" placeholder="Tìm bài học... (Enter)" />
+      <button class="icon-btn" id="theme-btn" aria-label="Đổi giao diện">Nền tối</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="article">
+      <div class="breadcrumb" id="breadcrumb"></div>
+      <h1>Sinh số ngẫu nhiên: rand() và srand()</h1>
+      <div class="meta"><span>3 phút đọc</span><span>24/12/2026</span></div>
+<p>Số ngẫu nhiên được dùng trong game, mô phỏng, tạo dữ liệu thử nghiệm… C cung cấp hàm <code>rand()</code> và <code>srand()</code> trong <code>stdlib.h</code>.</p>
+      <div class="toc-inline" id="toc-inline"></div>
+<h2>1. Hàm rand</h2>
+<p><code>rand()</code> trả về một số nguyên "ngẫu nhiên" trong khoảng từ 0 đến <code>RAND_MAX</code> (ít nhất là 32767):</p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+int main() {
+    for (int i = 0; i &lt; 5; i++) printf(&quot;%d &quot;, rand());
+    printf(&quot;\n&quot;);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT (ví dụ, mỗi lần chạy có thể khác)</div><pre>1804289383 846930886 1681692777 1714636915 1957747793</pre></div>
+<div class="callout"><div class="callout-title">Số giả ngẫu nhiên</div><p><code>rand()</code> thực chất sinh dãy số theo một công thức toán học từ một giá trị khởi đầu (<b>seed</b>). Nếu không đặt seed, mỗi lần chạy chương trình sẽ ra <b>cùng một dãy số</b>.</p></div>
+<h2>2. Hàm srand và time</h2>
+<p><code>srand(seed)</code> đặt giá trị khởi đầu. Dùng thời gian hiện tại <code>time(NULL)</code> (trong <code>time.h</code>) làm seed để mỗi lần chạy ra dãy khác nhau:</p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;time.h&gt;
+
+int main() {
+    srand(time(NULL));          // chỉ gọi MỘT lần ở đầu chương trình
+    for (int i = 0; i &lt; 5; i++) printf(&quot;%d &quot;, rand() % 100);
+    printf(&quot;\n&quot;);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT (ví dụ, mỗi lần chạy có thể khác)</div><pre>42 7 93 15 68</pre></div>
+<div class="callout warn"><div class="callout-title">Không gọi srand trong vòng lặp</div><p><code>time(NULL)</code> chỉ thay đổi mỗi giây. Gọi <code>srand(time(NULL))</code> trong vòng lặp sẽ đặt lại cùng một seed, khiến các số sinh ra giống hệt nhau.</p></div>
+<h2>3. Số ngẫu nhiên trong khoảng [a, b]</h2>
+<table><tr><th>Muốn</th><th>Công thức</th></tr><tr><td>Số nguyên trong [0, n - 1]</td><td><code>rand() % n</code></td></tr><tr><td>Số nguyên trong [a, b]</td><td><code>a + rand() % (b - a + 1)</code></td></tr><tr><td>Số thực trong [0, 1]</td><td><code>(double)rand() / RAND_MAX</code></td></tr><tr><td>Số thực trong [a, b]</td><td><code>a + (b - a) * (double)rand() / RAND_MAX</code></td></tr></table>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;time.h&gt;
+
+int main() {
+    srand(time(NULL));
+    int xucXac = 1 + rand() % 6;
+    int diem = 50 + rand() % 51;              // [50, 100]
+    double x = 2.0 * rand() / RAND_MAX;       // [0, 2]
+    printf(&quot;Xuc xac: %d\n&quot;, xucXac);
+    printf(&quot;Diem: %d\n&quot;, diem);
+    printf(&quot;x = %.3f\n&quot;, x);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT (ví dụ, mỗi lần chạy có thể khác)</div><pre>Xuc xac: 4
+Diem: 87
+x = 1.254</pre></div>
+<h2>4. Ví dụ: trò chơi đoán số</h2>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;time.h&gt;
+
+int main() {
+    srand(time(NULL));
+    int bi_mat = 1 + rand() % 100, doan, luot = 0;
+    printf(&quot;Toi da nghi mot so tu 1 den 100.\n&quot;);
+    do {
+        printf(&quot;Ban doan: &quot;);
+        scanf(&quot;%d&quot;, &amp;doan);
+        luot++;
+        if (doan &lt; bi_mat) printf(&quot;Lon hon!\n&quot;);
+        else if (doan &gt; bi_mat) printf(&quot;Nho hon!\n&quot;);
+    } while (doan != bi_mat);
+    printf(&quot;Chinh xac! Ban doan dung sau %d lan.\n&quot;, luot);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT (ví dụ, mỗi lần chạy có thể khác)</div><pre>Toi da nghi mot so tu 1 den 100.
+Ban doan: 50
+Lon hon!
+Ban doan: 75
+Nho hon!
+Ban doan: 63
+Chinh xac! Ban doan dung sau 3 lan.</pre></div>
+<div class="callout tip"><div class="callout-title">Chiến thuật tốt nhất</div><p>Luôn đoán số ở giữa khoảng còn lại, chính là ý tưởng <a href="c-tim-kiem-nhi-phan.html">tìm kiếm nhị phân</a>. Cách này đảm bảo đoán đúng trong tối đa 7 lần.</p></div>
+<h2>5. Bài tập</h2>
+<div class="exercise"><b>Bài 1: Sinh mảng 10 số ngẫu nhiên trong [1, 50], in mảng và giá trị lớn nhất.</b><details><summary>Xem lời giải</summary><pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;time.h&gt;
+
+int main() {
+    srand(time(NULL));
+    int a[10], mx = 0;
+    for (int i = 0; i &lt; 10; i++) {
+        a[i] = 1 + rand() % 50;
+        printf(&quot;%d &quot;, a[i]);
+        if (a[i] &gt; mx) mx = a[i];
+    }
+    printf(&quot;\nMax = %d\n&quot;, mx);
+    return 0;
+}</code></pre></details></div>
+      <nav class="pager" id="pager"></nav>
+    </main>
+
+    <aside class="toc" id="toc"></aside>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="../assets/lessons.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

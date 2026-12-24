@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hello World - Chương trình C đầu tiên | CodeViet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<!-- File này được sinh tự động từ content/c/c-hello-world.md. Sửa file .md rồi chạy: python3 tools/build.py -->
+<body data-course="c" data-slug="c-hello-world">
+  <header class="header">
+    <button class="icon-btn menu-btn" id="menu-btn" aria-label="Menu">☰</button>
+    <a class="logo" href="../index.html">Code<span>Viet</span></a>
+    <nav class="nav" id="nav"></nav>
+    <div class="header-right">
+      <input class="search" id="search" placeholder="Tìm bài học... (Enter)" />
+      <button class="icon-btn" id="theme-btn" aria-label="Đổi giao diện">Nền tối</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="article">
+      <div class="breadcrumb" id="breadcrumb"></div>
+      <h1>Hello World - Chương trình C đầu tiên</h1>
+      <div class="meta"><span>3 phút đọc</span><span>24/12/2026</span></div>
+<p>Theo truyền thống, chương trình đầu tiên khi học một ngôn ngữ là in ra dòng chữ "Hello World". Cùng viết và hiểu nó từng dòng một.</p>
+      <div class="toc-inline" id="toc-inline"></div>
+<h2>1. Chương trình Hello World</h2>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    printf(&quot;Hello World!&quot;);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>Hello World!</pre></div>
+<h2>2. Giải thích từng dòng</h2>
+<ul><li><code>#include &lt;stdio.h&gt;</code>: nạp thư viện <b>st</b>andar<b>d</b> <b>i</b>nput <b>o</b>utput, chứa hàm <code>printf</code> và <code>scanf</code>.</li><li><code>int main()</code>: hàm chính. Mọi chương trình C đều bắt đầu chạy từ hàm <code>main</code>.</li><li><code>{ ... }</code>: cặp ngoặc nhọn bao lấy thân hàm.</li><li><code>printf(&quot;Hello World!&quot;);</code>: in chuỗi trong dấu nháy kép ra màn hình.</li><li><code>return 0;</code>: kết thúc <code>main</code> và báo cho hệ điều hành biết chương trình chạy thành công.</li></ul>
+<div class="callout warn"><div class="callout-title">Lỗi hay gặp của người mới</div><ul><li>Quên dấu <code>;</code> ở cuối câu lệnh.</li><li>Viết <code>Printf</code> thay vì <code>printf</code>: C <b>phân biệt chữ hoa, chữ thường</b>.</li><li>Dùng dấu nháy đơn <code>&#x27;Hello&#x27;</code> thay vì nháy kép <code>&quot;Hello&quot;</code>.</li></ul></div>
+<h2>3. Xuống dòng với <code>\n</code></h2>
+<p><code>printf</code> không tự xuống dòng. Muốn xuống dòng, ta dùng ký tự đặc biệt <code>\n</code>:</p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    printf(&quot;Xin chao!\n&quot;);
+    printf(&quot;Toi dang hoc C.\n&quot;);
+    printf(&quot;Dong 3\nDong 4\n&quot;);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>Xin chao!
+Toi dang hoc C.
+Dong 3
+Dong 4</pre></div>
+<p>Một số ký tự đặc biệt khác: <code>\t</code> (tab), <code>\\</code> (dấu <code>\</code>), <code>\&quot;</code> (dấu nháy kép).</p>
+<h2>4. Biên dịch và chạy</h2>
+<p>Code C phải được <b>biên dịch</b> thành file chạy được. Trong IDE như Code::Blocks bạn chỉ cần nhấn <kbd>F9</kbd> (Build and run). Trong terminal:</p>
+<pre><code class="language-bash">gcc hello.c -o hello
+./hello</code></pre>
+<h2>5. Bài tập</h2>
+<div class="exercise"><b>Bài 1: In ra tên, tuổi và trường của bạn, mỗi thông tin trên một dòng.</b><details><summary>Xem lời giải</summary><pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    printf(&quot;Ten: Nguyen Van An\n&quot;);
+    printf(&quot;Tuoi: 18\n&quot;);
+    printf(&quot;Truong: THPT ABC\n&quot;);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>Ten: Nguyen Van An
+Tuoi: 18
+Truong: THPT ABC</pre></div></details></div>
+<div class="exercise"><b>Bài 2: In ra đúng dòng chữ sau (có cả dấu nháy kép): Toi noi "Hello"</b><details><summary>Xem lời giải</summary><pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    printf(&quot;Toi noi \&quot;Hello\&quot;\n&quot;);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>Toi noi &quot;Hello&quot;</pre></div></details></div>
+      <nav class="pager" id="pager"></nav>
+    </main>
+
+    <aside class="toc" id="toc"></aside>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="../assets/lessons.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

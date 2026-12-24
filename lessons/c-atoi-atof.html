@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hàm atoi(), atoll() và atof() | CodeViet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<!-- File này được sinh tự động từ content/c/c-atoi-atof.md. Sửa file .md rồi chạy: python3 tools/build.py -->
+<body data-course="c" data-slug="c-atoi-atof">
+  <header class="header">
+    <button class="icon-btn menu-btn" id="menu-btn" aria-label="Menu">☰</button>
+    <a class="logo" href="../index.html">Code<span>Viet</span></a>
+    <nav class="nav" id="nav"></nav>
+    <div class="header-right">
+      <input class="search" id="search" placeholder="Tìm bài học... (Enter)" />
+      <button class="icon-btn" id="theme-btn" aria-label="Đổi giao diện">Nền tối</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="article">
+      <div class="breadcrumb" id="breadcrumb"></div>
+      <h1>Hàm atoi(), atoll() và atof()</h1>
+      <div class="meta"><span>3 phút đọc</span><span>24/12/2026</span></div>
+<p>Các hàm này <b>chuyển chuỗi thành số</b>, nằm trong thư viện <code>stdlib.h</code>:</p>
+<ul><li><code>atoi(s)</code>: chuỗi → <code>int</code></li><li><code>atoll(s)</code>: chuỗi → <code>long long</code></li><li><code>atof(s)</code>: chuỗi → <code>double</code></li></ul>
+      <div class="toc-inline" id="toc-inline"></div>
+<h2>1. Ví dụ</h2>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+int main() {
+    int a = atoi(&quot;123&quot;);
+    long long b = atoll(&quot;9000000000&quot;);
+    double c = atof(&quot;3.14&quot;);
+    printf(&quot;%d\n&quot;, a + 1);
+    printf(&quot;%lld\n&quot;, b * 2);
+    printf(&quot;%.2f\n&quot;, c * 2);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>124
+18000000000
+6.28</pre></div>
+<h2>2. Cách các hàm xử lý chuỗi</h2>
+<ul><li>Bỏ qua các khoảng trắng ở đầu.</li><li>Đọc dấu <code>+</code> hoặc <code>-</code> (nếu có).</li><li>Đọc các chữ số cho tới khi gặp ký tự không phải số.</li><li>Nếu không đọc được số nào, trả về <b>0</b>.</li></ul>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+int main() {
+    printf(&quot;%d\n&quot;, atoi(&quot;   42&quot;));
+    printf(&quot;%d\n&quot;, atoi(&quot;-17abc&quot;));
+    printf(&quot;%d\n&quot;, atoi(&quot;abc&quot;));
+    printf(&quot;%d\n&quot;, atoi(&quot;12.9&quot;));
+    printf(&quot;%.1f\n&quot;, atof(&quot;2.5e3&quot;));
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>42
+-17
+0
+12
+2500.0</pre></div>
+<div class="callout warn"><div class="callout-title">Không phân biệt được lỗi</div><p><code>atoi(&quot;0&quot;)</code> và <code>atoi(&quot;abc&quot;)</code> đều trả về 0, nên không biết chuỗi có hợp lệ hay không. Khi cần kiểm tra lỗi, dùng <code>strtol</code> / <code>strtod</code>.</p></div>
+<h2>3. strtol: chuyển đổi có kiểm tra</h2>
+<p><code>strtol(s, &amp;end, co_so)</code> cho biết vị trí dừng đọc qua con trỏ <code>end</code>, và hỗ trợ nhiều hệ cơ số:</p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+int main() {
+    char *end;
+    long x = strtol(&quot;123abc&quot;, &amp;end, 10);
+    printf(&quot;x = %ld, phan con lai: %s\n&quot;, x, end);
+
+    printf(&quot;%ld\n&quot;, strtol(&quot;ff&quot;, NULL, 16));
+    printf(&quot;%ld\n&quot;, strtol(&quot;1011&quot;, NULL, 2));
+
+    char s[] = &quot;45&quot;;
+    long y = strtol(s, &amp;end, 10);
+    if (*end == &#x27;\0&#x27;) printf(&quot;Hop le: %ld\n&quot;, y);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>x = 123, phan con lai: abc
+255
+11
+Hop le: 45</pre></div>
+<h2>4. Chiều ngược lại: số thành chuỗi</h2>
+<p>Dùng <code>sprintf</code> hoặc <code>snprintf</code>:</p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+int main() {
+    char s[20];
+    snprintf(s, sizeof(s), &quot;%d&quot;, 2026);
+    printf(&quot;%s co %zu chu so\n&quot;, s, strlen(s));
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>2026 co 4 chu so</pre></div>
+<h2>5. Bài tập</h2>
+<div class="exercise"><b>Bài 1: Cho chuỗi gồm các số phân cách bởi dấu cộng, ví dụ <code>&quot;12+7+30+1&quot;</code>. Tính tổng.</b><details><summary>Xem lời giải</summary><pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;string.h&gt;
+
+int main() {
+    char s[] = &quot;12+7+30+1&quot;;
+    int tong = 0;
+    for (char *p = strtok(s, &quot;+&quot;); p; p = strtok(NULL, &quot;+&quot;)) tong += atoi(p);
+    printf(&quot;%d\n&quot;, tong);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>50</pre></div></details></div>
+      <nav class="pager" id="pager"></nav>
+    </main>
+
+    <aside class="toc" id="toc"></aside>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="../assets/lessons.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

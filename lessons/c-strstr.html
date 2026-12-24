@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hàm strstr() | CodeViet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<!-- File này được sinh tự động từ content/c/c-strstr.md. Sửa file .md rồi chạy: python3 tools/build.py -->
+<body data-course="c" data-slug="c-strstr">
+  <header class="header">
+    <button class="icon-btn menu-btn" id="menu-btn" aria-label="Menu">☰</button>
+    <a class="logo" href="../index.html">Code<span>Viet</span></a>
+    <nav class="nav" id="nav"></nav>
+    <div class="header-right">
+      <input class="search" id="search" placeholder="Tìm bài học... (Enter)" />
+      <button class="icon-btn" id="theme-btn" aria-label="Đổi giao diện">Nền tối</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="article">
+      <div class="breadcrumb" id="breadcrumb"></div>
+      <h1>Hàm strstr()</h1>
+      <div class="meta"><span>3 phút đọc</span><span>24/12/2026</span></div>
+<p><code>strstr(s, t)</code> tìm lần xuất hiện <b>đầu tiên</b> của chuỗi con t trong chuỗi s. Hàm trả về <b>con trỏ</b> tới vị trí tìm thấy, hoặc <code>NULL</code> nếu không có.</p>
+      <div class="toc-inline" id="toc-inline"></div>
+<h2>1. Ví dụ cơ bản</h2>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+int main() {
+    char s[] = &quot;hoc lap trinh C tai CodeViet&quot;;
+    char *p = strstr(s, &quot;trinh&quot;);
+    if (p != NULL) {
+        printf(&quot;Tim thay tai vi tri %ld\n&quot;, (long)(p - s));
+        printf(&quot;Phan con lai: %s\n&quot;, p);
+    }
+    if (strstr(s, &quot;Java&quot;) == NULL) printf(&quot;Khong co Java\n&quot;);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>Tim thay tai vi tri 8
+Phan con lai: trinh C tai CodeViet
+Khong co Java</pre></div>
+<p>Lấy vị trí bằng cách trừ hai con trỏ: <code>p - s</code>.</p>
+<h2>2. Đếm số lần xuất hiện</h2>
+<p>Sau mỗi lần tìm thấy, tiếp tục tìm từ vị trí ngay sau đó:</p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+int main() {
+    char s[] = &quot;abababab&quot;;
+    char t[] = &quot;aba&quot;;
+    int dem = 0;
+    char *p = strstr(s, t);
+    while (p != NULL) {
+        dem++;
+        p = strstr(p + 1, t);    // p + 1: cho phép chồng lấn
+    }
+    printf(&quot;%d\n&quot;, dem);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>3</pre></div>
+<div class="callout tip"><div class="callout-title">Có chồng lấn hay không?</div><p>Dùng <code>p + 1</code> thì đếm cả các lần xuất hiện chồng lên nhau (kết quả 3). Nếu không cho chồng lấn, dùng <code>p + strlen(t)</code> (kết quả 2).</p></div>
+<h2>3. Thay thế chuỗi con</h2>
+<p>Thay mọi lần xuất hiện của <code>cu</code> bằng <code>moi</code>:</p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+int main() {
+    char s[] = &quot;toi thich C, C rat nhanh&quot;;
+    char cu[] = &quot;C&quot;, moi[] = &quot;Python&quot;;
+    char kq[200] = &quot;&quot;;
+    char *batDau = s, *p;
+    while ((p = strstr(batDau, cu)) != NULL) {
+        strncat(kq, batDau, p - batDau);   // phần trước chuỗi cũ
+        strcat(kq, moi);
+        batDau = p + strlen(cu);
+    }
+    strcat(kq, batDau);                    // phần còn lại
+    printf(&quot;%s\n&quot;, kq);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>toi thich Python, Python rat nhanh</pre></div>
+<h2>4. Các hàm tìm kiếm liên quan</h2>
+<table><tr><th>Hàm</th><th>Công dụng</th></tr><tr><td><code>strchr(s, c)</code></td><td>Tìm ký tự c đầu tiên</td></tr><tr><td><code>strrchr(s, c)</code></td><td>Tìm ký tự c cuối cùng</td></tr><tr><td><code>strstr(s, t)</code></td><td>Tìm chuỗi con t đầu tiên</td></tr><tr><td><code>strcspn(s, tap)</code></td><td>Độ dài đoạn đầu không chứa ký tự nào trong <code>tap</code></td></tr></table>
+<h2>5. Bài tập</h2>
+<div class="exercise"><b>Bài 1: Nhập một email, kiểm tra có đuôi <code>@gmail.com</code> hay không.</b><details><summary>Xem lời giải</summary><pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+int main() {
+    char s[100];
+    scanf(&quot;%s&quot;, s);
+    char duoi[] = &quot;@gmail.com&quot;;
+    int n = strlen(s), m = strlen(duoi);
+    if (n &gt; m &amp;&amp; strcmp(s + n - m, duoi) == 0) printf(&quot;YES\n&quot;);
+    else printf(&quot;NO\n&quot;);
+    return 0;
+}</code></pre>
+<div class="output input"><div class="output-label">INPUT</div><pre>an.nguyen@gmail.com</pre></div>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>YES</pre></div>
+<p>Không dùng <code>strstr</code> vì email như <code>x@gmail.com.vn</code> cũng chứa <code>@gmail.com</code> nhưng không kết thúc bằng nó.</p></details></div>
+      <nav class="pager" id="pager"></nav>
+    </main>
+
+    <aside class="toc" id="toc"></aside>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="../assets/lessons.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phân tích thừa số nguyên tố | CodeViet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<!-- File này được sinh tự động từ content/c/c-phan-tich-thua-so.md. Sửa file .md rồi chạy: python3 tools/build.py -->
+<body data-course="c" data-slug="c-phan-tich-thua-so">
+  <header class="header">
+    <button class="icon-btn menu-btn" id="menu-btn" aria-label="Menu">☰</button>
+    <a class="logo" href="../index.html">Code<span>Viet</span></a>
+    <nav class="nav" id="nav"></nav>
+    <div class="header-right">
+      <input class="search" id="search" placeholder="Tìm bài học... (Enter)" />
+      <button class="icon-btn" id="theme-btn" aria-label="Đổi giao diện">Nền tối</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="article">
+      <div class="breadcrumb" id="breadcrumb"></div>
+      <h1>Phân tích thừa số nguyên tố</h1>
+      <div class="meta"><span>3 phút đọc</span><span>24/12/2026</span></div>
+<p>Mọi số nguyên lớn hơn 1 đều viết được duy nhất dưới dạng tích các số nguyên tố, ví dụ 360 = 2³ × 3² × 5. Bài này viết chương trình phân tích một số ra thừa số nguyên tố.</p>
+      <div class="toc-inline" id="toc-inline"></div>
+<h2>1. Ý tưởng</h2>
+<p>Lần lượt thử chia n cho i = 2, 3, 4…: chừng nào n còn chia hết cho i thì in i và chia n cho i. Vì các thừa số nhỏ đã được chia hết trước, mỗi i chia hết n chắc chắn là số nguyên tố.</p>
+<p>Chỉ cần thử i đến √n. Nếu sau cùng n vẫn lớn hơn 1, phần còn lại chính là một thừa số nguyên tố.</p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+void phanTich(long long n) {
+    for (long long i = 2; i * i &lt;= n; i++) {
+        while (n % i == 0) {
+            printf(&quot;%lld &quot;, i);
+            n /= i;
+        }
+    }
+    if (n &gt; 1) printf(&quot;%lld&quot;, n);
+    printf(&quot;\n&quot;);
+}
+
+int main() {
+    phanTich(360);
+    phanTich(97);
+    phanTich(1001);
+    phanTich(9999999967LL);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>2 2 2 3 3 5
+97
+7 11 13
+9999999967</pre></div>
+<h2>2. In dạng lũy thừa</h2>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    long long n;
+    scanf(&quot;%lld&quot;, &amp;n);
+    int dau = 1;
+    for (long long i = 2; i * i &lt;= n; i++) {
+        int mu = 0;
+        while (n % i == 0) { mu++; n /= i; }
+        if (mu &gt; 0) {
+            if (!dau) printf(&quot; * &quot;);
+            printf(&quot;%lld^%d&quot;, i, mu);
+            dau = 0;
+        }
+    }
+    if (n &gt; 1) {
+        if (!dau) printf(&quot; * &quot;);
+        printf(&quot;%lld^1&quot;, n);
+    }
+    printf(&quot;\n&quot;);
+    return 0;
+}</code></pre>
+<div class="output input"><div class="output-label">INPUT</div><pre>360</pre></div>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>2^3 * 3^2 * 5^1</pre></div>
+<h2>3. Ứng dụng: đếm ước</h2>
+<p>Nếu n = p1^a1 × p2^a2 × … thì số ước của n bằng (a1 + 1)(a2 + 1)…</p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    long long n = 360, soUoc = 1;
+    for (long long i = 2; i * i &lt;= n; i++) {
+        int mu = 0;
+        while (n % i == 0) { mu++; n /= i; }
+        soUoc *= mu + 1;
+    }
+    if (n &gt; 1) soUoc *= 2;
+    printf(&quot;%lld\n&quot;, soUoc);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>24</pre></div>
+<div class="callout"><div class="callout-title">Lưu ý</div><p>360 = 2³ × 3² × 5¹ nên có (3+1)(2+1)(1+1) = 24 ước.</p></div>
+<h2>4. Bài tập</h2>
+<div class="exercise"><b>Bài 1: Tìm thừa số nguyên tố lớn nhất của n.</b><details><summary>Xem lời giải</summary><pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    long long n;
+    scanf(&quot;%lld&quot;, &amp;n);
+    long long lonNhat = 1;
+    for (long long i = 2; i * i &lt;= n; i++) {
+        while (n % i == 0) { lonNhat = i; n /= i; }
+    }
+    if (n &gt; 1) lonNhat = n;
+    printf(&quot;%lld\n&quot;, lonNhat);
+    return 0;
+}</code></pre>
+<div class="output input"><div class="output-label">INPUT</div><pre>600851475143</pre></div>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>6857</pre></div></details></div>
+      <nav class="pager" id="pager"></nav>
+    </main>
+
+    <aside class="toc" id="toc"></aside>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="../assets/lessons.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

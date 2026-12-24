@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Biến và từ khóa | CodeViet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<!-- File này được sinh tự động từ content/c/c-bien-tu-khoa.md. Sửa file .md rồi chạy: python3 tools/build.py -->
+<body data-course="c" data-slug="c-bien-tu-khoa">
+  <header class="header">
+    <button class="icon-btn menu-btn" id="menu-btn" aria-label="Menu">☰</button>
+    <a class="logo" href="../index.html">Code<span>Viet</span></a>
+    <nav class="nav" id="nav"></nav>
+    <div class="header-right">
+      <input class="search" id="search" placeholder="Tìm bài học... (Enter)" />
+      <button class="icon-btn" id="theme-btn" aria-label="Đổi giao diện">Nền tối</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="article">
+      <div class="breadcrumb" id="breadcrumb"></div>
+      <h1>Biến và từ khóa</h1>
+      <div class="meta"><span>3 phút đọc</span><span>24/12/2026</span></div>
+<p><b>Biến</b> là một vùng nhớ có tên, dùng để lưu dữ liệu trong lúc chương trình chạy. Bài này hướng dẫn khai báo biến, quy tắc đặt tên và các từ khóa của C.</p>
+      <div class="toc-inline" id="toc-inline"></div>
+<h2>1. Khai báo biến</h2>
+<p>Cú pháp: <code>kiểu_dữ_liệu tên_biến;</code> hoặc khai báo kèm giá trị ban đầu.</p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    int tuoi = 18;
+    double chieuCao = 1.72;
+    char gioiTinh = &#x27;M&#x27;;
+    int a, b = 5, c = 10;   // khai báo nhiều biến cùng kiểu
+
+    a = b + c;              // gán giá trị mới
+    printf(&quot;Tuoi: %d\n&quot;, tuoi);
+    printf(&quot;Chieu cao: %.2f\n&quot;, chieuCao);
+    printf(&quot;Gioi tinh: %c\n&quot;, gioiTinh);
+    printf(&quot;a = %d\n&quot;, a);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>Tuoi: 18
+Chieu cao: 1.72
+Gioi tinh: M
+a = 15</pre></div>
+<div class="callout warn"><div class="callout-title">Biến chưa khởi tạo</div><p>Biến cục bộ khai báo mà không gán giá trị sẽ chứa <b>giá trị rác</b> (bất kỳ). Hãy luôn gán giá trị ban đầu trước khi dùng.</p></div>
+<h2>2. Quy tắc đặt tên biến</h2>
+<ul><li>Chỉ gồm chữ cái (a-z, A-Z), chữ số (0-9) và dấu gạch dưới <code>_</code>.</li><li>Không được bắt đầu bằng chữ số: <code>1abc</code> là sai.</li><li>Không chứa khoảng trắng hoặc ký tự đặc biệt: <code>diem tb</code>, <code>so-luong</code> là sai.</li><li>Không trùng với từ khóa.</li><li>Phân biệt hoa thường: <code>sum</code>, <code>Sum</code>, <code>SUM</code> là ba biến khác nhau.</li></ul>
+<div class="callout tip"><div class="callout-title">Đặt tên dễ hiểu</div><p>Dùng <code>tongDiem</code> hay <code>tong_diem</code> thay vì <code>x</code>, <code>t1</code>. Tên tốt giúp code tự giải thích.</p></div>
+<h2>3. Hằng số với <code>const</code></h2>
+<p>Biến khai báo với <code>const</code> không thể thay đổi sau khi khởi tạo:</p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    const double PI = 3.14159;
+    double r = 2;
+    printf(&quot;Dien tich: %.2f\n&quot;, PI * r * r);
+    // PI = 3;  &lt;- lỗi biên dịch: không thể gán cho hằng
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>Dien tich: 12.57</pre></div>
+<h2>4. Từ khóa trong C</h2>
+<p>Từ khóa là những từ dành riêng của ngôn ngữ, không được dùng làm tên biến. Một số từ khóa thường gặp:</p>
+<table><tr><th>Nhóm</th><th>Từ khóa</th></tr><tr><td>Kiểu dữ liệu</td><td><code>int</code>, <code>char</code>, <code>float</code>, <code>double</code>, <code>long</code>, <code>short</code>, <code>unsigned</code>, <code>signed</code>, <code>void</code></td></tr><tr><td>Điều khiển</td><td><code>if</code>, <code>else</code>, <code>switch</code>, <code>case</code>, <code>default</code>, <code>for</code>, <code>while</code>, <code>do</code>, <code>break</code>, <code>continue</code>, <code>goto</code>, <code>return</code></td></tr><tr><td>Kiểu tự định nghĩa</td><td><code>struct</code>, <code>union</code>, <code>enum</code>, <code>typedef</code></td></tr><tr><td>Khác</td><td><code>const</code>, <code>static</code>, <code>extern</code>, <code>sizeof</code>, <code>volatile</code>, <code>register</code>, <code>auto</code></td></tr></table>
+<h2>5. Bài tập</h2>
+<div class="exercise"><b>Bài 1: Tên biến nào hợp lệ? <code>_count</code>, <code>2nd</code>, <code>tong so</code>, <code>diemTB</code>, <code>int</code>, <code>so_luong1</code></b><details><summary>Xem đáp án</summary><p>Hợp lệ: <code>_count</code>, <code>diemTB</code>, <code>so_luong1</code>. Không hợp lệ: <code>2nd</code> (bắt đầu bằng số), <code>tong so</code> (có khoảng trắng), <code>int</code> (từ khóa).</p></details></div>
+<div class="exercise"><b>Bài 2: Viết chương trình hoán đổi giá trị hai biến a = 3, b = 7 rồi in ra.</b><details><summary>Xem lời giải</summary><pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    int a = 3, b = 7;
+    int tmp = a;
+    a = b;
+    b = tmp;
+    printf(&quot;a = %d, b = %d\n&quot;, a, b);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>a = 7, b = 3</pre></div></details></div>
+      <nav class="pager" id="pager"></nav>
+    </main>
+
+    <aside class="toc" id="toc"></aside>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="../assets/lessons.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

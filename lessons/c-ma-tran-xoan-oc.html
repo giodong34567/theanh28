@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ma trận xoắn ốc | CodeViet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<!-- File này được sinh tự động từ content/c/c-ma-tran-xoan-oc.md. Sửa file .md rồi chạy: python3 tools/build.py -->
+<body data-course="c" data-slug="c-ma-tran-xoan-oc">
+  <header class="header">
+    <button class="icon-btn menu-btn" id="menu-btn" aria-label="Menu">☰</button>
+    <a class="logo" href="../index.html">Code<span>Viet</span></a>
+    <nav class="nav" id="nav"></nav>
+    <div class="header-right">
+      <input class="search" id="search" placeholder="Tìm bài học... (Enter)" />
+      <button class="icon-btn" id="theme-btn" aria-label="Đổi giao diện">Nền tối</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="article">
+      <div class="breadcrumb" id="breadcrumb"></div>
+      <h1>Ma trận xoắn ốc</h1>
+      <div class="meta"><span>3 phút đọc</span><span>24/12/2026</span></div>
+<p>Bài toán: điền các số 1, 2, 3, … vào ma trận n × m theo hình <b>xoắn ốc</b> chiều kim đồng hồ, bắt đầu từ góc trên bên trái. Đây là bài luyện kỹ năng xử lý chỉ số rất hay.</p>
+      <div class="toc-inline" id="toc-inline"></div>
+<h2>1. Ý tưởng: thu hẹp 4 biên</h2>
+<p>Giữ 4 biên: hàng trên <code>tren</code>, hàng dưới <code>duoi</code>, cột trái <code>trai</code>, cột phải <code>phai</code>. Mỗi vòng:</p>
+<ol><li>Đi từ trái sang phải theo hàng <code>tren</code>, rồi <code>tren++</code>.</li><li>Đi từ trên xuống dưới theo cột <code>phai</code>, rồi <code>phai--</code>.</li><li>Đi từ phải sang trái theo hàng <code>duoi</code>, rồi <code>duoi--</code>.</li><li>Đi từ dưới lên trên theo cột <code>trai</code>, rồi <code>trai++</code>.</li></ol>
+<p>Lặp cho tới khi các biên gặp nhau.</p>
+<h2>2. Cài đặt</h2>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    int n = 4, m = 5;
+    int a[20][20];
+    int tren = 0, duoi = n - 1, trai = 0, phai = m - 1, so = 1;
+    while (tren &lt;= duoi &amp;&amp; trai &lt;= phai) {
+        for (int j = trai; j &lt;= phai; j++) a[tren][j] = so++;
+        tren++;
+        for (int i = tren; i &lt;= duoi; i++) a[i][phai] = so++;
+        phai--;
+        if (tren &lt;= duoi) {
+            for (int j = phai; j &gt;= trai; j--) a[duoi][j] = so++;
+            duoi--;
+        }
+        if (trai &lt;= phai) {
+            for (int i = duoi; i &gt;= tren; i--) a[i][trai] = so++;
+            trai++;
+        }
+    }
+    for (int i = 0; i &lt; n; i++) {
+        for (int j = 0; j &lt; m; j++) printf(&quot;%3d&quot;, a[i][j]);
+        printf(&quot;\n&quot;);
+    }
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>  1  2  3  4  5
+ 14 15 16 17  6
+ 13 20 19 18  7
+ 12 11 10  9  8</pre></div>
+<div class="callout warn"><div class="callout-title">Hai câu lệnh if</div><p>Hai điều kiện <code>if (tren &lt;= duoi)</code> và <code>if (trai &lt;= phai)</code> rất quan trọng khi ma trận <b>không vuông</b>. Thiếu chúng, hàng hoặc cột ở giữa sẽ bị điền hai lần.</p></div>
+<h2>3. Duyệt xoắn ốc một ma trận có sẵn</h2>
+<p>Cùng cách làm, nhưng thay vì gán số thì in phần tử ra:</p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    int n = 3, m = 3;
+    int a[3][3] = {{1, 2, 3}, {4, 5, 6}, {7, 8, 9}};
+    int tren = 0, duoi = n - 1, trai = 0, phai = m - 1;
+    while (tren &lt;= duoi &amp;&amp; trai &lt;= phai) {
+        for (int j = trai; j &lt;= phai; j++) printf(&quot;%d &quot;, a[tren][j]);
+        tren++;
+        for (int i = tren; i &lt;= duoi; i++) printf(&quot;%d &quot;, a[i][phai]);
+        phai--;
+        if (tren &lt;= duoi) {
+            for (int j = phai; j &gt;= trai; j--) printf(&quot;%d &quot;, a[duoi][j]);
+            duoi--;
+        }
+        if (trai &lt;= phai) {
+            for (int i = duoi; i &gt;= tren; i--) printf(&quot;%d &quot;, a[i][trai]);
+            trai++;
+        }
+    }
+    printf(&quot;\n&quot;);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>1 2 3 6 9 8 7 4 5</pre></div>
+<h2>4. Bài tập</h2>
+<div class="exercise"><b>Bài 1: In ma trận n × n theo hình "rắn": hàng chẵn đi từ trái sang phải, hàng lẻ đi từ phải sang trái (đánh số từ 1).</b><details><summary>Xem lời giải</summary><pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    int n = 4, a[10][10], so = 1;
+    for (int i = 0; i &lt; n; i++) {
+        if (i % 2 == 0)
+            for (int j = 0; j &lt; n; j++) a[i][j] = so++;
+        else
+            for (int j = n - 1; j &gt;= 0; j--) a[i][j] = so++;
+    }
+    for (int i = 0; i &lt; n; i++) {
+        for (int j = 0; j &lt; n; j++) printf(&quot;%3d&quot;, a[i][j]);
+        printf(&quot;\n&quot;);
+    }
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>  1  2  3  4
+  8  7  6  5
+  9 10 11 12
+ 16 15 14 13</pre></div></details></div>
+      <nav class="pager" id="pager"></nav>
+    </main>
+
+    <aside class="toc" id="toc"></aside>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="../assets/lessons.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

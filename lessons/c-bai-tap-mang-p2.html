@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bài tập mảng 1 chiều P2 | CodeViet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<!-- File này được sinh tự động từ content/c/c-bai-tap-mang-p2.md. Sửa file .md rồi chạy: python3 tools/build.py -->
+<body data-course="c" data-slug="c-bai-tap-mang-p2">
+  <header class="header">
+    <button class="icon-btn menu-btn" id="menu-btn" aria-label="Menu">☰</button>
+    <a class="logo" href="../index.html">Code<span>Viet</span></a>
+    <nav class="nav" id="nav"></nav>
+    <div class="header-right">
+      <input class="search" id="search" placeholder="Tìm bài học... (Enter)" />
+      <button class="icon-btn" id="theme-btn" aria-label="Đổi giao diện">Nền tối</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="article">
+      <div class="breadcrumb" id="breadcrumb"></div>
+      <h1>Bài tập mảng 1 chiều P2</h1>
+      <div class="meta"><span>4 phút đọc</span><span>24/12/2026</span></div>
+<p>Phần 2 tập trung vào các bài mảng nâng cao hơn: sắp xếp, đếm cặp, xoay mảng và tổng dồn (prefix sum).</p>
+      <div class="toc-inline" id="toc-inline"></div>
+<h2>1. Sắp xếp nổi bọt</h2>
+<p>Lặp nhiều lượt, mỗi lượt so sánh hai phần tử kề nhau và đổi chỗ nếu sai thứ tự. Sau mỗi lượt, phần tử lớn nhất "nổi" về cuối.</p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+void sapXep(int a[], int n) {
+    for (int i = 0; i &lt; n - 1; i++) {
+        for (int j = 0; j &lt; n - 1 - i; j++) {
+            if (a[j] &gt; a[j + 1]) {
+                int t = a[j]; a[j] = a[j + 1]; a[j + 1] = t;
+            }
+        }
+    }
+}
+
+int main() {
+    int a[] = {5, 2, 9, 1, 5, 6};
+    sapXep(a, 6);
+    for (int i = 0; i &lt; 6; i++) printf(&quot;%d &quot;, a[i]);
+    printf(&quot;\n&quot;);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>1 2 5 5 6 9</pre></div>
+<div class="callout"><div class="callout-title">Lưu ý</div><p>Sắp xếp nổi bọt dễ hiểu nhưng chậm (O(n²)). Khi n lớn, hãy dùng hàm <a href="c-qsort.html">qsort()</a> có sẵn.</p></div>
+<h2>2. Đếm cặp có tổng bằng k</h2>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    int a[] = {1, 5, 3, 7, 2, 6};
+    int n = 6, k = 8, dem = 0;
+    for (int i = 0; i &lt; n; i++)
+        for (int j = i + 1; j &lt; n; j++)
+            if (a[i] + a[j] == k) {
+                printf(&quot;(%d, %d) &quot;, a[i], a[j]);
+                dem++;
+            }
+    printf(&quot;\nCo %d cap\n&quot;, dem);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>(1, 7) (5, 3) (2, 6) 
+Co 3 cap</pre></div>
+<h2>3. Xoay mảng sang trái k vị trí</h2>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    int a[] = {1, 2, 3, 4, 5, 6, 7};
+    int n = 7, k = 3, b[100];
+    for (int i = 0; i &lt; n; i++) b[i] = a[(i + k) % n];
+    for (int i = 0; i &lt; n; i++) printf(&quot;%d &quot;, b[i]);
+    printf(&quot;\n&quot;);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>4 5 6 7 1 2 3</pre></div>
+<h2>4. Tổng dồn (prefix sum)</h2>
+<p>Gọi <code>p[i]</code> là tổng <code>a[0] + ... + a[i-1]</code>. Khi đó tổng đoạn từ l đến r (chỉ số tính từ 0) bằng <code>p[r + 1] - p[l]</code>, tính được ngay mà không cần lặp lại.</p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    int a[] = {3, 1, 4, 1, 5, 9, 2, 6};
+    int n = 8;
+    long long p[9] = {0};
+    for (int i = 0; i &lt; n; i++) p[i + 1] = p[i] + a[i];
+    printf(&quot;Tong a[2..5] = %lld\n&quot;, p[6] - p[2]);
+    printf(&quot;Tong a[0..7] = %lld\n&quot;, p[8] - p[0]);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>Tong a[2..5] = 19
+Tong a[0..7] = 31</pre></div>
+<h2>5. Dãy con liên tiếp có tổng lớn nhất</h2>
+<p>Thuật toán Kadane: duyệt từ trái sang, giữ tổng tốt nhất kết thúc tại vị trí hiện tại.</p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    int a[] = {-2, 1, -3, 4, -1, 2, 1, -5, 4};
+    int n = 9;
+    int hienTai = a[0], tot = a[0];
+    for (int i = 1; i &lt; n; i++) {
+        hienTai = (hienTai + a[i] &gt; a[i]) ? hienTai + a[i] : a[i];
+        if (hienTai &gt; tot) tot = hienTai;
+    }
+    printf(&quot;%d\n&quot;, tot);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>6</pre></div>
+<p>Dãy con đạt tổng lớn nhất là <code>4 -1 2 1</code>.</p>
+<h2>6. Tự luyện</h2>
+<div class="exercise"><b>Bài 1: Sắp xếp mảng giảm dần bằng thuật toán chọn (selection sort): mỗi lượt tìm phần tử lớn nhất trong phần còn lại và đưa lên đầu.</b><details><summary>Xem lời giải</summary><pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    int a[] = {4, 8, 1, 9, 3};
+    int n = 5;
+    for (int i = 0; i &lt; n - 1; i++) {
+        int m = i;
+        for (int j = i + 1; j &lt; n; j++)
+            if (a[j] &gt; a[m]) m = j;
+        int t = a[i]; a[i] = a[m]; a[m] = t;
+    }
+    for (int i = 0; i &lt; n; i++) printf(&quot;%d &quot;, a[i]);
+    printf(&quot;\n&quot;);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>9 8 4 3 1</pre></div></details></div>
+      <nav class="pager" id="pager"></nav>
+    </main>
+
+    <aside class="toc" id="toc"></aside>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="../assets/lessons.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

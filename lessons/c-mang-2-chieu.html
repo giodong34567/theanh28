@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mảng 2 chiều | CodeViet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<!-- File này được sinh tự động từ content/c/c-mang-2-chieu.md. Sửa file .md rồi chạy: python3 tools/build.py -->
+<body data-course="c" data-slug="c-mang-2-chieu">
+  <header class="header">
+    <button class="icon-btn menu-btn" id="menu-btn" aria-label="Menu">☰</button>
+    <a class="logo" href="../index.html">Code<span>Viet</span></a>
+    <nav class="nav" id="nav"></nav>
+    <div class="header-right">
+      <input class="search" id="search" placeholder="Tìm bài học... (Enter)" />
+      <button class="icon-btn" id="theme-btn" aria-label="Đổi giao diện">Nền tối</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="article">
+      <div class="breadcrumb" id="breadcrumb"></div>
+      <h1>Mảng 2 chiều</h1>
+      <div class="meta"><span>3 phút đọc</span><span>24/12/2026</span></div>
+<p><b>Mảng 2 chiều</b> là mảng của các mảng, thường được hình dung như một <b>bảng</b> gồm các hàng và cột. Nó được dùng để biểu diễn ma trận, bàn cờ, bản đồ, ảnh…</p>
+      <div class="toc-inline" id="toc-inline"></div>
+<h2>1. Khai báo</h2>
+<pre><code class="language-c">int a[3][4];                    // 3 hàng, 4 cột
+int b[2][3] = {{1, 2, 3},
+               {4, 5, 6}};      // khởi tạo theo từng hàng
+int c[10][10] = {0};            // tất cả bằng 0</code></pre>
+<p>Phần tử ở hàng i, cột j là <code>a[i][j]</code>, với i từ 0 đến số_hàng - 1 và j từ 0 đến số_cột - 1.</p>
+<h2>2. Nhập và xuất</h2>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    int n, m, a[100][100];
+    scanf(&quot;%d %d&quot;, &amp;n, &amp;m);
+    for (int i = 0; i &lt; n; i++)
+        for (int j = 0; j &lt; m; j++)
+            scanf(&quot;%d&quot;, &amp;a[i][j]);
+
+    for (int i = 0; i &lt; n; i++) {
+        for (int j = 0; j &lt; m; j++) printf(&quot;%4d&quot;, a[i][j]);
+        printf(&quot;\n&quot;);
+    }
+    return 0;
+}</code></pre>
+<div class="output input"><div class="output-label">INPUT</div><pre>2 3
+1 2 3
+40 50 60</pre></div>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>   1   2   3
+  40  50  60</pre></div>
+<h2>3. Lưu trong bộ nhớ</h2>
+<p>Các phần tử được lưu <b>liên tiếp theo từng hàng</b>: hàng 0, rồi hàng 1, rồi hàng 2… Vì vậy duyệt theo hàng (vòng ngoài là i) nhanh hơn duyệt theo cột.</p>
+<h2>4. Tổng mỗi hàng, mỗi cột</h2>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    int a[3][3] = {{1, 2, 3}, {4, 5, 6}, {7, 8, 9}};
+    for (int i = 0; i &lt; 3; i++) {
+        int s = 0;
+        for (int j = 0; j &lt; 3; j++) s += a[i][j];
+        printf(&quot;Hang %d: %d\n&quot;, i, s);
+    }
+    for (int j = 0; j &lt; 3; j++) {
+        int s = 0;
+        for (int i = 0; i &lt; 3; i++) s += a[i][j];
+        printf(&quot;Cot %d: %d\n&quot;, j, s);
+    }
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>Hang 0: 6
+Hang 1: 15
+Hang 2: 24
+Cot 0: 12
+Cot 1: 15
+Cot 2: 18</pre></div>
+<h2>5. Truyền mảng 2 chiều vào hàm</h2>
+<p>Phải ghi rõ <b>số cột</b> trong khai báo tham số:</p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int timMax(int a[][100], int n, int m) {
+    int mx = a[0][0];
+    for (int i = 0; i &lt; n; i++)
+        for (int j = 0; j &lt; m; j++)
+            if (a[i][j] &gt; mx) mx = a[i][j];
+    return mx;
+}
+
+int main() {
+    int a[100][100] = {{3, 8, 1}, {9, 2, 7}};
+    printf(&quot;%d\n&quot;, timMax(a, 2, 3));
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>9</pre></div>
+<div class="callout warn"><div class="callout-title">Khai báo mảng lớn</div><p>Mảng <code>int a[1000][1000]</code> chiếm khoảng 4 MB. Khai báo trong hàm có thể làm tràn stack, nên khai báo <b>toàn cục</b> hoặc dùng cấp phát động.</p></div>
+      <nav class="pager" id="pager"></nav>
+    </main>
+
+    <aside class="toc" id="toc"></aside>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="../assets/lessons.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

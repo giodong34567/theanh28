@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TIÊU ĐỀ BÀI | CodeViet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<!-- data-slug phải trùng với slug khai báo trong assets/lessons.js -->
+<body data-course="cpp" data-slug="TEN-FILE-KHONG-DUOI">
+  <header class="header">
+    <button class="icon-btn menu-btn" id="menu-btn" aria-label="Menu">☰</button>
+    <a class="logo" href="../index.html">Code<span>Viet</span></a>
+    <nav class="nav" id="nav"></nav>
+    <div class="header-right">
+      <input class="search" id="search" placeholder="Tìm bài học... (Enter)" />
+      <button class="icon-btn" id="theme-btn" aria-label="Đổi giao diện">Nền tối</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="article">
+      <div class="breadcrumb" id="breadcrumb"></div>
+      <h1>TIÊU ĐỀ BÀI</h1>
+      <div class="meta"><span>5 phút đọc</span><span>01/01/2027</span></div>
+
+      <p>Đoạn mở đầu ngắn giới thiệu bài.</p>
+      <div class="toc-inline" id="toc-inline"></div>
+
+      <h2>1. Mục thứ nhất</h2>
+      <p>Giải thích...</p>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    cout &lt;&lt; "Hello";
+    return 0;
+}</code></pre>
+      <div class="output"><div class="output-label">OUTPUT</div><pre>Hello</pre></div>
+
+      <div class="callout"><div class="callout-title">Lưu ý</div>Nội dung lưu ý.</div>
+      <div class="callout tip"><div class="callout-title">Mẹo</div>Nội dung mẹo.</div>
+      <div class="callout warn"><div class="callout-title">Cảnh báo</div>Nội dung cảnh báo.</div>
+
+      <h2>2. Bài tập</h2>
+      <div class="exercise">
+        <b>Bài 1:</b> Đề bài...
+        <details><summary>Xem lời giải</summary>
+<pre><code class="language-cpp">// lời giải</code></pre>
+        </details>
+      </div>
+
+      <!-- Video (tùy chọn): thay VIDEO_ID -->
+      <!-- <div class="video"><iframe src="https://www.youtube.com/embed/VIDEO_ID" allowfullscreen></iframe></div> -->
+
+      <nav class="pager" id="pager"></nav>
+    </main>
+
+    <aside class="toc" id="toc"></aside>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="../assets/lessons.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

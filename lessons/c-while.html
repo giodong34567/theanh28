@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vòng lặp While | CodeViet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<!-- File này được sinh tự động từ content/c/c-while.md. Sửa file .md rồi chạy: python3 tools/build.py -->
+<body data-course="c" data-slug="c-while">
+  <header class="header">
+    <button class="icon-btn menu-btn" id="menu-btn" aria-label="Menu">☰</button>
+    <a class="logo" href="../index.html">Code<span>Viet</span></a>
+    <nav class="nav" id="nav"></nav>
+    <div class="header-right">
+      <input class="search" id="search" placeholder="Tìm bài học... (Enter)" />
+      <button class="icon-btn" id="theme-btn" aria-label="Đổi giao diện">Nền tối</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="article">
+      <div class="breadcrumb" id="breadcrumb"></div>
+      <h1>Vòng lặp While</h1>
+      <div class="meta"><span>3 phút đọc</span><span>24/12/2026</span></div>
+<p><code>while</code> lặp <b>chừng nào</b> điều kiện còn đúng. Nó thường được dùng khi <b>không biết trước</b> số lần lặp.</p>
+      <div class="toc-inline" id="toc-inline"></div>
+<h2>1. Cú pháp</h2>
+<pre><code class="language-c">while (điều_kiện) {
+    // thân vòng lặp
+}</code></pre>
+<p>Điều kiện được kiểm tra <b>trước</b> mỗi lần lặp. Nếu ngay từ đầu điều kiện đã sai, thân vòng lặp không chạy lần nào.</p>
+<h2>2. Ví dụ: đếm chữ số</h2>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    long long n;
+    scanf(&quot;%lld&quot;, &amp;n);
+    int dem = 0, tong = 0;
+    while (n &gt; 0) {
+        tong += n % 10;   // lấy chữ số cuối
+        n /= 10;          // bỏ chữ số cuối
+        dem++;
+    }
+    printf(&quot;So chu so: %d\n&quot;, dem);
+    printf(&quot;Tong chu so: %d\n&quot;, tong);
+    return 0;
+}</code></pre>
+<div class="output input"><div class="output-label">INPUT</div><pre>2026</pre></div>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>So chu so: 4
+Tong chu so: 10</pre></div>
+<div class="callout"><div class="callout-title">Trường hợp n = 0</div><p>Với n = 0, vòng lặp không chạy và kết quả đếm là 0, trong khi số 0 có 1 chữ số. Hãy xử lý riêng trường hợp này khi cần.</p></div>
+<h2>3. Ví dụ: đảo ngược số</h2>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    int n = 12345, dao = 0;
+    while (n != 0) {
+        dao = dao * 10 + n % 10;
+        n /= 10;
+    }
+    printf(&quot;%d\n&quot;, dao);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>54321</pre></div>
+<h2>4. Đọc dữ liệu đến hết</h2>
+<p><code>scanf</code> trả về số giá trị đọc thành công. Khi hết dữ liệu, nó trả về <code>EOF</code>. Ta dùng điều này để đọc khi không biết có bao nhiêu số:</p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    int x, tong = 0;
+    while (scanf(&quot;%d&quot;, &amp;x) == 1) {
+        tong += x;
+    }
+    printf(&quot;Tong = %d\n&quot;, tong);
+    return 0;
+}</code></pre>
+<div class="output input"><div class="output-label">INPUT</div><pre>5 10 15 20</pre></div>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>Tong = 50</pre></div>
+<div class="callout warn"><div class="callout-title">Vòng lặp vô hạn</div><p>Nếu quên cập nhật biến trong điều kiện (ví dụ quên <code>n /= 10</code>), điều kiện luôn đúng và chương trình chạy mãi không dừng.</p></div>
+<h2>5. Bài tập</h2>
+<div class="exercise"><b>Bài 1: Tìm số nhỏ nhất k sao cho 1 + 2 + ... + k &gt; 1000.</b><details><summary>Xem lời giải</summary><pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    int k = 0, tong = 0;
+    while (tong &lt;= 1000) {
+        k++;
+        tong += k;
+    }
+    printf(&quot;k = %d\n&quot;, k);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>k = 45</pre></div></details></div>
+      <nav class="pager" id="pager"></nav>
+    </main>
+
+    <aside class="toc" id="toc"></aside>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="../assets/lessons.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

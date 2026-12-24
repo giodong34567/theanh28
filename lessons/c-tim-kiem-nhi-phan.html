@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tìm kiếm nhị phân | CodeViet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<!-- File này được sinh tự động từ content/c/c-tim-kiem-nhi-phan.md. Sửa file .md rồi chạy: python3 tools/build.py -->
+<body data-course="c" data-slug="c-tim-kiem-nhi-phan">
+  <header class="header">
+    <button class="icon-btn menu-btn" id="menu-btn" aria-label="Menu">☰</button>
+    <a class="logo" href="../index.html">Code<span>Viet</span></a>
+    <nav class="nav" id="nav"></nav>
+    <div class="header-right">
+      <input class="search" id="search" placeholder="Tìm bài học... (Enter)" />
+      <button class="icon-btn" id="theme-btn" aria-label="Đổi giao diện">Nền tối</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="article">
+      <div class="breadcrumb" id="breadcrumb"></div>
+      <h1>Tìm kiếm nhị phân</h1>
+      <div class="meta"><span>3 phút đọc</span><span>24/12/2026</span></div>
+<p><b>Tìm kiếm nhị phân</b> (binary search) tìm phần tử trong mảng <b>đã sắp xếp</b> bằng cách liên tục chia đôi vùng tìm kiếm. Với mảng 1 triệu phần tử, chỉ cần khoảng 20 lần so sánh.</p>
+      <div class="toc-inline" id="toc-inline"></div>
+<h2>1. Ý tưởng</h2>
+<ol><li>Xét phần tử ở giữa <code>a[mid]</code>.</li><li>Nếu bằng x: tìm thấy.</li><li>Nếu <code>a[mid] &lt; x</code>: x chỉ có thể nằm ở nửa <b>phải</b>.</li><li>Nếu <code>a[mid] &gt; x</code>: x chỉ có thể nằm ở nửa <b>trái</b>.</li><li>Lặp lại cho tới khi vùng tìm kiếm rỗng.</li></ol>
+<h2>2. Cài đặt</h2>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int nhiPhan(int a[], int n, int x) {
+    int l = 0, r = n - 1;
+    while (l &lt;= r) {
+        int mid = l + (r - l) / 2;
+        if (a[mid] == x) return mid;
+        if (a[mid] &lt; x) l = mid + 1;
+        else r = mid - 1;
+    }
+    return -1;
+}
+
+int main() {
+    int a[] = {1, 3, 5, 7, 9, 11, 13, 15};
+    int n = 8;
+    printf(&quot;%d\n&quot;, nhiPhan(a, n, 11));
+    printf(&quot;%d\n&quot;, nhiPhan(a, n, 1));
+    printf(&quot;%d\n&quot;, nhiPhan(a, n, 6));
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>5
+0
+-1</pre></div>
+<div class="callout tip"><div class="callout-title">Vì sao <code>l + (r - l) / 2</code>?</div><p>Viết <code>(l + r) / 2</code> có thể tràn số khi l và r rất lớn. Cách viết trên cho cùng kết quả nhưng an toàn.</p></div>
+<div class="callout warn"><div class="callout-title">Mảng phải được sắp xếp</div><p>Áp dụng tìm kiếm nhị phân lên mảng chưa sắp xếp sẽ cho kết quả sai. Hãy dùng <a href="c-qsort.html">qsort</a> trước.</p></div>
+<h2>3. Tìm vị trí đầu tiên lớn hơn hoặc bằng x</h2>
+<p>Biến thể rất hay dùng (gọi là <i>lower bound</i>), đặc biệt khi mảng có phần tử trùng:</p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int lowerBound(int a[], int n, int x) {
+    int l = 0, r = n;          // tìm trong [l, r)
+    while (l &lt; r) {
+        int mid = l + (r - l) / 2;
+        if (a[mid] &gt;= x) r = mid;
+        else l = mid + 1;
+    }
+    return l;                  // = n nếu mọi phần tử &lt; x
+}
+
+int main() {
+    int a[] = {1, 2, 4, 4, 4, 7, 9};
+    int n = 7;
+    printf(&quot;%d\n&quot;, lowerBound(a, n, 4));
+    printf(&quot;%d\n&quot;, lowerBound(a, n, 5));
+    printf(&quot;%d\n&quot;, lowerBound(a, n, 10));
+    // đếm số lần xuất hiện của 4
+    printf(&quot;%d\n&quot;, lowerBound(a, n, 5) - lowerBound(a, n, 4));
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>2
+5
+7
+3</pre></div>
+<h2>4. Hàm bsearch có sẵn</h2>
+<p><code>stdlib.h</code> cung cấp <code>bsearch</code>, dùng chung kiểu hàm so sánh với <code>qsort</code>:</p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+int cmp(const void *a, const void *b) {
+    int x = *(const int *)a, y = *(const int *)b;
+    return (x &gt; y) - (x &lt; y);
+}
+
+int main() {
+    int a[] = {2, 4, 6, 8, 10};
+    int x = 8;
+    int *p = bsearch(&amp;x, a, 5, sizeof(int), cmp);
+    if (p) printf(&quot;Tim thay tai vi tri %ld\n&quot;, (long)(p - a));
+    else printf(&quot;Khong tim thay\n&quot;);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>Tim thay tai vi tri 3</pre></div>
+<h2>5. So sánh</h2>
+<table><tr><th></th><th>Tuyến tính</th><th>Nhị phân</th></tr><tr><td>Yêu cầu</td><td>Không</td><td>Mảng đã sắp xếp</td></tr><tr><td>Độ phức tạp</td><td>O(n)</td><td>O(log n)</td></tr><tr><td>n = 10^6</td><td>~10^6 phép so sánh</td><td>~20 phép so sánh</td></tr></table>
+      <nav class="pager" id="pager"></nav>
+    </main>
+
+    <aside class="toc" id="toc"></aside>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="../assets/lessons.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

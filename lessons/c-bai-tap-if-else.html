@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bài tập If Else | CodeViet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<!-- File này được sinh tự động từ content/c/c-bai-tap-if-else.md. Sửa file .md rồi chạy: python3 tools/build.py -->
+<body data-course="c" data-slug="c-bai-tap-if-else">
+  <header class="header">
+    <button class="icon-btn menu-btn" id="menu-btn" aria-label="Menu">☰</button>
+    <a class="logo" href="../index.html">Code<span>Viet</span></a>
+    <nav class="nav" id="nav"></nav>
+    <div class="header-right">
+      <input class="search" id="search" placeholder="Tìm bài học... (Enter)" />
+      <button class="icon-btn" id="theme-btn" aria-label="Đổi giao diện">Nền tối</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="article">
+      <div class="breadcrumb" id="breadcrumb"></div>
+      <h1>Bài tập If Else</h1>
+      <div class="meta"><span>6 phút đọc</span><span>24/12/2026</span></div>
+<p>10 bài tập cơ bản để luyện câu lệnh <code>if</code>, <code>else</code> và <code>else if</code>. Mỗi bài đều có <b>ví dụ</b>, <b>gợi ý</b> và <b>lời giải</b>.</p>
+<p>Mẹo: trước khi viết code, hãy nói thành lời "<b>nếu</b> ... <b>thì</b> in ..., <b>ngược lại</b> in ...". Câu nói đó chính là câu lệnh <code>if - else</code> bạn cần viết. Sau khi làm xong, chạy thử với nhiều số khác nhau để chắc chắn chương trình đúng ở mọi trường hợp.</p>
+      <div class="toc-inline" id="toc-inline"></div>
+<h2>Bài tập</h2>
+<div class="exercise"><b>Bài 1: Đủ tuổi chưa?</b><p>Nhập tuổi. Nếu tuổi từ 18 trở lên thì in <code>Du tuoi</code>, ngược lại in <code>Chua du tuoi</code>.</p>
+<div class="output input"><div class="output-label">INPUT</div><pre>20</pre></div>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>Du tuoi</pre></div>
+<details><summary>Gợi ý</summary><p>"Từ 18 trở lên" nghĩa là <code>tuoi &gt;= 18</code>.</p></details>
+<details><summary>Xem lời giải</summary><pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    int tuoi;
+    scanf(&quot;%d&quot;, &amp;tuoi);
+    if (tuoi &gt;= 18) {
+        printf(&quot;Du tuoi\n&quot;);
+    } else {
+        printf(&quot;Chua du tuoi\n&quot;);
+    }
+    return 0;
+}</code></pre></details></div>
+<div class="exercise"><b>Bài 2: Chẵn hay lẻ</b><p>Nhập số nguyên n. In <code>n la so chan</code> hoặc <code>n la so le</code> (thay n bằng số đã nhập).</p>
+<div class="output input"><div class="output-label">INPUT</div><pre>7</pre></div>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>7 la so le</pre></div>
+<details><summary>Gợi ý</summary><p>Số chẵn là số chia hết cho 2, tức là số dư khi chia cho 2 bằng 0: <code>n % 2 == 0</code>.</p></details>
+<details><summary>Xem lời giải</summary><pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    int n;
+    scanf(&quot;%d&quot;, &amp;n);
+    if (n % 2 == 0) {
+        printf(&quot;%d la so chan\n&quot;, n);
+    } else {
+        printf(&quot;%d la so le\n&quot;, n);
+    }
+    return 0;
+}</code></pre></details></div>
+<div class="exercise"><b>Bài 3: Đậu hay trượt</b><p>Nhập điểm thi (số thực). Nếu điểm từ 5 trở lên in <code>Dau</code>, ngược lại in <code>Truot</code>.</p>
+<div class="output input"><div class="output-label">INPUT</div><pre>4.5</pre></div>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>Truot</pre></div>
+<details><summary>Gợi ý</summary><p>Điểm là số thực nên dùng <code>double</code> và nhập bằng <code>%lf</code>.</p></details>
+<details><summary>Xem lời giải</summary><pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    double diem;
+    scanf(&quot;%lf&quot;, &amp;diem);
+    if (diem &gt;= 5) {
+        printf(&quot;Dau\n&quot;);
+    } else {
+        printf(&quot;Truot\n&quot;);
+    }
+    return 0;
+}</code></pre></details></div>
+<div class="exercise"><b>Bài 4: Số lớn hơn</b><p>Nhập hai số nguyên a và b. In ra số lớn hơn. Nếu hai số bằng nhau thì in <code>Hai so bang nhau</code>.</p>
+<div class="output input"><div class="output-label">INPUT</div><pre>8 13</pre></div>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>13</pre></div>
+<details><summary>Gợi ý</summary><p>Có 3 trường hợp: a lớn hơn, b lớn hơn, hoặc bằng nhau. Dùng <code>if</code>, <code>else if</code>, <code>else</code>.</p></details>
+<details><summary>Xem lời giải</summary><pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    int a, b;
+    scanf(&quot;%d %d&quot;, &amp;a, &amp;b);
+    if (a &gt; b) {
+        printf(&quot;%d\n&quot;, a);
+    } else if (b &gt; a) {
+        printf(&quot;%d\n&quot;, b);
+    } else {
+        printf(&quot;Hai so bang nhau\n&quot;);
+    }
+    return 0;
+}</code></pre></details></div>
+<div class="exercise"><b>Bài 5: Dương, âm hay bằng 0</b><p>Nhập số nguyên n. In <code>So duong</code>, <code>So am</code> hoặc <code>So 0</code>.</p>
+<div class="output input"><div class="output-label">INPUT</div><pre>-6</pre></div>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>So am</pre></div>
+<details><summary>Gợi ý</summary><p>Ba trường hợp: <code>n &gt; 0</code>, <code>n &lt; 0</code>, và trường hợp còn lại là <code>n == 0</code>.</p></details>
+<details><summary>Xem lời giải</summary><pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    int n;
+    scanf(&quot;%d&quot;, &amp;n);
+    if (n &gt; 0) {
+        printf(&quot;So duong\n&quot;);
+    } else if (n &lt; 0) {
+        printf(&quot;So am\n&quot;);
+    } else {
+        printf(&quot;So 0\n&quot;);
+    }
+    return 0;
+}</code></pre></details></div>
+<div class="exercise"><b>Bài 6: Chia hết cho 5</b><p>Nhập số nguyên n. Kiểm tra n có chia hết cho 5 hay không, in <code>YES</code> hoặc <code>NO</code>.</p>
+<div class="output input"><div class="output-label">INPUT</div><pre>35</pre></div>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>YES</pre></div>
+<details><summary>Gợi ý</summary><p>n chia hết cho 5 khi số dư <code>n % 5</code> bằng 0.</p></details>
+<details><summary>Xem lời giải</summary><pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    int n;
+    scanf(&quot;%d&quot;, &amp;n);
+    if (n % 5 == 0) {
+        printf(&quot;YES\n&quot;);
+    } else {
+        printf(&quot;NO\n&quot;);
+    }
+    return 0;
+}</code></pre></details></div>
+<div class="exercise"><b>Bài 7: Trị tuyệt đối</b><p>Nhập số nguyên n. In ra trị tuyệt đối của n (nếu n âm thì bỏ dấu trừ). Không dùng hàm có sẵn, hãy dùng <code>if</code>.</p>
+<div class="output input"><div class="output-label">INPUT</div><pre>-9</pre></div>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>9</pre></div>
+<details><summary>Gợi ý</summary><p>Nếu n nhỏ hơn 0 thì đổi dấu: <code>n = -n;</code>. Sau đó in n. Ở bài này chỉ cần <code>if</code>, không cần <code>else</code>.</p></details>
+<details><summary>Xem lời giải</summary><pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    int n;
+    scanf(&quot;%d&quot;, &amp;n);
+    if (n &lt; 0) {
+        n = -n;
+    }
+    printf(&quot;%d\n&quot;, n);
+    return 0;
+}</code></pre></details></div>
+<div class="exercise"><b>Bài 8: Thời tiết</b><p>Nhập nhiệt độ (số nguyên). Nếu dưới 20 độ in <code>Lanh</code>, từ 20 đến 30 độ in <code>Mat me</code>, trên 30 độ in <code>Nong</code>.</p>
+<div class="output input"><div class="output-label">INPUT</div><pre>25</pre></div>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>Mat me</pre></div>
+<details><summary>Gợi ý</summary><p>Kiểm tra lần lượt: <code>if (t &lt; 20)</code> → Lạnh, <code>else if (t &lt;= 30)</code> → Mát mẻ, <code>else</code> → Nóng. Khi đã vào <code>else if</code> thì chắc chắn t ≥ 20 rồi, không cần viết lại.</p></details>
+<details><summary>Xem lời giải</summary><pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    int t;
+    scanf(&quot;%d&quot;, &amp;t);
+    if (t &lt; 20) {
+        printf(&quot;Lanh\n&quot;);
+    } else if (t &lt;= 30) {
+        printf(&quot;Mat me\n&quot;);
+    } else {
+        printf(&quot;Nong\n&quot;);
+    }
+    return 0;
+}</code></pre></details></div>
+<div class="exercise"><b>Bài 9: Có phải chữ số không?</b><p>Nhập một ký tự. Nếu là chữ số (từ <code>0</code> đến <code>9</code>) in <code>Chu so</code>, ngược lại in <code>Khong phai chu so</code>.</p>
+<div class="output input"><div class="output-label">INPUT</div><pre>7</pre></div>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>Chu so</pre></div>
+<details><summary>Gợi ý</summary><p>Ký tự là chữ số khi nó nằm trong khoảng từ <code>&#x27;0&#x27;</code> đến <code>&#x27;9&#x27;</code>: <code>c &gt;= &#x27;0&#x27; &amp;&amp; c &lt;= &#x27;9&#x27;</code>. Nhớ dùng dấu nháy đơn.</p></details>
+<details><summary>Xem lời giải</summary><pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    char c;
+    scanf(&quot;%c&quot;, &amp;c);
+    if (c &gt;= &#x27;0&#x27; &amp;&amp; c &lt;= &#x27;9&#x27;) {
+        printf(&quot;Chu so\n&quot;);
+    } else {
+        printf(&quot;Khong phai chu so\n&quot;);
+    }
+    return 0;
+}</code></pre></details></div>
+<div class="exercise"><b>Bài 10: Xếp loại học lực</b><p>Nhập điểm trung bình (số thực). Xếp loại theo bảng:</p>
+<table><tr><th>Điểm</th><th>Xếp loại</th></tr><tr><td>Từ 8 trở lên</td><td>Gioi</td></tr><tr><td>Từ 6.5 đến dưới 8</td><td>Kha</td></tr><tr><td>Từ 5 đến dưới 6.5</td><td>Trung binh</td></tr><tr><td>Dưới 5</td><td>Yeu</td></tr></table>
+<div class="output input"><div class="output-label">INPUT</div><pre>7</pre></div>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>Kha</pre></div>
+<details><summary>Gợi ý</summary><p>Kiểm tra từ điểm <b>cao xuống thấp</b>: <code>if (diem &gt;= 8)</code>, rồi <code>else if (diem &gt;= 6.5)</code>, rồi <code>else if (diem &gt;= 5)</code>, cuối cùng là <code>else</code>.</p></details>
+<details><summary>Xem lời giải</summary><pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    double diem;
+    scanf(&quot;%lf&quot;, &amp;diem);
+    if (diem &gt;= 8) {
+        printf(&quot;Gioi\n&quot;);
+    } else if (diem &gt;= 6.5) {
+        printf(&quot;Kha\n&quot;);
+    } else if (diem &gt;= 5) {
+        printf(&quot;Trung binh\n&quot;);
+    } else {
+        printf(&quot;Yeu\n&quot;);
+    }
+    return 0;
+}</code></pre></details></div>
+      <nav class="pager" id="pager"></nav>
+    </main>
+
+    <aside class="toc" id="toc"></aside>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="../assets/lessons.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

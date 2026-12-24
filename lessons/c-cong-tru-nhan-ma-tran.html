@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cộng, trừ, nhân 2 ma trận | CodeViet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<!-- File này được sinh tự động từ content/c/c-cong-tru-nhan-ma-tran.md. Sửa file .md rồi chạy: python3 tools/build.py -->
+<body data-course="c" data-slug="c-cong-tru-nhan-ma-tran">
+  <header class="header">
+    <button class="icon-btn menu-btn" id="menu-btn" aria-label="Menu">☰</button>
+    <a class="logo" href="../index.html">Code<span>Viet</span></a>
+    <nav class="nav" id="nav"></nav>
+    <div class="header-right">
+      <input class="search" id="search" placeholder="Tìm bài học... (Enter)" />
+      <button class="icon-btn" id="theme-btn" aria-label="Đổi giao diện">Nền tối</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="article">
+      <div class="breadcrumb" id="breadcrumb"></div>
+      <h1>Cộng, trừ, nhân 2 ma trận</h1>
+      <div class="meta"><span>3 phút đọc</span><span>24/12/2026</span></div>
+<p>Các phép toán cơ bản trên ma trận, nền tảng của đồ họa máy tính, xử lý ảnh và trí tuệ nhân tạo.</p>
+      <div class="toc-inline" id="toc-inline"></div>
+<h2>1. Cộng và trừ ma trận</h2>
+<p>Hai ma trận phải <b>cùng kích thước</b>. Kết quả cộng/trừ từng ô tương ứng: <code>C[i][j] = A[i][j] ± B[i][j]</code>.</p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    int n = 2, m = 3;
+    int a[2][3] = {{1, 2, 3}, {4, 5, 6}};
+    int b[2][3] = {{6, 5, 4}, {3, 2, 1}};
+    printf(&quot;A + B:\n&quot;);
+    for (int i = 0; i &lt; n; i++) {
+        for (int j = 0; j &lt; m; j++) printf(&quot;%3d&quot;, a[i][j] + b[i][j]);
+        printf(&quot;\n&quot;);
+    }
+    printf(&quot;A - B:\n&quot;);
+    for (int i = 0; i &lt; n; i++) {
+        for (int j = 0; j &lt; m; j++) printf(&quot;%3d&quot;, a[i][j] - b[i][j]);
+        printf(&quot;\n&quot;);
+    }
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>A + B:
+  7  7  7
+  7  7  7
+A - B:
+ -5 -3 -1
+  1  3  5</pre></div>
+<h2>2. Nhân ma trận</h2>
+<p>Ma trận A cỡ <b>n × m</b> nhân với B cỡ <b>m × p</b> được C cỡ <b>n × p</b> (số cột của A phải bằng số hàng của B):</p>
+<p><code>C[i][j] = A[i][0]·B[0][j] + A[i][1]·B[1][j] + ... + A[i][m-1]·B[m-1][j]</code></p>
+<p>Tức là ô <code>C[i][j]</code> bằng tích vô hướng của <b>hàng i của A</b> với <b>cột j của B</b>.</p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    int n = 2, m = 3, p = 2;
+    int a[2][3] = {{1, 2, 3}, {4, 5, 6}};
+    int b[3][2] = {{7, 8}, {9, 10}, {11, 12}};
+    int c[2][2] = {0};
+    for (int i = 0; i &lt; n; i++)
+        for (int j = 0; j &lt; p; j++)
+            for (int k = 0; k &lt; m; k++)
+                c[i][j] += a[i][k] * b[k][j];
+    for (int i = 0; i &lt; n; i++) {
+        for (int j = 0; j &lt; p; j++) printf(&quot;%5d&quot;, c[i][j]);
+        printf(&quot;\n&quot;);
+    }
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>   58   64
+  139  154</pre></div>
+<p>Ví dụ: <code>C[0][0] = 1·7 + 2·9 + 3·11 = 58</code>.</p>
+<div class="callout warn"><div class="callout-title">Nhân ma trận không giao hoán</div><p>Nói chung A × B ≠ B × A, thậm chí B × A có thể không tồn tại khi kích thước không khớp.</p></div>
+<h2>3. Lũy thừa ma trận</h2>
+<p>Ứng dụng thú vị: lũy thừa của ma trận <code>[[1, 1], [1, 0]]</code> sinh ra số Fibonacci.</p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+void nhan(long long a[2][2], long long b[2][2], long long c[2][2]) {
+    long long t[2][2] = {{0}};
+    for (int i = 0; i &lt; 2; i++)
+        for (int j = 0; j &lt; 2; j++)
+            for (int k = 0; k &lt; 2; k++) t[i][j] += a[i][k] * b[k][j];
+    for (int i = 0; i &lt; 2; i++)
+        for (int j = 0; j &lt; 2; j++) c[i][j] = t[i][j];
+}
+
+int main() {
+    long long m[2][2] = {{1, 1}, {1, 0}};
+    long long kq[2][2] = {{1, 0}, {0, 1}};   // ma trận đơn vị
+    for (int i = 0; i &lt; 10; i++) nhan(kq, m, kq);
+    printf(&quot;F(10) = %lld\n&quot;, kq[0][1]);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>F(10) = 55</pre></div>
+<h2>4. Bài tập</h2>
+<div class="exercise"><b>Bài 1: Nhập ma trận vuông A cấp n, tính A².</b><details><summary>Xem lời giải</summary><pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    int n, a[10][10], c[10][10] = {{0}};
+    scanf(&quot;%d&quot;, &amp;n);
+    for (int i = 0; i &lt; n; i++)
+        for (int j = 0; j &lt; n; j++) scanf(&quot;%d&quot;, &amp;a[i][j]);
+    for (int i = 0; i &lt; n; i++)
+        for (int j = 0; j &lt; n; j++)
+            for (int k = 0; k &lt; n; k++) c[i][j] += a[i][k] * a[k][j];
+    for (int i = 0; i &lt; n; i++) {
+        for (int j = 0; j &lt; n; j++) printf(&quot;%d &quot;, c[i][j]);
+        printf(&quot;\n&quot;);
+    }
+    return 0;
+}</code></pre>
+<div class="output input"><div class="output-label">INPUT</div><pre>2
+1 2
+3 4</pre></div>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>7 10
+15 22</pre></div></details></div>
+      <nav class="pager" id="pager"></nav>
+    </main>
+
+    <aside class="toc" id="toc"></aside>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="../assets/lessons.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

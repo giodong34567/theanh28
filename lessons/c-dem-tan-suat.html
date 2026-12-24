@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đếm tần suất ký tự | CodeViet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<!-- File này được sinh tự động từ content/c/c-dem-tan-suat.md. Sửa file .md rồi chạy: python3 tools/build.py -->
+<body data-course="c" data-slug="c-dem-tan-suat">
+  <header class="header">
+    <button class="icon-btn menu-btn" id="menu-btn" aria-label="Menu">☰</button>
+    <a class="logo" href="../index.html">Code<span>Viet</span></a>
+    <nav class="nav" id="nav"></nav>
+    <div class="header-right">
+      <input class="search" id="search" placeholder="Tìm bài học... (Enter)" />
+      <button class="icon-btn" id="theme-btn" aria-label="Đổi giao diện">Nền tối</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="article">
+      <div class="breadcrumb" id="breadcrumb"></div>
+      <h1>Đếm tần suất ký tự</h1>
+      <div class="meta"><span>3 phút đọc</span><span>24/12/2026</span></div>
+<p>Đếm mỗi ký tự xuất hiện bao nhiêu lần là ứng dụng trực tiếp của <a href="c-mang-danh-dau.html">mảng đánh dấu</a>: dùng <b>mã ASCII</b> của ký tự làm chỉ số mảng.</p>
+      <div class="toc-inline" id="toc-inline"></div>
+<h2>1. Đếm mọi ký tự</h2>
+<p>Bảng ASCII có 256 giá trị nên mảng đếm có 256 phần tử:</p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    char s[] = &quot;hello world&quot;;
+    int dem[256] = {0};
+    for (int i = 0; s[i]; i++) dem[(unsigned char)s[i]]++;
+    for (int c = 0; c &lt; 256; c++) {
+        if (dem[c] &gt; 0 &amp;&amp; c != &#x27; &#x27;) printf(&quot;%c: %d\n&quot;, c, dem[c]);
+    }
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>d: 1
+e: 1
+h: 1
+l: 3
+o: 2
+r: 1
+w: 1</pre></div>
+<p>Kết quả được in theo thứ tự bảng chữ cái vì ta duyệt mảng đếm theo mã ASCII tăng dần.</p>
+<h2>2. In theo thứ tự xuất hiện</h2>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    char s[] = &quot;programming&quot;;
+    int dem[256] = {0};
+    for (int i = 0; s[i]; i++) dem[(unsigned char)s[i]]++;
+    for (int i = 0; s[i]; i++) {
+        unsigned char c = s[i];
+        if (dem[c] &gt; 0) {
+            printf(&quot;%c%d &quot;, c, dem[c]);
+            dem[c] = 0;            // đánh dấu đã in
+        }
+    }
+    printf(&quot;\n&quot;);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>p1 r2 o1 g2 a1 m2 i1 n1</pre></div>
+<h2>3. Chỉ đếm chữ cái, không phân biệt hoa thường</h2>
+<p>Dùng mảng 26 phần tử với chỉ số <code>c - &#x27;a&#x27;</code>:</p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;ctype.h&gt;
+
+int main() {
+    char s[] = &quot;Hello, Hi There!&quot;;
+    int dem[26] = {0};
+    for (int i = 0; s[i]; i++)
+        if (isalpha((unsigned char)s[i])) dem[tolower((unsigned char)s[i]) - &#x27;a&#x27;]++;
+    for (int k = 0; k &lt; 26; k++)
+        if (dem[k]) printf(&quot;%c:%d &quot;, &#x27;a&#x27; + k, dem[k]);
+    printf(&quot;\n&quot;);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>e:3 h:3 i:1 l:2 o:1 r:1 t:1</pre></div>
+<h2>4. Kiểm tra hai xâu là hoán vị (anagram)</h2>
+<p>Hai xâu là hoán vị của nhau nếu mỗi ký tự xuất hiện cùng số lần:</p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int hoanVi(const char *a, const char *b) {
+    int dem[256] = {0};
+    for (int i = 0; a[i]; i++) dem[(unsigned char)a[i]]++;
+    for (int i = 0; b[i]; i++) dem[(unsigned char)b[i]]--;
+    for (int c = 0; c &lt; 256; c++) if (dem[c] != 0) return 0;
+    return 1;
+}
+
+int main() {
+    printf(&quot;%d\n&quot;, hoanVi(&quot;listen&quot;, &quot;silent&quot;));
+    printf(&quot;%d\n&quot;, hoanVi(&quot;abc&quot;, &quot;abd&quot;));
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>1
+0</pre></div>
+<h2>5. Bài tập</h2>
+<div class="exercise"><b>Bài 1: Tìm ký tự xuất hiện nhiều nhất trong xâu (chỉ gồm chữ thường). Nếu bằng nhau, chọn ký tự nhỏ hơn theo bảng chữ cái.</b><details><summary>Xem lời giải</summary><pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    char s[] = &quot;mississippi&quot;;
+    int dem[26] = {0};
+    for (int i = 0; s[i]; i++) dem[s[i] - &#x27;a&#x27;]++;
+    int best = 0;
+    for (int k = 1; k &lt; 26; k++) if (dem[k] &gt; dem[best]) best = k;
+    printf(&quot;%c %d\n&quot;, &#x27;a&#x27; + best, dem[best]);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>i 4</pre></div></details></div>
+      <nav class="pager" id="pager"></nav>
+    </main>
+
+    <aside class="toc" id="toc"></aside>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="../assets/lessons.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

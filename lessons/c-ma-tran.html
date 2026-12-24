@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ma trận và mảng 2 chiều | CodeViet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<!-- File này được sinh tự động từ content/c/c-ma-tran.md. Sửa file .md rồi chạy: python3 tools/build.py -->
+<body data-course="c" data-slug="c-ma-tran">
+  <header class="header">
+    <button class="icon-btn menu-btn" id="menu-btn" aria-label="Menu">☰</button>
+    <a class="logo" href="../index.html">Code<span>Viet</span></a>
+    <nav class="nav" id="nav"></nav>
+    <div class="header-right">
+      <input class="search" id="search" placeholder="Tìm bài học... (Enter)" />
+      <button class="icon-btn" id="theme-btn" aria-label="Đổi giao diện">Nền tối</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="article">
+      <div class="breadcrumb" id="breadcrumb"></div>
+      <h1>Ma trận và mảng 2 chiều</h1>
+      <div class="meta"><span>3 phút đọc</span><span>24/12/2026</span></div>
+<p>Ma trận là bảng số gồm n hàng, m cột, được lưu tự nhiên bằng mảng 2 chiều. Bài này đi qua các khái niệm về <b>ma trận vuông</b>: đường chéo, tam giác, chuyển vị, đối xứng.</p>
+      <div class="toc-inline" id="toc-inline"></div>
+<h2>1. Đường chéo</h2>
+<p>Với ma trận vuông cấp n:</p>
+<ul><li><b>Đường chéo chính</b>: các ô có <code>i == j</code>.</li><li><b>Đường chéo phụ</b>: các ô có <code>i + j == n - 1</code>.</li></ul>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    int n = 4;
+    int a[4][4] = {{1, 2, 3, 4}, {5, 6, 7, 8}, {9, 10, 11, 12}, {13, 14, 15, 16}};
+    int chinh = 0, phu = 0;
+    for (int i = 0; i &lt; n; i++) {
+        chinh += a[i][i];
+        phu += a[i][n - 1 - i];
+    }
+    printf(&quot;Cheo chinh: %d\n&quot;, chinh);
+    printf(&quot;Cheo phu: %d\n&quot;, phu);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>Cheo chinh: 34
+Cheo phu: 34</pre></div>
+<h2>2. Tam giác trên và tam giác dưới</h2>
+<ul><li>Tam giác <b>trên</b> đường chéo chính: <code>j &gt; i</code>.</li><li>Tam giác <b>dưới</b>: <code>j &lt; i</code>.</li></ul>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    int n = 3;
+    int a[3][3] = {{1, 2, 3}, {4, 5, 6}, {7, 8, 9}};
+    int tren = 0, duoi = 0;
+    for (int i = 0; i &lt; n; i++)
+        for (int j = 0; j &lt; n; j++) {
+            if (j &gt; i) tren += a[i][j];
+            else if (j &lt; i) duoi += a[i][j];
+        }
+    printf(&quot;Tren: %d, Duoi: %d\n&quot;, tren, duoi);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>Tren: 11, Duoi: 19</pre></div>
+<h2>3. Ma trận chuyển vị</h2>
+<p>Ma trận chuyển vị B của A (cỡ n × m) có cỡ m × n với <code>B[j][i] = A[i][j]</code>, tức là đổi hàng thành cột:</p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    int n = 2, m = 3;
+    int a[2][3] = {{1, 2, 3}, {4, 5, 6}};
+    int b[3][2];
+    for (int i = 0; i &lt; n; i++)
+        for (int j = 0; j &lt; m; j++) b[j][i] = a[i][j];
+    for (int i = 0; i &lt; m; i++) {
+        for (int j = 0; j &lt; n; j++) printf(&quot;%d &quot;, b[i][j]);
+        printf(&quot;\n&quot;);
+    }
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>1 4 
+2 5 
+3 6 </pre></div>
+<h2>4. Ma trận đối xứng</h2>
+<p>Ma trận vuông đối xứng nếu <code>a[i][j] == a[j][i]</code> với mọi i, j:</p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int doiXung(int a[][10], int n) {
+    for (int i = 0; i &lt; n; i++)
+        for (int j = i + 1; j &lt; n; j++)
+            if (a[i][j] != a[j][i]) return 0;
+    return 1;
+}
+
+int main() {
+    int a[10][10] = {{1, 7, 3}, {7, 4, 5}, {3, 5, 6}};
+    int b[10][10] = {{1, 2}, {3, 4}};
+    printf(&quot;%d %d\n&quot;, doiXung(a, 3), doiXung(b, 2));
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>1 0</pre></div>
+<h2>5. Ma trận đơn vị</h2>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    int n = 4;
+    for (int i = 0; i &lt; n; i++) {
+        for (int j = 0; j &lt; n; j++) printf(&quot;%d &quot;, i == j ? 1 : 0);
+        printf(&quot;\n&quot;);
+    }
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>1 0 0 0 
+0 1 0 0 
+0 0 1 0 
+0 0 0 1 </pre></div>
+      <nav class="pager" id="pager"></nav>
+    </main>
+
+    <aside class="toc" id="toc"></aside>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="../assets/lessons.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

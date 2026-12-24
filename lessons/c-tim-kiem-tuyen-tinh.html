@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tìm kiếm tuyến tính | CodeViet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<!-- File này được sinh tự động từ content/c/c-tim-kiem-tuyen-tinh.md. Sửa file .md rồi chạy: python3 tools/build.py -->
+<body data-course="c" data-slug="c-tim-kiem-tuyen-tinh">
+  <header class="header">
+    <button class="icon-btn menu-btn" id="menu-btn" aria-label="Menu">☰</button>
+    <a class="logo" href="../index.html">Code<span>Viet</span></a>
+    <nav class="nav" id="nav"></nav>
+    <div class="header-right">
+      <input class="search" id="search" placeholder="Tìm bài học... (Enter)" />
+      <button class="icon-btn" id="theme-btn" aria-label="Đổi giao diện">Nền tối</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="article">
+      <div class="breadcrumb" id="breadcrumb"></div>
+      <h1>Tìm kiếm tuyến tính</h1>
+      <div class="meta"><span>3 phút đọc</span><span>24/12/2026</span></div>
+<p><b>Tìm kiếm tuyến tính</b> (linear search) là cách tìm đơn giản nhất: duyệt lần lượt từng phần tử từ đầu đến cuối cho tới khi gặp giá trị cần tìm.</p>
+      <div class="toc-inline" id="toc-inline"></div>
+<h2>1. Cài đặt</h2>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int timKiem(int a[], int n, int x) {
+    for (int i = 0; i &lt; n; i++) {
+        if (a[i] == x) return i;   // trả về vị trí đầu tiên
+    }
+    return -1;                     // không tìm thấy
+}
+
+int main() {
+    int a[] = {7, 3, 9, 3, 5};
+    int n = 5;
+    printf(&quot;%d\n&quot;, timKiem(a, n, 3));
+    printf(&quot;%d\n&quot;, timKiem(a, n, 5));
+    printf(&quot;%d\n&quot;, timKiem(a, n, 8));
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>1
+4
+-1</pre></div>
+<h2>2. Độ phức tạp</h2>
+<ul><li>Trường hợp tốt nhất: phần tử ở đầu mảng, 1 phép so sánh.</li><li>Trường hợp xấu nhất: phần tử ở cuối hoặc không có, n phép so sánh.</li><li>Độ phức tạp: <b>O(n)</b>.</li></ul>
+<p>Ưu điểm là dùng được với <b>mọi mảng</b>, không cần sắp xếp trước.</p>
+<h2>3. Các biến thể</h2>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    int a[] = {4, 8, 4, 2, 4, 9};
+    int n = 6, x = 4;
+
+    // vị trí cuối cùng
+    int cuoi = -1;
+    for (int i = n - 1; i &gt;= 0; i--)
+        if (a[i] == x) { cuoi = i; break; }
+    printf(&quot;Vi tri cuoi: %d\n&quot;, cuoi);
+
+    // tất cả vị trí và số lần xuất hiện
+    int dem = 0;
+    printf(&quot;Cac vi tri: &quot;);
+    for (int i = 0; i &lt; n; i++)
+        if (a[i] == x) { printf(&quot;%d &quot;, i); dem++; }
+    printf(&quot;\nSo lan: %d\n&quot;, dem);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>Vi tri cuoi: 4
+Cac vi tri: 0 2 4 
+So lan: 3</pre></div>
+<h2>4. Tìm theo điều kiện</h2>
+<p>Tìm kiếm tuyến tính không chỉ tìm giá trị bằng x, mà có thể tìm phần tử đầu tiên <b>thỏa điều kiện</b> bất kỳ:</p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    int a[] = {3, 7, -2, 8, -5};
+    int n = 5;
+    int vt = -1;
+    for (int i = 0; i &lt; n; i++)
+        if (a[i] &lt; 0) { vt = i; break; }
+    if (vt != -1) printf(&quot;So am dau tien: a[%d] = %d\n&quot;, vt, a[vt]);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>So am dau tien: a[2] = -2</pre></div>
+<div class="callout tip"><div class="callout-title">Khi nào dùng?</div><p>Mảng nhỏ, chưa sắp xếp, hoặc chỉ tìm một vài lần. Nếu mảng lớn và cần tìm nhiều lần, hãy sắp xếp rồi dùng <a href="c-tim-kiem-nhi-phan.html">tìm kiếm nhị phân</a>.</p></div>
+      <nav class="pager" id="pager"></nav>
+    </main>
+
+    <aside class="toc" id="toc"></aside>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="../assets/lessons.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

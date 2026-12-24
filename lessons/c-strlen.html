@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hàm strlen() | CodeViet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<!-- File này được sinh tự động từ content/c/c-strlen.md. Sửa file .md rồi chạy: python3 tools/build.py -->
+<body data-course="c" data-slug="c-strlen">
+  <header class="header">
+    <button class="icon-btn menu-btn" id="menu-btn" aria-label="Menu">☰</button>
+    <a class="logo" href="../index.html">Code<span>Viet</span></a>
+    <nav class="nav" id="nav"></nav>
+    <div class="header-right">
+      <input class="search" id="search" placeholder="Tìm bài học... (Enter)" />
+      <button class="icon-btn" id="theme-btn" aria-label="Đổi giao diện">Nền tối</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="article">
+      <div class="breadcrumb" id="breadcrumb"></div>
+      <h1>Hàm strlen()</h1>
+      <div class="meta"><span>3 phút đọc</span><span>24/12/2026</span></div>
+<p><code>strlen(s)</code> trả về <b>độ dài</b> chuỗi s, tức số ký tự đứng trước <code>&#x27;\0&#x27;</code> (không tính <code>&#x27;\0&#x27;</code>). Hàm nằm trong <code>string.h</code> và trả về kiểu <code>size_t</code>.</p>
+      <div class="toc-inline" id="toc-inline"></div>
+<h2>1. Ví dụ</h2>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+int main() {
+    char s[50] = &quot;Hello&quot;;
+    printf(&quot;strlen = %zu\n&quot;, strlen(s));
+    printf(&quot;sizeof = %zu\n&quot;, sizeof(s));
+    printf(&quot;%zu\n&quot;, strlen(&quot;&quot;));
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>strlen = 5
+sizeof = 50
+0</pre></div>
+<div class="callout"><div class="callout-title">strlen khác sizeof</div><p><code>sizeof(s)</code> là kích thước <b>mảng</b> (50 byte), còn <code>strlen(s)</code> là số ký tự thực sự đang có trong chuỗi (5).</p></div>
+<h2>2. Tự viết hàm strlen</h2>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int doDai(const char *s) {
+    int n = 0;
+    while (s[n] != &#x27;\0&#x27;) n++;
+    return n;
+}
+
+int main() {
+    printf(&quot;%d\n&quot;, doDai(&quot;Lap trinh C&quot;));
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>11</pre></div>
+<h2>3. Lưu ý về hiệu năng</h2>
+<p><code>strlen</code> phải đếm từ đầu đến <code>&#x27;\0&#x27;</code> mỗi lần gọi. Viết như sau sẽ rất chậm với chuỗi dài, vì <code>strlen</code> bị gọi lại sau mỗi vòng lặp:</p>
+<pre><code class="language-c">for (int i = 0; i &lt; strlen(s); i++) { ... }   // O(n²)</code></pre>
+<p>Hãy tính trước một lần:</p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+int main() {
+    char s[] = &quot;abcdef&quot;;
+    int n = strlen(s);           // tính 1 lần
+    for (int i = n - 1; i &gt;= 0; i--) printf(&quot;%c&quot;, s[i]);
+    printf(&quot;\n&quot;);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>fedcba</pre></div>
+<h2>4. Độ dài sau khi đọc bằng fgets</h2>
+<p><code>fgets</code> giữ lại ký tự <code>&#x27;\n&#x27;</code> cuối dòng, làm độ dài tăng thêm 1. Cần xóa nó trước khi tính:</p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+int main() {
+    char s[100];
+    fgets(s, sizeof(s), stdin);
+    printf(&quot;Truoc: %zu\n&quot;, strlen(s));
+    s[strcspn(s, &quot;\n&quot;)] = &#x27;\0&#x27;;
+    printf(&quot;Sau: %zu\n&quot;, strlen(s));
+    return 0;
+}</code></pre>
+<div class="output input"><div class="output-label">INPUT</div><pre>xin chao</pre></div>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>Truoc: 9
+Sau: 8</pre></div>
+<h2>5. Bài tập</h2>
+<div class="exercise"><b>Bài 1: Nhập n từ (mỗi từ không có dấu cách), in ra từ dài nhất.</b><details><summary>Xem lời giải</summary><pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+int main() {
+    int n;
+    char w[100], dai[100] = &quot;&quot;;
+    scanf(&quot;%d&quot;, &amp;n);
+    for (int i = 0; i &lt; n; i++) {
+        scanf(&quot;%s&quot;, w);
+        if (strlen(w) &gt; strlen(dai)) strcpy(dai, w);
+    }
+    printf(&quot;%s\n&quot;, dai);
+    return 0;
+}</code></pre>
+<div class="output input"><div class="output-label">INPUT</div><pre>4
+code viet programming c</pre></div>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>programming</pre></div></details></div>
+      <nav class="pager" id="pager"></nav>
+    </main>
+
+    <aside class="toc" id="toc"></aside>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="../assets/lessons.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hàm strtok() | CodeViet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<!-- File này được sinh tự động từ content/c/c-strtok.md. Sửa file .md rồi chạy: python3 tools/build.py -->
+<body data-course="c" data-slug="c-strtok">
+  <header class="header">
+    <button class="icon-btn menu-btn" id="menu-btn" aria-label="Menu">☰</button>
+    <a class="logo" href="../index.html">Code<span>Viet</span></a>
+    <nav class="nav" id="nav"></nav>
+    <div class="header-right">
+      <input class="search" id="search" placeholder="Tìm bài học... (Enter)" />
+      <button class="icon-btn" id="theme-btn" aria-label="Đổi giao diện">Nền tối</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="article">
+      <div class="breadcrumb" id="breadcrumb"></div>
+      <h1>Hàm strtok()</h1>
+      <div class="meta"><span>3 phút đọc</span><span>24/12/2026</span></div>
+<p><code>strtok</code> dùng để <b>tách chuỗi</b> thành các phần (token) dựa trên các ký tự phân cách, ví dụ tách câu thành các từ, tách dữ liệu CSV theo dấu phẩy.</p>
+      <div class="toc-inline" id="toc-inline"></div>
+<h2>1. Cách dùng</h2>
+<ul><li>Lần gọi <b>đầu tiên</b>: <code>strtok(s, &quot;phân_cách&quot;)</code> trả về token đầu tiên.</li><li>Các lần gọi <b>tiếp theo</b>: <code>strtok(NULL, &quot;phân_cách&quot;)</code> để lấy token kế tiếp.</li><li>Khi hết token, hàm trả về <code>NULL</code>.</li></ul>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+int main() {
+    char s[] = &quot;hoc   lap trinh  C&quot;;
+    char *tu = strtok(s, &quot; &quot;);
+    while (tu != NULL) {
+        printf(&quot;[%s]\n&quot;, tu);
+        tu = strtok(NULL, &quot; &quot;);
+    }
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>[hoc]
+[lap]
+[trinh]
+[C]</pre></div>
+<p>Các dấu cách liên tiếp được tự động bỏ qua, không tạo ra token rỗng.</p>
+<h2>2. Nhiều ký tự phân cách</h2>
+<p>Chuỗi thứ hai là <b>tập</b> các ký tự phân cách, mỗi ký tự trong đó đều có tác dụng:</p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+#include &lt;stdlib.h&gt;
+
+int main() {
+    char s[] = &quot;10, 20;30 ,40&quot;;
+    int tong = 0;
+    for (char *p = strtok(s, &quot;,; &quot;); p != NULL; p = strtok(NULL, &quot;,; &quot;)) {
+        tong += atoi(p);
+    }
+    printf(&quot;Tong = %d\n&quot;, tong);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>Tong = 100</pre></div>
+<h2>3. Lưu các từ vào mảng</h2>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+int main() {
+    char s[] = &quot;Nguyen Van Binh&quot;;
+    char tu[10][30];
+    int n = 0;
+    for (char *p = strtok(s, &quot; &quot;); p; p = strtok(NULL, &quot; &quot;)) {
+        strcpy(tu[n++], p);
+    }
+    printf(&quot;So tu: %d\n&quot;, n);
+    printf(&quot;Ten: %s\n&quot;, tu[n - 1]);
+    printf(&quot;Ho: %s\n&quot;, tu[0]);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>So tu: 3
+Ten: Binh
+Ho: Nguyen</pre></div>
+<div class="callout warn"><div class="callout-title">strtok thay đổi chuỗi gốc</div><p><code>strtok</code> ghi <code>&#x27;\0&#x27;</code> đè lên các ký tự phân cách, nên chuỗi gốc bị <b>phá hỏng</b>. Nếu còn cần dùng chuỗi gốc, hãy sao chép ra trước bằng <code>strcpy</code>. Ngoài ra không dùng <code>strtok</code> trên chuỗi hằng (<code>char *s = &quot;...&quot;</code>).</p></div>
+<h2>4. Bài tập</h2>
+<div class="exercise"><b>Bài 1: Nhập một câu, in các từ theo thứ tự ngược lại.</b><details><summary>Xem lời giải</summary><pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+int main() {
+    char s[200], tu[50][50];
+    int n = 0;
+    fgets(s, sizeof(s), stdin);
+    for (char *p = strtok(s, &quot; \n&quot;); p; p = strtok(NULL, &quot; \n&quot;)) strcpy(tu[n++], p);
+    for (int i = n - 1; i &gt;= 0; i--) printf(&quot;%s &quot;, tu[i]);
+    printf(&quot;\n&quot;);
+    return 0;
+}</code></pre>
+<div class="output input"><div class="output-label">INPUT</div><pre>toi yeu lap trinh</pre></div>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>trinh lap yeu toi</pre></div></details></div>
+      <nav class="pager" id="pager"></nav>
+    </main>
+
+    <aside class="toc" id="toc"></aside>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="../assets/lessons.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Câu lệnh Goto | CodeViet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<!-- File này được sinh tự động từ content/c/c-goto.md. Sửa file .md rồi chạy: python3 tools/build.py -->
+<body data-course="c" data-slug="c-goto">
+  <header class="header">
+    <button class="icon-btn menu-btn" id="menu-btn" aria-label="Menu">☰</button>
+    <a class="logo" href="../index.html">Code<span>Viet</span></a>
+    <nav class="nav" id="nav"></nav>
+    <div class="header-right">
+      <input class="search" id="search" placeholder="Tìm bài học... (Enter)" />
+      <button class="icon-btn" id="theme-btn" aria-label="Đổi giao diện">Nền tối</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="article">
+      <div class="breadcrumb" id="breadcrumb"></div>
+      <h1>Câu lệnh Goto</h1>
+      <div class="meta"><span>3 phút đọc</span><span>24/12/2026</span></div>
+<p><code>goto</code> cho phép <b>nhảy</b> tới một vị trí (nhãn) bất kỳ trong cùng hàm. Đây là câu lệnh nên biết để đọc hiểu code, nhưng <b>hạn chế dùng</b>.</p>
+      <div class="toc-inline" id="toc-inline"></div>
+<h2>1. Cú pháp</h2>
+<pre><code class="language-c">goto ten_nhan;
+...
+ten_nhan:
+    // câu lệnh</code></pre>
+<h2>2. Ví dụ: nhập lại khi dữ liệu không hợp lệ</h2>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    int n;
+nhap:
+    printf(&quot;Nhap so duong: &quot;);
+    scanf(&quot;%d&quot;, &amp;n);
+    if (n &lt;= 0) {
+        printf(&quot;Sai!\n&quot;);
+        goto nhap;
+    }
+    printf(&quot;Ban da nhap %d\n&quot;, n);
+    return 0;
+}</code></pre>
+<div class="output input"><div class="output-label">INPUT</div><pre>-3
+0
+8</pre></div>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>Nhap so duong: Sai!
+Nhap so duong: Sai!
+Nhap so duong: Ban da nhap 8</pre></div>
+<p>Cách viết này có thể thay bằng vòng lặp <a href="c-do-while.html">do-while</a>, rõ ràng hơn nhiều.</p>
+<h2>3. Thoát khỏi nhiều vòng lặp lồng nhau</h2>
+<p>Đây là tình huống hiếm hoi mà <code>goto</code> thực sự hữu ích, vì <code>break</code> chỉ thoát được một vòng lặp:</p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    // tìm cặp (i, j) đầu tiên có i * j == 42
+    for (int i = 1; i &lt;= 10; i++) {
+        for (int j = 1; j &lt;= 10; j++) {
+            if (i * j == 42) {
+                printf(&quot;i = %d, j = %d\n&quot;, i, j);
+                goto xong;
+            }
+        }
+    }
+xong:
+    printf(&quot;Ket thuc\n&quot;);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>i = 6, j = 7
+Ket thuc</pre></div>
+<div class="callout warn"><div class="callout-title">Vì sao nên hạn chế goto?</div><p>Lạm dụng <code>goto</code> khiến luồng chương trình nhảy lung tung, rất khó đọc và gỡ lỗi (gọi là "code spaghetti"). Hầu hết trường hợp nên dùng <code>if</code>, vòng lặp, <code>break</code>, <code>return</code> hoặc tách hàm.</p></div>
+      <nav class="pager" id="pager"></nav>
+    </main>
+
+    <aside class="toc" id="toc"></aside>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="../assets/lessons.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

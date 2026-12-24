@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vòng lặp For | CodeViet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<!-- File này được sinh tự động từ content/c/c-for.md. Sửa file .md rồi chạy: python3 tools/build.py -->
+<body data-course="c" data-slug="c-for">
+  <header class="header">
+    <button class="icon-btn menu-btn" id="menu-btn" aria-label="Menu">☰</button>
+    <a class="logo" href="../index.html">Code<span>Viet</span></a>
+    <nav class="nav" id="nav"></nav>
+    <div class="header-right">
+      <input class="search" id="search" placeholder="Tìm bài học... (Enter)" />
+      <button class="icon-btn" id="theme-btn" aria-label="Đổi giao diện">Nền tối</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="article">
+      <div class="breadcrumb" id="breadcrumb"></div>
+      <h1>Vòng lặp For</h1>
+      <div class="meta"><span>3 phút đọc</span><span>24/12/2026</span></div>
+<p>Vòng lặp giúp thực hiện một đoạn code <b>nhiều lần</b>. <code>for</code> thường dùng khi biết trước số lần lặp.</p>
+      <div class="toc-inline" id="toc-inline"></div>
+<h2>1. Cú pháp</h2>
+<pre><code class="language-c">for (khởi_tạo; điều_kiện; cập_nhật) {
+    // thân vòng lặp
+}</code></pre>
+<p>Thứ tự thực hiện:</p>
+<ol><li>Chạy <b>khởi tạo</b> (chỉ một lần).</li><li>Kiểm tra <b>điều kiện</b>: sai thì thoát vòng lặp.</li><li>Chạy <b>thân</b> vòng lặp.</li><li>Chạy <b>cập nhật</b>, quay lại bước 2.</li></ol>
+<h2>2. Ví dụ cơ bản</h2>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    for (int i = 1; i &lt;= 5; i++) {
+        printf(&quot;%d &quot;, i);
+    }
+    printf(&quot;\n&quot;);
+    for (int i = 10; i &gt; 0; i -= 3) {
+        printf(&quot;%d &quot;, i);
+    }
+    printf(&quot;\n&quot;);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>1 2 3 4 5 
+10 7 4 1 </pre></div>
+<h2>3. Tính tổng và giai thừa</h2>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    int n;
+    scanf(&quot;%d&quot;, &amp;n);
+    long long tong = 0, gt = 1;
+    for (int i = 1; i &lt;= n; i++) {
+        tong += i;
+        gt *= i;
+    }
+    printf(&quot;Tong 1..%d = %lld\n&quot;, n, tong);
+    printf(&quot;%d! = %lld\n&quot;, n, gt);
+    return 0;
+}</code></pre>
+<div class="output input"><div class="output-label">INPUT</div><pre>10</pre></div>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>Tong 1..10 = 55
+10! = 3628800</pre></div>
+<div class="callout tip"><div class="callout-title">Biến tích lũy</div><p>Biến tổng khởi tạo bằng <b>0</b>, biến tích khởi tạo bằng <b>1</b>. Dùng <code>long long</code> vì giai thừa tăng rất nhanh.</p></div>
+<h2>4. Vòng lặp lồng nhau</h2>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    int n = 4;
+    for (int i = 1; i &lt;= n; i++) {
+        for (int j = 1; j &lt;= i; j++) {
+            printf(&quot;*&quot;);
+        }
+        printf(&quot;\n&quot;);
+    }
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>*
+**
+***
+****</pre></div>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    // bảng cửu chương 2 đến 4, nhân 1 đến 3
+    for (int i = 1; i &lt;= 3; i++) {
+        for (int j = 2; j &lt;= 4; j++) {
+            printf(&quot;%d x %d = %-3d &quot;, j, i, j * i);
+        }
+        printf(&quot;\n&quot;);
+    }
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>2 x 1 = 2   3 x 1 = 3   4 x 1 = 4
+2 x 2 = 4   3 x 2 = 6   4 x 2 = 8
+2 x 3 = 6   3 x 3 = 9   4 x 3 = 12</pre></div>
+<div class="callout warn"><div class="callout-title">Lỗi hay gặp</div><ul><li><code>for (int i = 0; i &lt; n; i++);</code> có dấu <code>;</code> thừa: thân vòng lặp bị rỗng.</li><li>Dùng <code>i &lt;= n</code> hay <code>i &lt; n</code> cần cân nhắc kỹ để không thừa hoặc thiếu một lần lặp.</li></ul></div>
+<h2>5. Bài tập</h2>
+<div class="exercise"><b>Bài 1: Nhập n, in ra tất cả ước của n.</b><details><summary>Xem lời giải</summary><pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    int n;
+    scanf(&quot;%d&quot;, &amp;n);
+    for (int i = 1; i &lt;= n; i++) {
+        if (n % i == 0) printf(&quot;%d &quot;, i);
+    }
+    printf(&quot;\n&quot;);
+    return 0;
+}</code></pre>
+<div class="output input"><div class="output-label">INPUT</div><pre>12</pre></div>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>1 2 3 4 6 12</pre></div></details></div>
+<div class="exercise"><b>Bài 2: In tam giác số với n = 4 như sau: dòng i in các số từ 1 đến i.</b><details><summary>Xem lời giải</summary><pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    int n = 4;
+    for (int i = 1; i &lt;= n; i++) {
+        for (int j = 1; j &lt;= i; j++) printf(&quot;%d &quot;, j);
+        printf(&quot;\n&quot;);
+    }
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>1
+1 2
+1 2 3
+1 2 3 4</pre></div></details></div>
+      <nav class="pager" id="pager"></nav>
+    </main>
+
+    <aside class="toc" id="toc"></aside>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="../assets/lessons.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

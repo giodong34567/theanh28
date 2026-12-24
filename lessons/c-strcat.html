@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hàm strcat() và strncat() | CodeViet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<!-- File này được sinh tự động từ content/c/c-strcat.md. Sửa file .md rồi chạy: python3 tools/build.py -->
+<body data-course="c" data-slug="c-strcat">
+  <header class="header">
+    <button class="icon-btn menu-btn" id="menu-btn" aria-label="Menu">☰</button>
+    <a class="logo" href="../index.html">Code<span>Viet</span></a>
+    <nav class="nav" id="nav"></nav>
+    <div class="header-right">
+      <input class="search" id="search" placeholder="Tìm bài học... (Enter)" />
+      <button class="icon-btn" id="theme-btn" aria-label="Đổi giao diện">Nền tối</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="article">
+      <div class="breadcrumb" id="breadcrumb"></div>
+      <h1>Hàm strcat() và strncat()</h1>
+      <div class="meta"><span>3 phút đọc</span><span>24/12/2026</span></div>
+<p><code>strcat</code> và <code>strncat</code> dùng để <b>nối</b> một chuỗi vào cuối chuỗi khác. Cả hai nằm trong <code>string.h</code>.</p>
+      <div class="toc-inline" id="toc-inline"></div>
+<h2>1. strcat</h2>
+<p><code>strcat(dich, nguon)</code> nối chuỗi nguồn vào sau chuỗi đích:</p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+int main() {
+    char s[50] = &quot;Lap trinh&quot;;
+    strcat(s, &quot; &quot;);
+    strcat(s, &quot;C&quot;);
+    strcat(s, &quot; co ban&quot;);
+    printf(&quot;%s\n&quot;, s);
+    printf(&quot;%zu\n&quot;, strlen(s));
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>Lap trinh C co ban
+18</pre></div>
+<div class="callout warn"><div class="callout-title">Chuỗi đích phải đủ chỗ</div><p>Mảng đích phải đủ lớn để chứa <b>cả hai</b> chuỗi cộng thêm <code>&#x27;\0&#x27;</code>. Chuỗi đích cũng phải được khởi tạo (ví dụ <code>char s[50] = &quot;&quot;;</code>), nếu không <code>strcat</code> sẽ tìm <code>&#x27;\0&#x27;</code> trong vùng nhớ rác.</p></div>
+<h2>2. strncat</h2>
+<p><code>strncat(dich, nguon, n)</code> chỉ nối <b>tối đa n ký tự</b> của nguồn và <b>luôn</b> thêm <code>&#x27;\0&#x27;</code> vào cuối:</p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+int main() {
+    char s[30] = &quot;Hello &quot;;
+    strncat(s, &quot;Worldwide&quot;, 5);
+    printf(&quot;%s\n&quot;, s);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>Hello World</pre></div>
+<h2>3. Ghép chuỗi từ nhiều phần</h2>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+int main() {
+    char ho[] = &quot;Tran&quot;, dem[] = &quot;Thi&quot;, ten[] = &quot;Mai&quot;;
+    char hoTen[100] = &quot;&quot;;
+    strcat(hoTen, ho);
+    strcat(hoTen, &quot; &quot;);
+    strcat(hoTen, dem);
+    strcat(hoTen, &quot; &quot;);
+    strcat(hoTen, ten);
+    printf(&quot;%s\n&quot;, hoTen);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>Tran Thi Mai</pre></div>
+<h2>4. Cách khác: sprintf</h2>
+<p><code>sprintf</code> hoạt động như <code>printf</code> nhưng ghi kết quả vào chuỗi, rất tiện khi ghép chuỗi với số. Dùng <code>snprintf</code> để giới hạn độ dài an toàn:</p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    char s[100];
+    int tuoi = 20;
+    double diem = 8.5;
+    snprintf(s, sizeof(s), &quot;Tuoi %d, diem %.1f&quot;, tuoi, diem);
+    printf(&quot;%s\n&quot;, s);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>Tuoi 20, diem 8.5</pre></div>
+<h2>5. Tự viết strcat</h2>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+void noi(char *dich, const char *nguon) {
+    int i = 0, j = 0;
+    while (dich[i]) i++;            // tìm cuối chuỗi đích
+    while (nguon[j]) dich[i++] = nguon[j++];
+    dich[i] = &#x27;\0&#x27;;
+}
+
+int main() {
+    char s[30] = &quot;abc&quot;;
+    noi(s, &quot;xyz&quot;);
+    printf(&quot;%s\n&quot;, s);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>abcxyz</pre></div>
+      <nav class="pager" id="pager"></nav>
+    </main>
+
+    <aside class="toc" id="toc"></aside>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="../assets/lessons.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

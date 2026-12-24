@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Xâu đối xứng | CodeViet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<!-- File này được sinh tự động từ content/c/c-xau-doi-xung.md. Sửa file .md rồi chạy: python3 tools/build.py -->
+<body data-course="c" data-slug="c-xau-doi-xung">
+  <header class="header">
+    <button class="icon-btn menu-btn" id="menu-btn" aria-label="Menu">☰</button>
+    <a class="logo" href="../index.html">Code<span>Viet</span></a>
+    <nav class="nav" id="nav"></nav>
+    <div class="header-right">
+      <input class="search" id="search" placeholder="Tìm bài học... (Enter)" />
+      <button class="icon-btn" id="theme-btn" aria-label="Đổi giao diện">Nền tối</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="article">
+      <div class="breadcrumb" id="breadcrumb"></div>
+      <h1>Xâu đối xứng</h1>
+      <div class="meta"><span>3 phút đọc</span><span>24/12/2026</span></div>
+<p><b>Xâu đối xứng</b> (palindrome) là xâu đọc xuôi hay đọc ngược đều giống nhau, ví dụ <code>&quot;level&quot;</code>, <code>&quot;abba&quot;</code>, <code>&quot;racecar&quot;</code>.</p>
+      <div class="toc-inline" id="toc-inline"></div>
+<h2>1. Kiểm tra bằng hai con trỏ</h2>
+<p>So sánh ký tự đầu với ký tự cuối, rồi dịch dần vào giữa:</p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+int doiXung(const char *s) {
+    int l = 0, r = strlen(s) - 1;
+    while (l &lt; r) {
+        if (s[l] != s[r]) return 0;
+        l++;
+        r--;
+    }
+    return 1;
+}
+
+int main() {
+    char *a[] = {&quot;level&quot;, &quot;abba&quot;, &quot;hello&quot;, &quot;x&quot;, &quot;abca&quot;};
+    for (int i = 0; i &lt; 5; i++)
+        printf(&quot;%s: %s\n&quot;, a[i], doiXung(a[i]) ? &quot;YES&quot; : &quot;NO&quot;);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>level: YES
+abba: YES
+hello: NO
+x: YES
+abca: NO</pre></div>
+<h2>2. Bỏ qua dấu cách và hoa thường</h2>
+<p>Câu như <code>&quot;Never odd or even&quot;</code> vẫn được coi là đối xứng nếu bỏ dấu cách và không phân biệt hoa thường:</p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+#include &lt;ctype.h&gt;
+
+int doiXungCau(const char *s) {
+    int l = 0, r = strlen(s) - 1;
+    while (l &lt; r) {
+        if (!isalnum((unsigned char)s[l])) { l++; continue; }
+        if (!isalnum((unsigned char)s[r])) { r--; continue; }
+        if (tolower((unsigned char)s[l]) != tolower((unsigned char)s[r])) return 0;
+        l++;
+        r--;
+    }
+    return 1;
+}
+
+int main() {
+    printf(&quot;%d\n&quot;, doiXungCau(&quot;Never odd or even&quot;));
+    printf(&quot;%d\n&quot;, doiXungCau(&quot;A man, a plan, a canal: Panama&quot;));
+    printf(&quot;%d\n&quot;, doiXungCau(&quot;Hello world&quot;));
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>1
+1
+0</pre></div>
+<h2>3. Xâu con đối xứng dài nhất</h2>
+<p>Với mỗi vị trí, coi nó là <b>tâm</b> và mở rộng sang hai bên chừng nào hai đầu còn bằng nhau. Cần xét cả tâm lẻ (một ký tự) và tâm chẵn (giữa hai ký tự):</p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+int main() {
+    char s[] = &quot;abacdcabba&quot;;
+    int n = strlen(s), batDau = 0, dai = 1;
+    for (int c = 0; c &lt; n; c++) {
+        for (int k = 0; k &lt; 2; k++) {        // k = 0: tâm lẻ, k = 1: tâm chẵn
+            int l = c, r = c + k;
+            while (l &gt;= 0 &amp;&amp; r &lt; n &amp;&amp; s[l] == s[r]) { l--; r++; }
+            if (r - l - 1 &gt; dai) { dai = r - l - 1; batDau = l + 1; }
+        }
+    }
+    printf(&quot;%.*s (do dai %d)\n&quot;, dai, s + batDau, dai);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>bacdcab (do dai 7)</pre></div>
+<div class="callout tip"><div class="callout-title"><code>%.*s</code></div><p>Đặc tả <code>%.*s</code> in đúng <code>dai</code> ký tự bắt đầu từ <code>s + batDau</code>, không cần tạo chuỗi con.</p></div>
+<h2>4. Bài tập</h2>
+<div class="exercise"><b>Bài 1: Đếm số từ đối xứng trong một câu.</b><details><summary>Xem lời giải</summary><pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+int doiXung(const char *s) {
+    int l = 0, r = strlen(s) - 1;
+    while (l &lt; r) if (s[l++] != s[r--]) return 0;
+    return 1;
+}
+
+int main() {
+    char s[] = &quot;anna di xe level o noon&quot;;
+    int dem = 0;
+    for (char *p = strtok(s, &quot; &quot;); p; p = strtok(NULL, &quot; &quot;)) dem += doiXung(p);
+    printf(&quot;%d\n&quot;, dem);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>4</pre></div></details></div>
+      <nav class="pager" id="pager"></nav>
+    </main>
+
+    <aside class="toc" id="toc"></aside>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="../assets/lessons.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

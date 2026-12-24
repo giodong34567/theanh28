@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Printf và Scanf - Nhập xuất dữ liệu | CodeViet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<!-- File này được sinh tự động từ content/c/c-printf-scanf.md. Sửa file .md rồi chạy: python3 tools/build.py -->
+<body data-course="c" data-slug="c-printf-scanf">
+  <header class="header">
+    <button class="icon-btn menu-btn" id="menu-btn" aria-label="Menu">☰</button>
+    <a class="logo" href="../index.html">Code<span>Viet</span></a>
+    <nav class="nav" id="nav"></nav>
+    <div class="header-right">
+      <input class="search" id="search" placeholder="Tìm bài học... (Enter)" />
+      <button class="icon-btn" id="theme-btn" aria-label="Đổi giao diện">Nền tối</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="article">
+      <div class="breadcrumb" id="breadcrumb"></div>
+      <h1>Printf và Scanf - Nhập xuất dữ liệu</h1>
+      <div class="meta"><span>3 phút đọc</span><span>24/12/2026</span></div>
+<p><code>printf</code> dùng để in dữ liệu ra màn hình, <code>scanf</code> dùng để đọc dữ liệu người dùng nhập từ bàn phím. Cả hai nằm trong thư viện <code>stdio.h</code>.</p>
+      <div class="toc-inline" id="toc-inline"></div>
+<h2>1. Hàm printf</h2>
+<p>Cú pháp: <code>printf(&quot;chuỗi định dạng&quot;, giá_trị_1, giá_trị_2, ...);</code></p>
+<p>Trong chuỗi định dạng, mỗi <b>đặc tả</b> (bắt đầu bằng <code>%</code>) sẽ được thay bằng một giá trị theo thứ tự:</p>
+<table><tr><th>Đặc tả</th><th>Kiểu</th></tr><tr><td><code>%d</code></td><td><code>int</code></td></tr><tr><td><code>%lld</code></td><td><code>long long</code></td></tr><tr><td><code>%u</code></td><td><code>unsigned int</code></td></tr><tr><td><code>%f</code></td><td><code>float</code>, <code>double</code></td></tr><tr><td><code>%c</code></td><td><code>char</code></td></tr><tr><td><code>%s</code></td><td>chuỗi</td></tr><tr><td><code>%x</code></td><td>số nguyên dạng hệ 16</td></tr><tr><td><code>%%</code></td><td>in ra dấu <code>%</code></td></tr></table>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    int tuoi = 20;
+    double diem = 8.756;
+    char loai = &#x27;A&#x27;;
+    printf(&quot;Tuoi %d, diem %f, loai %c\n&quot;, tuoi, diem, loai);
+    printf(&quot;Diem lam tron 2 chu so: %.2f\n&quot;, diem);
+    printf(&quot;Ti le: 50%%\n&quot;);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>Tuoi 20, diem 8.756000, loai A
+Diem lam tron 2 chu so: 8.76
+Ti le: 50%</pre></div>
+<h2>2. Căn lề khi in</h2>
+<p>Thêm số vào giữa <code>%</code> và chữ cái để quy định độ rộng:</p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    printf(&quot;[%5d]\n&quot;, 42);     // căn phải, rộng 5
+    printf(&quot;[%-5d]\n&quot;, 42);    // căn trái, rộng 5
+    printf(&quot;[%05d]\n&quot;, 42);    // thêm số 0 phía trước
+    printf(&quot;[%8.3f]\n&quot;, 3.14159);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>[   42]
+[42   ]
+[00042]
+[   3.142]</pre></div>
+<h2>3. Hàm scanf</h2>
+<p>Cú pháp: <code>scanf(&quot;đặc tả&quot;, &amp;biến1, &amp;biến2, ...);</code>. Dấu <code>&amp;</code> lấy <b>địa chỉ</b> của biến để <code>scanf</code> ghi giá trị vào đó.</p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    int a, b;
+    double x;
+    scanf(&quot;%d %d&quot;, &amp;a, &amp;b);
+    scanf(&quot;%lf&quot;, &amp;x);
+    printf(&quot;Tong = %d\n&quot;, a + b);
+    printf(&quot;x = %.1f\n&quot;, x);
+    return 0;
+}</code></pre>
+<div class="output input"><div class="output-label">INPUT</div><pre>3 5
+2.5</pre></div>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>Tong = 8
+x = 2.5</pre></div>
+<div class="callout warn"><div class="callout-title">Lưu ý với scanf</div><ul><li>Quên dấu <code>&amp;</code> là lỗi rất phổ biến, chương trình có thể bị crash.</li><li>Đọc <code>double</code> phải dùng <code>%lf</code>, còn in <code>double</code> dùng <code>%f</code> hay <code>%lf</code> đều được.</li></ul></div>
+<h2>4. Đọc ký tự sau khi đọc số</h2>
+<p>Sau khi nhập số, phím Enter (<code>\n</code>) vẫn còn trong bộ đệm. Nếu tiếp theo đọc <code>%c</code>, ký tự đọc được sẽ là <code>\n</code>. Cách xử lý: thêm dấu cách trước <code>%c</code> để bỏ qua khoảng trắng.</p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    int n;
+    char c;
+    scanf(&quot;%d&quot;, &amp;n);
+    scanf(&quot; %c&quot;, &amp;c);   // có dấu cách trước %c
+    printf(&quot;n = %d, c = %c\n&quot;, n, c);
+    return 0;
+}</code></pre>
+<div class="output input"><div class="output-label">INPUT</div><pre>7
+K</pre></div>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>n = 7, c = K</pre></div>
+<h2>5. Bài tập</h2>
+<div class="exercise"><b>Bài 1: Nhập chiều dài, chiều rộng hình chữ nhật (số thực). In chu vi và diện tích, lấy 2 chữ số sau dấu phẩy.</b><details><summary>Xem lời giải</summary><pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    double d, r;
+    scanf(&quot;%lf %lf&quot;, &amp;d, &amp;r);
+    printf(&quot;Chu vi = %.2f\n&quot;, 2 * (d + r));
+    printf(&quot;Dien tich = %.2f\n&quot;, d * r);
+    return 0;
+}</code></pre>
+<div class="output input"><div class="output-label">INPUT</div><pre>4.5 2</pre></div>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>Chu vi = 13.00
+Dien tich = 9.00</pre></div></details></div>
+      <nav class="pager" id="pager"></nav>
+    </main>
+
+    <aside class="toc" id="toc"></aside>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="../assets/lessons.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

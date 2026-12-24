@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>If Else | CodeViet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<!-- File này được sinh tự động từ content/c/c-if-else.md. Sửa file .md rồi chạy: python3 tools/build.py -->
+<body data-course="c" data-slug="c-if-else">
+  <header class="header">
+    <button class="icon-btn menu-btn" id="menu-btn" aria-label="Menu">☰</button>
+    <a class="logo" href="../index.html">Code<span>Viet</span></a>
+    <nav class="nav" id="nav"></nav>
+    <div class="header-right">
+      <input class="search" id="search" placeholder="Tìm bài học... (Enter)" />
+      <button class="icon-btn" id="theme-btn" aria-label="Đổi giao diện">Nền tối</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="article">
+      <div class="breadcrumb" id="breadcrumb"></div>
+      <h1>If Else</h1>
+      <div class="meta"><span>3 phút đọc</span><span>24/12/2026</span></div>
+<p>Câu lệnh <code>if</code> cho phép chương trình <b>ra quyết định</b>: chỉ thực hiện một đoạn code khi điều kiện đúng.</p>
+      <div class="toc-inline" id="toc-inline"></div>
+<h2>1. Câu lệnh if</h2>
+<pre><code class="language-c">if (điều_kiện) {
+    // chạy khi điều kiện đúng (khác 0)
+}</code></pre>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    int diem;
+    scanf(&quot;%d&quot;, &amp;diem);
+    if (diem &gt;= 5) {
+        printf(&quot;Ban da qua mon\n&quot;);
+    }
+    printf(&quot;Ket thuc\n&quot;);
+    return 0;
+}</code></pre>
+<div class="output input"><div class="output-label">INPUT</div><pre>7</pre></div>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>Ban da qua mon
+Ket thuc</pre></div>
+<p>Trong C, mọi giá trị <b>khác 0</b> được coi là đúng, giá trị <b>0</b> là sai.</p>
+<h2>2. Câu lệnh if - else</h2>
+<p><code>else</code> chạy khi điều kiện sai:</p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    int n;
+    scanf(&quot;%d&quot;, &amp;n);
+    if (n % 2 == 0) {
+        printf(&quot;%d la so chan\n&quot;, n);
+    } else {
+        printf(&quot;%d la so le\n&quot;, n);
+    }
+    return 0;
+}</code></pre>
+<div class="output input"><div class="output-label">INPUT</div><pre>13</pre></div>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>13 la so le</pre></div>
+<div class="callout tip"><div class="callout-title">Ngoặc nhọn</div><p>Nếu thân <code>if</code> chỉ có <b>một câu lệnh</b> thì có thể bỏ <code>{}</code>. Tuy nhiên nên luôn viết <code>{}</code> để tránh lỗi khi thêm lệnh sau này.</p></div>
+<h2>3. Kết hợp nhiều điều kiện</h2>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    int nam;
+    scanf(&quot;%d&quot;, &amp;nam);
+    if ((nam % 4 == 0 &amp;&amp; nam % 100 != 0) || nam % 400 == 0) {
+        printf(&quot;%d la nam nhuan\n&quot;, nam);
+    } else {
+        printf(&quot;%d khong phai nam nhuan\n&quot;, nam);
+    }
+    return 0;
+}</code></pre>
+<div class="output input"><div class="output-label">INPUT</div><pre>2024</pre></div>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>2024 la nam nhuan</pre></div>
+<h2>4. If lồng nhau</h2>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    int a, b, c;
+    scanf(&quot;%d %d %d&quot;, &amp;a, &amp;b, &amp;c);
+    int max;
+    if (a &gt; b) {
+        if (a &gt; c) max = a;
+        else max = c;
+    } else {
+        if (b &gt; c) max = b;
+        else max = c;
+    }
+    printf(&quot;Max = %d\n&quot;, max);
+    return 0;
+}</code></pre>
+<div class="output input"><div class="output-label">INPUT</div><pre>4 9 2</pre></div>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>Max = 9</pre></div>
+<div class="callout warn"><div class="callout-title">Dấu chấm phẩy sau if</div><p><code>if (n &gt; 0);</code> có dấu <code>;</code> ngay sau điều kiện nghĩa là "nếu đúng thì không làm gì", khối lệnh phía sau sẽ <b>luôn</b> chạy.</p></div>
+<h2>5. Bài tập</h2>
+<div class="exercise"><b>Bài 1: Nhập 3 cạnh, kiểm tra có tạo thành tam giác không (tổng hai cạnh bất kỳ lớn hơn cạnh còn lại).</b><details><summary>Xem lời giải</summary><pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    int a, b, c;
+    scanf(&quot;%d %d %d&quot;, &amp;a, &amp;b, &amp;c);
+    if (a + b &gt; c &amp;&amp; a + c &gt; b &amp;&amp; b + c &gt; a) {
+        printf(&quot;YES\n&quot;);
+    } else {
+        printf(&quot;NO\n&quot;);
+    }
+    return 0;
+}</code></pre>
+<div class="output input"><div class="output-label">INPUT</div><pre>3 4 8</pre></div>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>NO</pre></div></details></div>
+      <nav class="pager" id="pager"></nav>
+    </main>
+
+    <aside class="toc" id="toc"></aside>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="../assets/lessons.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

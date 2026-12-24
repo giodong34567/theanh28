@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Toán tử - Operator | CodeViet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<!-- File này được sinh tự động từ content/c/c-toan-tu.md. Sửa file .md rồi chạy: python3 tools/build.py -->
+<body data-course="c" data-slug="c-toan-tu">
+  <header class="header">
+    <button class="icon-btn menu-btn" id="menu-btn" aria-label="Menu">☰</button>
+    <a class="logo" href="../index.html">Code<span>Viet</span></a>
+    <nav class="nav" id="nav"></nav>
+    <div class="header-right">
+      <input class="search" id="search" placeholder="Tìm bài học... (Enter)" />
+      <button class="icon-btn" id="theme-btn" aria-label="Đổi giao diện">Nền tối</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="article">
+      <div class="breadcrumb" id="breadcrumb"></div>
+      <h1>Toán tử - Operator</h1>
+      <div class="meta"><span>4 phút đọc</span><span>24/12/2026</span></div>
+<p>Toán tử là ký hiệu dùng để thực hiện phép tính trên các giá trị (toán hạng). C có rất nhiều toán tử, bài này đi qua các nhóm quan trọng nhất.</p>
+      <div class="toc-inline" id="toc-inline"></div>
+<h2>1. Toán tử số học</h2>
+<table><tr><th>Toán tử</th><th>Ý nghĩa</th><th>Ví dụ (a = 17, b = 5)</th></tr><tr><td><code>+</code> <code>-</code> <code>*</code></td><td>Cộng, trừ, nhân</td><td><code>a * b</code> = 85</td></tr><tr><td><code>/</code></td><td>Chia (2 số nguyên thì chia lấy nguyên)</td><td><code>a / b</code> = 3</td></tr><tr><td><code>%</code></td><td>Chia lấy dư (chỉ dùng cho số nguyên)</td><td><code>a % b</code> = 2</td></tr></table>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    int a = 17, b = 5;
+    printf(&quot;%d %d %d %d %d\n&quot;, a + b, a - b, a * b, a / b, a % b);
+    printf(&quot;%.1f\n&quot;, 17.0 / 5);
+    printf(&quot;%d %d\n&quot;, -17 / 5, -17 % 5);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>22 12 85 3 2
+3.4
+-3 -2</pre></div>
+<div class="callout tip"><div class="callout-title">Ứng dụng của %</div><p><code>n % 2 == 0</code> kiểm tra số chẵn, <code>n % 10</code> lấy chữ số cuối, <code>n / 10</code> bỏ chữ số cuối.</p></div>
+<h2>2. Toán tử gán và tăng giảm</h2>
+<ul><li><code>+=</code>, <code>-=</code>, <code>*=</code>, <code>/=</code>, <code>%=</code>: <code>x += 3</code> tương đương <code>x = x + 3</code>.</li><li><code>++</code> tăng 1, <code>--</code> giảm 1. <code>x++</code> (hậu tố) trả về giá trị <b>cũ</b> rồi mới tăng, <code>++x</code> (tiền tố) tăng trước rồi trả về giá trị <b>mới</b>.</li></ul>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    int x = 10;
+    x += 5;
+    x *= 2;
+    printf(&quot;x = %d\n&quot;, x);
+    int a = 5;
+    int b = a++;   // b = 5, a = 6
+    int c = ++a;   // a = 7, c = 7
+    printf(&quot;a = %d, b = %d, c = %d\n&quot;, a, b, c);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>x = 30
+a = 7, b = 5, c = 7</pre></div>
+<h2>3. Toán tử so sánh và logic</h2>
+<p>Kết quả của phép so sánh là <code>1</code> (đúng) hoặc <code>0</code> (sai).</p>
+<table><tr><th>Toán tử</th><th>Ý nghĩa</th></tr><tr><td><code>==</code> <code>!=</code></td><td>Bằng, khác</td></tr><tr><td><code>&lt;</code> <code>&lt;=</code> <code>&gt;</code> <code>&gt;=</code></td><td>So sánh lớn nhỏ</td></tr><tr><td><code>&amp;&amp;</code></td><td>VÀ: đúng khi cả hai vế đúng</td></tr><tr><td><code>||</code></td><td>HOẶC: đúng khi ít nhất một vế đúng</td></tr><tr><td><code>!</code></td><td>PHỦ ĐỊNH</td></tr></table>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    int n = 15;
+    printf(&quot;%d\n&quot;, n &gt; 10);
+    printf(&quot;%d\n&quot;, n % 3 == 0 &amp;&amp; n % 5 == 0);
+    printf(&quot;%d\n&quot;, n &lt; 0 || n &gt; 100);
+    printf(&quot;%d\n&quot;, !(n == 15));
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>1
+1
+0
+0</pre></div>
+<div class="callout warn"><div class="callout-title">Nhầm <code>=</code> và <code>==</code></div><p><code>if (x = 5)</code> là <b>gán</b> 5 cho x (luôn đúng), còn <code>if (x == 5)</code> mới là <b>so sánh</b>.</p></div>
+<h2>4. Toán tử ba ngôi</h2>
+<p><code>điều_kiện ? giá_trị_nếu_đúng : giá_trị_nếu_sai</code></p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    int a = 8, b = 13;
+    int max = a &gt; b ? a : b;
+    printf(&quot;Max = %d\n&quot;, max);
+    printf(&quot;%s\n&quot;, a % 2 == 0 ? &quot;a chan&quot; : &quot;a le&quot;);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>Max = 13
+a chan</pre></div>
+<h2>5. Toán tử bit</h2>
+<p>Làm việc trên từng bit của số nguyên: <code>&amp;</code> (AND), <code>|</code> (OR), <code>^</code> (XOR), <code>~</code> (NOT), <code>&lt;&lt;</code> (dịch trái), <code>&gt;&gt;</code> (dịch phải).</p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    int a = 12, b = 10;   // 1100 và 1010
+    printf(&quot;%d %d %d\n&quot;, a &amp; b, a | b, a ^ b);
+    printf(&quot;%d %d\n&quot;, 1 &lt;&lt; 4, a &gt;&gt; 2);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>8 14 6
+16 3</pre></div>
+<p><code>1 &lt;&lt; k</code> bằng 2 mũ k, <code>x &gt;&gt; 1</code> tương đương chia 2.</p>
+<h2>6. Độ ưu tiên</h2>
+<p>Thứ tự ưu tiên từ cao xuống thấp (rút gọn): <code>()</code> → <code>!</code>, <code>++</code>, <code>--</code> → <code>*</code>, <code>/</code>, <code>%</code> → <code>+</code>, <code>-</code> → <code>&lt;</code>, <code>&gt;</code>… → <code>==</code>, <code>!=</code> → <code>&amp;&amp;</code> → <code>||</code> → <code>?:</code> → <code>=</code>, <code>+=</code>…</p>
+<p>Khi không chắc, hãy dùng dấu ngoặc <code>()</code> cho rõ ràng.</p>
+<h2>7. Bài tập</h2>
+<div class="exercise"><b>Bài 1: Nhập số nguyên có 3 chữ số, in ra tổng các chữ số.</b><details><summary>Xem lời giải</summary><pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    int n;
+    scanf(&quot;%d&quot;, &amp;n);
+    int tong = n / 100 + n / 10 % 10 + n % 10;
+    printf(&quot;%d\n&quot;, tong);
+    return 0;
+}</code></pre>
+<div class="output input"><div class="output-label">INPUT</div><pre>479</pre></div>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>20</pre></div></details></div>
+      <nav class="pager" id="pager"></nav>
+    </main>
+
+    <aside class="toc" id="toc"></aside>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="../assets/lessons.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

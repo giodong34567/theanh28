@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bài tập đọc ghi file text | CodeViet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<!-- File này được sinh tự động từ content/c/c-bai-tap-file.md. Sửa file .md rồi chạy: python3 tools/build.py -->
+<body data-course="c" data-slug="c-bai-tap-file">
+  <header class="header">
+    <button class="icon-btn menu-btn" id="menu-btn" aria-label="Menu">☰</button>
+    <a class="logo" href="../index.html">Code<span>Viet</span></a>
+    <nav class="nav" id="nav"></nav>
+    <div class="header-right">
+      <input class="search" id="search" placeholder="Tìm bài học... (Enter)" />
+      <button class="icon-btn" id="theme-btn" aria-label="Đổi giao diện">Nền tối</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="article">
+      <div class="breadcrumb" id="breadcrumb"></div>
+      <h1>Bài tập đọc ghi file text</h1>
+      <div class="meta"><span>3 phút đọc</span><span>24/12/2026</span></div>
+<p>Các bài tập kết hợp đọc ghi file với những kiến thức đã học: mảng, xâu, struct. Mỗi chương trình tự tạo file đầu vào mẫu để bạn có thể chạy thử ngay.</p>
+      <div class="toc-inline" id="toc-inline"></div>
+<h2>1. Tổng các số trong file</h2>
+<p>Đọc tất cả các số nguyên trong file (không biết trước số lượng):</p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    FILE *f = fopen(&quot;so.txt&quot;, &quot;w&quot;);
+    fprintf(f, &quot;5 10 15\n20\n 25 30\n&quot;);
+    fclose(f);
+
+    f = fopen(&quot;so.txt&quot;, &quot;r&quot;);
+    int x, dem = 0;
+    long long tong = 0;
+    while (fscanf(f, &quot;%d&quot;, &amp;x) == 1) {
+        tong += x;
+        dem++;
+    }
+    fclose(f);
+    printf(&quot;Doc %d so, tong = %lld\n&quot;, dem, tong);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>Doc 6 so, tong = 105</pre></div>
+<div class="callout tip"><div class="callout-title">Vòng lặp đọc file chuẩn</div><p><code>while (fscanf(...) == 1)</code> dừng đúng lúc hết dữ liệu. Tránh viết <code>while (!feof(f))</code> vì vòng lặp đó thường chạy thừa một lần.</p></div>
+<h2>2. Đếm dòng, từ và ký tự</h2>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;ctype.h&gt;
+
+int main() {
+    FILE *f = fopen(&quot;vanban.txt&quot;, &quot;w&quot;);
+    fprintf(f, &quot;Hoc lap trinh C\nthat la thu vi\n\nCodeViet\n&quot;);
+    fclose(f);
+
+    f = fopen(&quot;vanban.txt&quot;, &quot;r&quot;);
+    int c, truoc = &#x27; &#x27;, dong = 0, tu = 0, kyTu = 0;
+    while ((c = fgetc(f)) != EOF) {
+        kyTu++;
+        if (c == &#x27;\n&#x27;) dong++;
+        if (!isspace(c) &amp;&amp; isspace(truoc)) tu++;
+        truoc = c;
+    }
+    fclose(f);
+    printf(&quot;Dong: %d, Tu: %d, Ky tu: %d\n&quot;, dong, tu, kyTu);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>Dong: 4, Tu: 9, Ky tu: 41</pre></div>
+<p><code>fgetc</code> trả về <code>int</code> (không phải <code>char</code>) để phân biệt được giá trị đặc biệt <code>EOF</code>.</p>
+<h2>3. Đọc danh sách struct, lọc và ghi ra file mới</h2>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+typedef struct {
+    char ma[10];
+    char ten[30];
+    double diem;
+} SinhVien;
+
+int main() {
+    FILE *f = fopen(&quot;sv.txt&quot;, &quot;w&quot;);
+    fprintf(f, &quot;SV01 An 7.5\nSV02 Binh 4.0\nSV03 Chi 8.5\nSV04 Dung 3.5\n&quot;);
+    fclose(f);
+
+    SinhVien ds[100];
+    int n = 0;
+    f = fopen(&quot;sv.txt&quot;, &quot;r&quot;);
+    while (fscanf(f, &quot;%s %s %lf&quot;, ds[n].ma, ds[n].ten, &amp;ds[n].diem) == 3) n++;
+    fclose(f);
+
+    FILE *out = fopen(&quot;qua_mon.txt&quot;, &quot;w&quot;);
+    for (int i = 0; i &lt; n; i++)
+        if (ds[i].diem &gt;= 5) fprintf(out, &quot;%s %s %.1f\n&quot;, ds[i].ma, ds[i].ten, ds[i].diem);
+    fclose(out);
+
+    // in nội dung file kết quả
+    f = fopen(&quot;qua_mon.txt&quot;, &quot;r&quot;);
+    char dong[100];
+    while (fgets(dong, sizeof(dong), f)) printf(&quot;%s&quot;, dong);
+    fclose(f);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>SV01 An 7.5
+SV03 Chi 8.5</pre></div>
+<h2>4. Sao chép file</h2>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int saoChep(const char *nguon, const char *dich) {
+    FILE *a = fopen(nguon, &quot;r&quot;);
+    if (!a) return 0;
+    FILE *b = fopen(dich, &quot;w&quot;);
+    if (!b) { fclose(a); return 0; }
+    int c;
+    while ((c = fgetc(a)) != EOF) fputc(c, b);
+    fclose(a);
+    fclose(b);
+    return 1;
+}
+
+int main() {
+    FILE *f = fopen(&quot;goc.txt&quot;, &quot;w&quot;);
+    fprintf(f, &quot;Noi dung can sao chep\n&quot;);
+    fclose(f);
+
+    if (saoChep(&quot;goc.txt&quot;, &quot;ban_sao.txt&quot;)) {
+        f = fopen(&quot;ban_sao.txt&quot;, &quot;r&quot;);
+        char s[100];
+        fgets(s, sizeof(s), f);
+        printf(&quot;%s&quot;, s);
+        fclose(f);
+    }
+    if (!saoChep(&quot;khong_co.txt&quot;, &quot;x.txt&quot;)) printf(&quot;Loi: file nguon khong ton tai\n&quot;);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>Noi dung can sao chep
+Loi: file nguon khong ton tai</pre></div>
+<h2>5. Tự luyện</h2>
+<div class="exercise"><b>Bài 1: File chứa các số nguyên. Ghi các số nguyên tố ra file <code>nguyento.txt</code>, mỗi số một dòng.</b><details><summary>Xem lời giải</summary><pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int nt(int n) {
+    if (n &lt; 2) return 0;
+    for (int i = 2; i * i &lt;= n; i++) if (n % i == 0) return 0;
+    return 1;
+}
+
+int main() {
+    FILE *f = fopen(&quot;input.txt&quot;, &quot;w&quot;);
+    fprintf(f, &quot;4 7 10 13 17 20 23\n&quot;);
+    fclose(f);
+
+    FILE *in = fopen(&quot;input.txt&quot;, &quot;r&quot;);
+    FILE *out = fopen(&quot;nguyento.txt&quot;, &quot;w&quot;);
+    int x;
+    while (fscanf(in, &quot;%d&quot;, &amp;x) == 1)
+        if (nt(x)) fprintf(out, &quot;%d\n&quot;, x);
+    fclose(in);
+    fclose(out);
+
+    out = fopen(&quot;nguyento.txt&quot;, &quot;r&quot;);
+    while (fscanf(out, &quot;%d&quot;, &amp;x) == 1) printf(&quot;%d &quot;, x);
+    printf(&quot;\n&quot;);
+    fclose(out);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>7 13 17 23</pre></div></details></div>
+      <nav class="pager" id="pager"></nav>
+    </main>
+
+    <aside class="toc" id="toc"></aside>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="../assets/lessons.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

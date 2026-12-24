@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Các hàm toán học phổ biến | CodeViet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<!-- File này được sinh tự động từ content/c/c-ham-toan-hoc.md. Sửa file .md rồi chạy: python3 tools/build.py -->
+<body data-course="c" data-slug="c-ham-toan-hoc">
+  <header class="header">
+    <button class="icon-btn menu-btn" id="menu-btn" aria-label="Menu">☰</button>
+    <a class="logo" href="../index.html">Code<span>Viet</span></a>
+    <nav class="nav" id="nav"></nav>
+    <div class="header-right">
+      <input class="search" id="search" placeholder="Tìm bài học... (Enter)" />
+      <button class="icon-btn" id="theme-btn" aria-label="Đổi giao diện">Nền tối</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="article">
+      <div class="breadcrumb" id="breadcrumb"></div>
+      <h1>Các hàm toán học phổ biến</h1>
+      <div class="meta"><span>3 phút đọc</span><span>24/12/2026</span></div>
+<p>Thư viện <code>math.h</code> cung cấp sẵn nhiều hàm toán học: căn bậc hai, lũy thừa, làm tròn, lượng giác… Các hàm này nhận và trả về kiểu <code>double</code>.</p>
+      <div class="toc-inline" id="toc-inline"></div>
+<h2>1. Các hàm thường dùng</h2>
+<table><tr><th>Hàm</th><th>Ý nghĩa</th><th>Ví dụ</th></tr><tr><td><code>sqrt(x)</code></td><td>Căn bậc hai</td><td><code>sqrt(16)</code> = 4</td></tr><tr><td><code>pow(x, y)</code></td><td>x mũ y</td><td><code>pow(2, 10)</code> = 1024</td></tr><tr><td><code>fabs(x)</code></td><td>Trị tuyệt đối số thực</td><td><code>fabs(-2.5)</code> = 2.5</td></tr><tr><td><code>ceil(x)</code></td><td>Làm tròn lên</td><td><code>ceil(2.1)</code> = 3</td></tr><tr><td><code>floor(x)</code></td><td>Làm tròn xuống</td><td><code>floor(2.9)</code> = 2</td></tr><tr><td><code>round(x)</code></td><td>Làm tròn gần nhất</td><td><code>round(2.5)</code> = 3</td></tr><tr><td><code>log(x)</code>, <code>log10(x)</code></td><td>Logarit cơ số e, cơ số 10</td><td><code>log10(1000)</code> = 3</td></tr><tr><td><code>sin</code>, <code>cos</code>, <code>tan</code></td><td>Lượng giác (đơn vị radian)</td><td><code>cos(0)</code> = 1</td></tr></table>
+<p>Hàm <code>abs(n)</code> cho số nguyên nằm trong <code>stdlib.h</code>.</p>
+<h2>2. Ví dụ</h2>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;math.h&gt;
+#include &lt;stdlib.h&gt;
+
+int main() {
+    printf(&quot;%.2f\n&quot;, sqrt(2));
+    printf(&quot;%.0f\n&quot;, pow(3, 4));
+    printf(&quot;%.1f %d\n&quot;, fabs(-7.5), abs(-7));
+    printf(&quot;%.0f %.0f %.0f\n&quot;, ceil(4.2), floor(4.8), round(4.5));
+    printf(&quot;%.0f\n&quot;, log10(100000));
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>1.41
+81
+7.5 7
+5 4 5
+5</pre></div>
+<div class="callout"><div class="callout-title">Biên dịch trên Linux</div><p>Với GCC trên Linux, khi dùng <code>math.h</code> có thể cần thêm <code>-lm</code>: <code>gcc bai.c -o bai -lm</code>.</p></div>
+<h2>3. Cẩn thận với pow cho số nguyên</h2>
+<p><code>pow</code> trả về số thực, có thể có sai số rất nhỏ. Khi cần lũy thừa số nguyên, nên tự nhân hoặc làm tròn kết quả:</p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;math.h&gt;
+
+int main() {
+    long long x = (long long)round(pow(5, 3));
+    long long y = 1;
+    for (int i = 0; i &lt; 3; i++) y *= 5;
+    printf(&quot;%lld %lld\n&quot;, x, y);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>125 125</pre></div>
+<h2>4. Bài tập</h2>
+<div class="exercise"><b>Bài 1: Nhập tọa độ hai điểm A(x1, y1), B(x2, y2). In khoảng cách AB với 3 chữ số thập phân.</b><details><summary>Xem lời giải</summary><pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;math.h&gt;
+
+int main() {
+    double x1, y1, x2, y2;
+    scanf(&quot;%lf %lf %lf %lf&quot;, &amp;x1, &amp;y1, &amp;x2, &amp;y2);
+    double d = sqrt(pow(x2 - x1, 2) + pow(y2 - y1, 2));
+    printf(&quot;%.3f\n&quot;, d);
+    return 0;
+}</code></pre>
+<div class="output input"><div class="output-label">INPUT</div><pre>0 0 3 4</pre></div>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>5.000</pre></div></details></div>
+<div class="exercise"><b>Bài 2: Giải phương trình bậc hai ax² + bx + c = 0 (a ≠ 0), giả sử phương trình có 2 nghiệm phân biệt.</b><details><summary>Xem lời giải</summary><pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;math.h&gt;
+
+int main() {
+    double a, b, c;
+    scanf(&quot;%lf %lf %lf&quot;, &amp;a, &amp;b, &amp;c);
+    double delta = b * b - 4 * a * c;
+    printf(&quot;x1 = %.2f\n&quot;, (-b + sqrt(delta)) / (2 * a));
+    printf(&quot;x2 = %.2f\n&quot;, (-b - sqrt(delta)) / (2 * a));
+    return 0;
+}</code></pre>
+<div class="output input"><div class="output-label">INPUT</div><pre>1 -3 2</pre></div>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>x1 = 2.00
+x2 = 1.00</pre></div></details></div>
+      <nav class="pager" id="pager"></nav>
+    </main>
+
+    <aside class="toc" id="toc"></aside>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="../assets/lessons.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

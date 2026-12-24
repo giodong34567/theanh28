@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hàm strcmp(), strncmp() và strcmpi() | CodeViet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<!-- File này được sinh tự động từ content/c/c-strcmp.md. Sửa file .md rồi chạy: python3 tools/build.py -->
+<body data-course="c" data-slug="c-strcmp">
+  <header class="header">
+    <button class="icon-btn menu-btn" id="menu-btn" aria-label="Menu">☰</button>
+    <a class="logo" href="../index.html">Code<span>Viet</span></a>
+    <nav class="nav" id="nav"></nav>
+    <div class="header-right">
+      <input class="search" id="search" placeholder="Tìm bài học... (Enter)" />
+      <button class="icon-btn" id="theme-btn" aria-label="Đổi giao diện">Nền tối</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="article">
+      <div class="breadcrumb" id="breadcrumb"></div>
+      <h1>Hàm strcmp(), strncmp() và strcmpi()</h1>
+      <div class="meta"><span>3 phút đọc</span><span>24/12/2026</span></div>
+<p>Không thể so sánh hai chuỗi bằng <code>==</code> (vì <code>==</code> so sánh <b>địa chỉ</b>, không so sánh nội dung). Thay vào đó, ta dùng các hàm <code>strcmp</code>, <code>strncmp</code> trong <code>string.h</code>.</p>
+      <div class="toc-inline" id="toc-inline"></div>
+<h2>1. strcmp</h2>
+<p><code>strcmp(s1, s2)</code> so sánh theo <b>thứ tự từ điển</b> (theo mã ASCII từng ký tự) và trả về:</p>
+<ul><li><code>0</code> nếu hai chuỗi giống nhau,</li><li>số <b>âm</b> nếu s1 đứng trước s2,</li><li>số <b>dương</b> nếu s1 đứng sau s2.</li></ul>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+int main() {
+    printf(&quot;%d\n&quot;, strcmp(&quot;abc&quot;, &quot;abc&quot;) == 0);
+    printf(&quot;%d\n&quot;, strcmp(&quot;abc&quot;, &quot;abd&quot;) &lt; 0);
+    printf(&quot;%d\n&quot;, strcmp(&quot;b&quot;, &quot;abc&quot;) &gt; 0);
+    printf(&quot;%d\n&quot;, strcmp(&quot;ab&quot;, &quot;abc&quot;) &lt; 0);
+    printf(&quot;%d\n&quot;, strcmp(&quot;Z&quot;, &quot;a&quot;) &lt; 0);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>1
+1
+1
+1
+1</pre></div>
+<div class="callout"><div class="callout-title">Lưu ý</div><ul><li><code>&quot;ab&quot;</code> đứng trước <code>&quot;abc&quot;</code> vì nó là phần đầu của <code>&quot;abc&quot;</code>.</li><li><code>&quot;Z&quot;</code> đứng trước <code>&quot;a&quot;</code> vì mã của chữ hoa (65-90) nhỏ hơn chữ thường (97-122).</li><li>Chuẩn C chỉ đảm bảo <b>dấu</b> (âm, 0, dương) của kết quả, không đảm bảo giá trị cụ thể, nên hãy so sánh với 0.</li></ul></div>
+<h2>2. Ví dụ: kiểm tra mật khẩu</h2>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+int main() {
+    char mk[50];
+    scanf(&quot;%s&quot;, mk);
+    if (strcmp(mk, &quot;admin123&quot;) == 0) printf(&quot;Dang nhap thanh cong\n&quot;);
+    else printf(&quot;Sai mat khau\n&quot;);
+    return 0;
+}</code></pre>
+<div class="output input"><div class="output-label">INPUT</div><pre>admin123</pre></div>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>Dang nhap thanh cong</pre></div>
+<h2>3. strncmp: so sánh n ký tự đầu</h2>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+int main() {
+    char s[] = &quot;https://codeviet.vn&quot;;
+    if (strncmp(s, &quot;https&quot;, 5) == 0) printf(&quot;Ket noi bao mat\n&quot;);
+    printf(&quot;%d\n&quot;, strncmp(&quot;lap trinh&quot;, &quot;lap rap&quot;, 4) == 0);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>Ket noi bao mat
+1</pre></div>
+<h2>4. strcmpi: so sánh không phân biệt hoa thường</h2>
+<p><code>strcmpi</code> (hoặc <code>stricmp</code>) <b>không thuộc chuẩn C</b>, chỉ có trên một số trình biên dịch Windows (Dev-C++, MinGW, Visual Studio):</p>
+<pre><code class="language-c">strcmpi(&quot;Hello&quot;, &quot;HELLO&quot;);   // trả về 0 trên Windows</code></pre>
+<p>Trên Linux/macOS (GCC, Clang), hàm tương đương là <code>strcasecmp</code> trong <code>strings.h</code>. Để code chạy được ở <b>mọi nơi</b>, tự viết hàm như sau:</p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;ctype.h&gt;
+
+int soSanhKhongPhanBiet(const char *a, const char *b) {
+    while (*a &amp;&amp; tolower((unsigned char)*a) == tolower((unsigned char)*b)) {
+        a++;
+        b++;
+    }
+    return tolower((unsigned char)*a) - tolower((unsigned char)*b);
+}
+
+int main() {
+    printf(&quot;%d\n&quot;, soSanhKhongPhanBiet(&quot;Hello&quot;, &quot;HELLO&quot;) == 0);
+    printf(&quot;%d\n&quot;, soSanhKhongPhanBiet(&quot;Apple&quot;, &quot;banana&quot;) &lt; 0);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>1
+1</pre></div>
+<h2>5. Bài tập</h2>
+<div class="exercise"><b>Bài 1: Nhập n tên (không dấu cách), in ra tên đứng đầu theo thứ tự từ điển.</b><details><summary>Xem lời giải</summary><pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+int main() {
+    int n;
+    char s[50], minS[50];
+    scanf(&quot;%d&quot;, &amp;n);
+    scanf(&quot;%s&quot;, minS);
+    for (int i = 1; i &lt; n; i++) {
+        scanf(&quot;%s&quot;, s);
+        if (strcmp(s, minS) &lt; 0) strcpy(minS, s);
+    }
+    printf(&quot;%s\n&quot;, minS);
+    return 0;
+}</code></pre>
+<div class="output input"><div class="output-label">INPUT</div><pre>4
+Nam Binh Lan Anh</pre></div>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>Anh</pre></div></details></div>
+      <nav class="pager" id="pager"></nav>
+    </main>
+
+    <aside class="toc" id="toc"></aside>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="../assets/lessons.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

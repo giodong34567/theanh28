@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hàm strcpy() và strncpy() | CodeViet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<!-- File này được sinh tự động từ content/c/c-strcpy.md. Sửa file .md rồi chạy: python3 tools/build.py -->
+<body data-course="c" data-slug="c-strcpy">
+  <header class="header">
+    <button class="icon-btn menu-btn" id="menu-btn" aria-label="Menu">☰</button>
+    <a class="logo" href="../index.html">Code<span>Viet</span></a>
+    <nav class="nav" id="nav"></nav>
+    <div class="header-right">
+      <input class="search" id="search" placeholder="Tìm bài học... (Enter)" />
+      <button class="icon-btn" id="theme-btn" aria-label="Đổi giao diện">Nền tối</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="article">
+      <div class="breadcrumb" id="breadcrumb"></div>
+      <h1>Hàm strcpy() và strncpy()</h1>
+      <div class="meta"><span>3 phút đọc</span><span>24/12/2026</span></div>
+<p>Trong C, không thể gán chuỗi bằng dấu <code>=</code> (ví dụ <code>s = &quot;abc&quot;;</code> là lỗi với mảng). Để sao chép chuỗi, ta dùng <code>strcpy</code> và <code>strncpy</code> trong <code>string.h</code>.</p>
+      <div class="toc-inline" id="toc-inline"></div>
+<h2>1. strcpy</h2>
+<p><code>strcpy(dich, nguon)</code> sao chép toàn bộ chuỗi nguồn (kể cả <code>&#x27;\0&#x27;</code>) vào chuỗi đích.</p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+int main() {
+    char a[50] = &quot;Hello&quot;;
+    char b[50];
+    strcpy(b, a);
+    printf(&quot;b = %s\n&quot;, b);
+    strcpy(a, &quot;Lap trinh C&quot;);   // &quot;gán&quot; chuỗi mới cho a
+    printf(&quot;a = %s\n&quot;, a);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>b = Hello
+a = Lap trinh C</pre></div>
+<div class="callout warn"><div class="callout-title">Chuỗi đích phải đủ lớn</div><p><code>strcpy</code> <b>không</b> kiểm tra kích thước. Nếu chuỗi đích nhỏ hơn chuỗi nguồn, dữ liệu sẽ bị ghi tràn sang vùng nhớ khác (buffer overflow), một lỗi bảo mật nghiêm trọng.</p></div>
+<h2>2. strncpy</h2>
+<p><code>strncpy(dich, nguon, n)</code> sao chép <b>tối đa n ký tự</b>:</p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+int main() {
+    char nguon[] = &quot;Programming&quot;;
+    char dich[20];
+    strncpy(dich, nguon, 7);
+    dich[7] = &#x27;\0&#x27;;              // tự thêm &#x27;\0&#x27;
+    printf(&quot;%s\n&quot;, dich);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>Program</pre></div>
+<div class="callout"><div class="callout-title">strncpy không tự thêm '\0'</div><p>Nếu chuỗi nguồn dài hơn hoặc bằng n, <code>strncpy</code> <b>không</b> ghi <code>&#x27;\0&#x27;</code> vào cuối. Hãy luôn tự thêm <code>dich[n] = &#x27;\0&#x27;;</code> như trên.</p></div>
+<h2>3. Lấy chuỗi con</h2>
+<p>Kết hợp <code>strncpy</code> với con trỏ để lấy chuỗi con từ vị trí k, dài len ký tự:</p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+int main() {
+    char s[] = &quot;codeviet.vn&quot;;
+    char con[20];
+    int k = 4, len = 4;
+    strncpy(con, s + k, len);
+    con[len] = &#x27;\0&#x27;;
+    printf(&quot;%s\n&quot;, con);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>viet</pre></div>
+<h2>4. Tự viết strcpy</h2>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+void saoChep(char *dich, const char *nguon) {
+    int i = 0;
+    while (nguon[i] != &#x27;\0&#x27;) {
+        dich[i] = nguon[i];
+        i++;
+    }
+    dich[i] = &#x27;\0&#x27;;
+}
+
+int main() {
+    char s[30];
+    saoChep(s, &quot;Xin chao&quot;);
+    printf(&quot;%s\n&quot;, s);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>Xin chao</pre></div>
+<h2>5. Bài tập</h2>
+<div class="exercise"><b>Bài 1: Nhập họ tên đầy đủ (có dấu cách), in ra tên (từ cuối cùng).</b><details><summary>Xem lời giải</summary><pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+int main() {
+    char s[100], ten[50];
+    fgets(s, sizeof(s), stdin);
+    s[strcspn(s, &quot;\n&quot;)] = &#x27;\0&#x27;;
+    char *p = strrchr(s, &#x27; &#x27;);      // vị trí dấu cách cuối cùng
+    strcpy(ten, p ? p + 1 : s);
+    printf(&quot;%s\n&quot;, ten);
+    return 0;
+}</code></pre>
+<div class="output input"><div class="output-label">INPUT</div><pre>Nguyen Van An</pre></div>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>An</pre></div>
+<p><code>strrchr(s, c)</code> trả về con trỏ tới lần xuất hiện <b>cuối cùng</b> của ký tự c trong s.</p></details></div>
+      <nav class="pager" id="pager"></nav>
+    </main>
+
+    <aside class="toc" id="toc"></aside>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="../assets/lessons.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

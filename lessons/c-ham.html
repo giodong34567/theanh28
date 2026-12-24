@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hàm | CodeViet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<!-- File này được sinh tự động từ content/c/c-ham.md. Sửa file .md rồi chạy: python3 tools/build.py -->
+<body data-course="c" data-slug="c-ham">
+  <header class="header">
+    <button class="icon-btn menu-btn" id="menu-btn" aria-label="Menu">☰</button>
+    <a class="logo" href="../index.html">Code<span>Viet</span></a>
+    <nav class="nav" id="nav"></nav>
+    <div class="header-right">
+      <input class="search" id="search" placeholder="Tìm bài học... (Enter)" />
+      <button class="icon-btn" id="theme-btn" aria-label="Đổi giao diện">Nền tối</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="article">
+      <div class="breadcrumb" id="breadcrumb"></div>
+      <h1>Hàm</h1>
+      <div class="meta"><span>3 phút đọc</span><span>24/12/2026</span></div>
+<p>Hàm (function) là một khối code được đặt tên, thực hiện một nhiệm vụ cụ thể và có thể <b>gọi lại nhiều lần</b>. Chia chương trình thành các hàm giúp code ngắn gọn, dễ đọc và dễ sửa.</p>
+      <div class="toc-inline" id="toc-inline"></div>
+<h2>1. Cấu trúc một hàm</h2>
+<pre><code class="language-c">kiểu_trả_về tên_hàm(danh_sách_tham_số) {
+    // thân hàm
+    return giá_trị;
+}</code></pre>
+<ul><li><b>Kiểu trả về</b>: kiểu của giá trị hàm trả về, dùng <code>void</code> nếu không trả về gì.</li><li><b>Tham số</b>: dữ liệu đầu vào của hàm, có thể không có.</li><li><code>return</code>: kết thúc hàm và trả giá trị về nơi gọi.</li></ul>
+<h2>2. Ví dụ</h2>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int tong(int a, int b) {
+    return a + b;
+}
+
+int max3(int a, int b, int c) {
+    int m = a;
+    if (b &gt; m) m = b;
+    if (c &gt; m) m = c;
+    return m;
+}
+
+void inGach(int n) {
+    for (int i = 0; i &lt; n; i++) printf(&quot;-&quot;);
+    printf(&quot;\n&quot;);
+}
+
+int main() {
+    printf(&quot;%d\n&quot;, tong(3, 4));
+    printf(&quot;%d\n&quot;, max3(5, 12, 8));
+    inGach(10);
+    int x = tong(tong(1, 2), 10);
+    printf(&quot;%d\n&quot;, x);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>7
+12
+----------
+13</pre></div>
+<h2>3. Hàm trả về kiểu logic</h2>
+<p>Hàm kiểm tra thường trả về <code>1</code> (đúng) hoặc <code>0</code> (sai). Bạn cũng có thể dùng kiểu <code>bool</code> từ thư viện <code>stdbool.h</code>.</p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;stdbool.h&gt;
+
+bool laSoChan(int n) {
+    return n % 2 == 0;
+}
+
+int main() {
+    for (int i = 1; i &lt;= 6; i++) {
+        if (laSoChan(i)) printf(&quot;%d &quot;, i);
+    }
+    printf(&quot;\n&quot;);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>2 4 6</pre></div>
+<h2>4. Truyền tham trị</h2>
+<p>Mặc định, C truyền <b>bản sao</b> giá trị vào hàm. Thay đổi tham số bên trong hàm <b>không</b> ảnh hưởng tới biến bên ngoài:</p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+void tang(int x) {
+    x++;
+    printf(&quot;Trong ham: %d\n&quot;, x);
+}
+
+int main() {
+    int a = 5;
+    tang(a);
+    printf(&quot;Ngoai ham: %d\n&quot;, a);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>Trong ham: 6
+Ngoai ham: 5</pre></div>
+<p>Muốn hàm thay đổi được biến bên ngoài, ta phải truyền <b>địa chỉ</b> bằng <a href="c-con-tro.html">con trỏ</a>.</p>
+<div class="callout tip"><div class="callout-title">Một hàm, một nhiệm vụ</div><p>Mỗi hàm nên làm đúng một việc và có tên mô tả việc đó (<code>tinhTong</code>, <code>kiemTraNguyenTo</code>…). Hàm dài quá 30-40 dòng thường nên tách nhỏ.</p></div>
+<h2>5. Bài tập</h2>
+<div class="exercise"><b>Bài 1: Viết hàm <code>long long giaiThua(int n)</code> và dùng nó để tính tổ hợp C(n, k) = n! / (k! (n-k)!).</b><details><summary>Xem lời giải</summary><pre><code class="language-c">#include &lt;stdio.h&gt;
+
+long long giaiThua(int n) {
+    long long gt = 1;
+    for (int i = 2; i &lt;= n; i++) gt *= i;
+    return gt;
+}
+
+int main() {
+    int n = 6, k = 2;
+    printf(&quot;%lld\n&quot;, giaiThua(n) / (giaiThua(k) * giaiThua(n - k)));
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>15</pre></div></details></div>
+      <nav class="pager" id="pager"></nav>
+    </main>
+
+    <aside class="toc" id="toc"></aside>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="../assets/lessons.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

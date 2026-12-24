@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>malloc(), calloc(), free() và realloc() | CodeViet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<!-- File này được sinh tự động từ content/c/c-cap-phat-dong.md. Sửa file .md rồi chạy: python3 tools/build.py -->
+<body data-course="c" data-slug="c-cap-phat-dong">
+  <header class="header">
+    <button class="icon-btn menu-btn" id="menu-btn" aria-label="Menu">☰</button>
+    <a class="logo" href="../index.html">Code<span>Viet</span></a>
+    <nav class="nav" id="nav"></nav>
+    <div class="header-right">
+      <input class="search" id="search" placeholder="Tìm bài học... (Enter)" />
+      <button class="icon-btn" id="theme-btn" aria-label="Đổi giao diện">Nền tối</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="article">
+      <div class="breadcrumb" id="breadcrumb"></div>
+      <h1>malloc(), calloc(), free() và realloc()</h1>
+      <div class="meta"><span>3 phút đọc</span><span>24/12/2026</span></div>
+<p>Mảng thông thường có kích thước cố định lúc viết code. <b>Cấp phát động</b> cho phép xin bộ nhớ với kích thước tùy ý <b>lúc chương trình đang chạy</b>. Các hàm này nằm trong <code>stdlib.h</code>.</p>
+      <div class="toc-inline" id="toc-inline"></div>
+<h2>1. malloc</h2>
+<p><code>malloc(số_byte)</code> cấp phát một vùng nhớ và trả về con trỏ tới vùng đó (giá trị ban đầu là rác). Nếu thất bại, nó trả về <code>NULL</code>.</p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+int main() {
+    int n;
+    scanf(&quot;%d&quot;, &amp;n);
+    int *a = (int *)malloc(n * sizeof(int));
+    if (a == NULL) {
+        printf(&quot;Khong du bo nho\n&quot;);
+        return 1;
+    }
+    for (int i = 0; i &lt; n; i++) scanf(&quot;%d&quot;, &amp;a[i]);
+    int tong = 0;
+    for (int i = 0; i &lt; n; i++) tong += a[i];
+    printf(&quot;Tong = %d\n&quot;, tong);
+    free(a);
+    return 0;
+}</code></pre>
+<div class="output input"><div class="output-label">INPUT</div><pre>5
+1 2 3 4 5</pre></div>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>Tong = 15</pre></div>
+<h2>2. calloc</h2>
+<p><code>calloc(số_phần_tử, kích_thước_mỗi_phần_tử)</code> giống <code>malloc</code> nhưng <b>khởi tạo tất cả bằng 0</b>:</p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+int main() {
+    int *a = (int *)calloc(5, sizeof(int));
+    for (int i = 0; i &lt; 5; i++) printf(&quot;%d &quot;, a[i]);
+    printf(&quot;\n&quot;);
+    free(a);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>0 0 0 0 0</pre></div>
+<h2>3. realloc</h2>
+<p><code>realloc(con_trỏ_cũ, kích_thước_mới)</code> thay đổi kích thước vùng nhớ, <b>giữ nguyên</b> dữ liệu cũ:</p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+int main() {
+    int n = 3;
+    int *a = malloc(n * sizeof(int));
+    for (int i = 0; i &lt; n; i++) a[i] = i + 1;
+
+    n = 6;
+    int *tmp = realloc(a, n * sizeof(int));
+    if (tmp == NULL) { free(a); return 1; }
+    a = tmp;
+    for (int i = 3; i &lt; n; i++) a[i] = (i + 1) * 10;
+
+    for (int i = 0; i &lt; n; i++) printf(&quot;%d &quot;, a[i]);
+    printf(&quot;\n&quot;);
+    free(a);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>1 2 3 40 50 60</pre></div>
+<div class="callout tip"><div class="callout-title">Dùng biến tạm với realloc</div><p>Nếu <code>realloc</code> thất bại nó trả về <code>NULL</code> nhưng vùng nhớ cũ vẫn còn. Viết <code>a = realloc(a, ...)</code> sẽ làm mất con trỏ tới vùng nhớ cũ, nên hãy dùng biến tạm như trên.</p></div>
+<h2>4. free</h2>
+<p><code>free(con_trỏ)</code> trả lại vùng nhớ đã cấp phát cho hệ thống.</p>
+<div class="callout warn"><div class="callout-title">Các lỗi bộ nhớ thường gặp</div><ul><li><b>Rò rỉ bộ nhớ</b> (memory leak): cấp phát mà quên <code>free</code>.</li><li><b>Dùng sau khi free</b>: truy cập vùng nhớ đã giải phóng.</li><li><b>Free hai lần</b> cùng một con trỏ.</li></ul>
+<p>Mẹo: sau khi <code>free(p)</code>, gán <code>p = NULL;</code>.</p></div>
+<h2>5. So sánh</h2>
+<table><tr><th>Hàm</th><th>Công dụng</th><th>Giá trị ban đầu</th></tr><tr><td><code>malloc(size)</code></td><td>Cấp phát <code>size</code> byte</td><td>Rác</td></tr><tr><td><code>calloc(n, size)</code></td><td>Cấp phát n phần tử</td><td>0</td></tr><tr><td><code>realloc(p, size)</code></td><td>Đổi kích thước vùng nhớ</td><td>Giữ dữ liệu cũ</td></tr><tr><td><code>free(p)</code></td><td>Giải phóng</td><td></td></tr></table>
+<h2>6. Bài tập</h2>
+<div class="exercise"><b>Bài 1: Đọc các số nguyên đến hết dữ liệu (không biết trước số lượng), lưu vào mảng động tự mở rộng gấp đôi khi đầy, rồi in ngược lại.</b><details><summary>Xem lời giải</summary><pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+int main() {
+    int cap = 2, n = 0, x;
+    int *a = malloc(cap * sizeof(int));
+    while (scanf(&quot;%d&quot;, &amp;x) == 1) {
+        if (n == cap) {
+            cap *= 2;
+            a = realloc(a, cap * sizeof(int));
+        }
+        a[n++] = x;
+    }
+    for (int i = n - 1; i &gt;= 0; i--) printf(&quot;%d &quot;, a[i]);
+    printf(&quot;\n&quot;);
+    free(a);
+    return 0;
+}</code></pre>
+<div class="output input"><div class="output-label">INPUT</div><pre>5 8 13 21 34</pre></div>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>34 21 13 8 5</pre></div></details></div>
+      <nav class="pager" id="pager"></nav>
+    </main>
+
+    <aside class="toc" id="toc"></aside>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="../assets/lessons.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chuỗi (mảng) ký tự | CodeViet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<!-- File này được sinh tự động từ content/c/c-chuoi-ky-tu.md. Sửa file .md rồi chạy: python3 tools/build.py -->
+<body data-course="c" data-slug="c-chuoi-ky-tu">
+  <header class="header">
+    <button class="icon-btn menu-btn" id="menu-btn" aria-label="Menu">☰</button>
+    <a class="logo" href="../index.html">Code<span>Viet</span></a>
+    <nav class="nav" id="nav"></nav>
+    <div class="header-right">
+      <input class="search" id="search" placeholder="Tìm bài học... (Enter)" />
+      <button class="icon-btn" id="theme-btn" aria-label="Đổi giao diện">Nền tối</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="article">
+      <div class="breadcrumb" id="breadcrumb"></div>
+      <h1>Chuỗi (mảng) ký tự</h1>
+      <div class="meta"><span>3 phút đọc</span><span>24/12/2026</span></div>
+<p>C không có kiểu chuỗi riêng. Chuỗi là <b>mảng ký tự</b> kết thúc bằng ký tự đặc biệt <code>&#x27;\0&#x27;</code> (null). Các hàm xử lý chuỗi nằm trong thư viện <code>string.h</code>.</p>
+      <div class="toc-inline" id="toc-inline"></div>
+<h2>1. Khai báo chuỗi</h2>
+<pre><code class="language-c">char s1[20] = &quot;Hello&quot;;        // 5 ký tự + &#x27;\0&#x27;, còn trống 14 ô
+char s2[] = &quot;Hi&quot;;             // kích thước tự tính = 3
+char s3[] = {&#x27;C&#x27;, &#x27;o&#x27;, &#x27;d&#x27;, &#x27;e&#x27;, &#x27;\0&#x27;};</code></pre>
+<p>Chuỗi "Hello" trong bộ nhớ:</p>
+<pre><code class="language-text">| H | e | l | l | o | \0 |
+  0   1   2   3   4   5</code></pre>
+<div class="callout warn"><div class="callout-title">Nhớ chừa chỗ cho '\0'</div><p>Chuỗi có n ký tự cần mảng ít nhất <b>n + 1</b> phần tử. Thiếu <code>&#x27;\0&#x27;</code>, các hàm như <code>printf(&quot;%s&quot;)</code> sẽ đọc tràn ra ngoài mảng.</p></div>
+<h2>2. Nhập xuất chuỗi</h2>
+<p><code>scanf(&quot;%s&quot;, s)</code> chỉ đọc đến <b>khoảng trắng</b> đầu tiên. Để đọc cả dòng có dấu cách, dùng <code>fgets</code>:</p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+int main() {
+    char ten[50], cau[100];
+    scanf(&quot;%s&quot;, ten);           // không cần dấu &amp; vì tên mảng đã là địa chỉ
+    getchar();                  // bỏ ký tự &#x27;\n&#x27; còn lại
+    fgets(cau, sizeof(cau), stdin);
+    cau[strcspn(cau, &quot;\n&quot;)] = &#x27;\0&#x27;;   // xóa &#x27;\n&#x27; mà fgets giữ lại
+    printf(&quot;Ten: %s\n&quot;, ten);
+    printf(&quot;Cau: %s\n&quot;, cau);
+    return 0;
+}</code></pre>
+<div class="output input"><div class="output-label">INPUT</div><pre>Lan
+Hoc lap trinh C that vui</pre></div>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>Ten: Lan
+Cau: Hoc lap trinh C that vui</pre></div>
+<div class="callout"><div class="callout-title">Không dùng gets</div><p>Hàm <code>gets</code> đã bị <b>loại bỏ</b> khỏi chuẩn C11 vì không giới hạn độ dài, rất dễ gây tràn bộ đệm. Luôn dùng <code>fgets</code>.</p></div>
+<h2>3. Duyệt chuỗi</h2>
+<p>Duyệt cho tới khi gặp <code>&#x27;\0&#x27;</code>:</p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    char s[] = &quot;Lap Trinh C&quot;;
+    int hoa = 0, cach = 0;
+    for (int i = 0; s[i] != &#x27;\0&#x27;; i++) {
+        if (s[i] &gt;= &#x27;A&#x27; &amp;&amp; s[i] &lt;= &#x27;Z&#x27;) hoa++;
+        if (s[i] == &#x27; &#x27;) cach++;
+    }
+    printf(&quot;Chu hoa: %d, dau cach: %d\n&quot;, hoa, cach);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>Chu hoa: 3, dau cach: 2</pre></div>
+<h2>4. Thay đổi ký tự</h2>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    char s[] = &quot;hello world&quot;;
+    s[0] = &#x27;H&#x27;;
+    s[6] = &#x27;W&#x27;;
+    printf(&quot;%s\n&quot;, s);
+    for (int i = 0; s[i]; i++)
+        if (s[i] == &#x27;o&#x27;) s[i] = &#x27;0&#x27;;
+    printf(&quot;%s\n&quot;, s);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>Hello World
+Hell0 W0rld</pre></div>
+<h2>5. Chuỗi và con trỏ</h2>
+<p><code>char *p = &quot;abc&quot;;</code> tạo một con trỏ tới <b>chuỗi hằng</b>, không được phép sửa (<code>p[0] = &#x27;x&#x27;</code> gây lỗi). Nếu cần sửa, hãy dùng mảng <code>char s[] = &quot;abc&quot;;</code>.</p>
+<h2>6. Bài tập</h2>
+<div class="exercise"><b>Bài 1: Nhập một dòng, đếm số nguyên âm (a, e, i, o, u, không phân biệt hoa thường).</b><details><summary>Xem lời giải</summary><pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    char s[200];
+    fgets(s, sizeof(s), stdin);
+    int dem = 0;
+    for (int i = 0; s[i]; i++) {
+        char c = s[i];
+        if (c &gt;= &#x27;A&#x27; &amp;&amp; c &lt;= &#x27;Z&#x27;) c += 32;
+        if (c == &#x27;a&#x27; || c == &#x27;e&#x27; || c == &#x27;i&#x27; || c == &#x27;o&#x27; || c == &#x27;u&#x27;) dem++;
+    }
+    printf(&quot;%d\n&quot;, dem);
+    return 0;
+}</code></pre>
+<div class="output input"><div class="output-label">INPUT</div><pre>Hello Every One</pre></div>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>6</pre></div></details></div>
+      <nav class="pager" id="pager"></nav>
+    </main>
+
+    <aside class="toc" id="toc"></aside>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="../assets/lessons.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

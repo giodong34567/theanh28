@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vì sao nên học lập trình với ngôn ngữ C? | CodeViet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<!-- File này được sinh tự động từ content/c/c-vi-sao-hoc-c.md. Sửa file .md rồi chạy: python3 tools/build.py -->
+<body data-course="c" data-slug="c-vi-sao-hoc-c">
+  <header class="header">
+    <button class="icon-btn menu-btn" id="menu-btn" aria-label="Menu">☰</button>
+    <a class="logo" href="../index.html">Code<span>Viet</span></a>
+    <nav class="nav" id="nav"></nav>
+    <div class="header-right">
+      <input class="search" id="search" placeholder="Tìm bài học... (Enter)" />
+      <button class="icon-btn" id="theme-btn" aria-label="Đổi giao diện">Nền tối</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="article">
+      <div class="breadcrumb" id="breadcrumb"></div>
+      <h1>Vì sao nên học lập trình với ngôn ngữ C?</h1>
+      <div class="meta"><span>3 phút đọc</span><span>24/12/2026</span></div>
+<p>C ra đời từ đầu những năm 1970 nhưng tới nay vẫn là một trong những ngôn ngữ được dùng nhiều nhất thế giới. Bài này giải thích vì sao C là lựa chọn rất tốt cho người mới bắt đầu học lập trình.</p>
+      <div class="toc-inline" id="toc-inline"></div>
+<h2>1. Ngôn ngữ C là gì?</h2>
+<p>C là ngôn ngữ lập trình <b>biên dịch</b>, do Dennis Ritchie phát triển tại Bell Labs để viết hệ điều hành UNIX. Code C được trình biên dịch (compiler) dịch thẳng ra mã máy nên chạy rất nhanh.</p>
+<p>Rất nhiều ngôn ngữ phổ biến hiện nay như C++, Java, C#, JavaScript, PHP… đều mượn cú pháp của C. Học C xong, bạn sẽ thấy các ngôn ngữ này rất quen thuộc.</p>
+<h2>2. Lý do nên học C</h2>
+<ul><li><b>Hiểu máy tính hoạt động thế nào</b>: C cho bạn làm việc trực tiếp với bộ nhớ qua con trỏ, giúp hiểu biến, mảng, chuỗi thật sự được lưu ra sao.</li><li><b>Nền tảng cho thuật toán</b>: cú pháp gọn, ít "phép màu" ẩn, rất hợp để luyện tư duy lập trình và cấu trúc dữ liệu &amp; giải thuật.</li><li><b>Tốc độ cao</b>: C thường nằm trong nhóm ngôn ngữ chạy nhanh nhất.</li><li><b>Ứng dụng rộng</b>: hệ điều hành (Linux, nhân Windows), trình điều khiển thiết bị, vi điều khiển, IoT, cơ sở dữ liệu (SQLite, MySQL), trình thông dịch Python…</li><li><b>Có trong chương trình học</b>: hầu hết các trường đại học kỹ thuật dạy C ở môn Nhập môn lập trình hoặc Kỹ thuật lập trình.</li></ul>
+<h2>3. C khác gì C++?</h2>
+<table><tr><th></th><th>C</th><th>C++</th></tr><tr><td>Kiểu lập trình</td><td>Thủ tục (hàm)</td><td>Thủ tục + hướng đối tượng</td></tr><tr><td>Nhập xuất</td><td><code>printf</code>, <code>scanf</code></td><td><code>cin</code>, <code>cout</code> (vẫn dùng được <code>printf</code>)</td></tr><tr><td>Thư viện</td><td>Thư viện chuẩn nhỏ gọn</td><td>Thêm STL: <code>vector</code>, <code>string</code>, <code>map</code>…</td></tr><tr><td>Độ khó</td><td>Ít khái niệm hơn</td><td>Nhiều khái niệm hơn</td></tr></table>
+<div class="callout tip"><div class="callout-title">Nên học C hay C++ trước?</div><p>Nếu mục tiêu là hiểu sâu nền tảng, học C trước rồi lên C++ rất tự nhiên vì C++ gần như bao trọn C. Nếu cần thi lập trình gấp, có thể học thẳng C++.</p></div>
+<h2>4. Một chương trình C trông như thế nào?</h2>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    printf(&quot;Chao mung ban den voi ngon ngu C!\n&quot;);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>Chao mung ban den voi ngon ngu C!</pre></div>
+<p>Đừng lo nếu chưa hiểu từng dòng, bài <a href="c-hello-world.html">Hello World</a> sẽ giải thích chi tiết.</p>
+      <nav class="pager" id="pager"></nav>
+    </main>
+
+    <aside class="toc" id="toc"></aside>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="../assets/lessons.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

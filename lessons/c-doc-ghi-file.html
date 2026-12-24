@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đọc ghi file text | CodeViet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<!-- File này được sinh tự động từ content/c/c-doc-ghi-file.md. Sửa file .md rồi chạy: python3 tools/build.py -->
+<body data-course="c" data-slug="c-doc-ghi-file">
+  <header class="header">
+    <button class="icon-btn menu-btn" id="menu-btn" aria-label="Menu">☰</button>
+    <a class="logo" href="../index.html">Code<span>Viet</span></a>
+    <nav class="nav" id="nav"></nav>
+    <div class="header-right">
+      <input class="search" id="search" placeholder="Tìm bài học... (Enter)" />
+      <button class="icon-btn" id="theme-btn" aria-label="Đổi giao diện">Nền tối</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="article">
+      <div class="breadcrumb" id="breadcrumb"></div>
+      <h1>Đọc ghi file text</h1>
+      <div class="meta"><span>3 phút đọc</span><span>24/12/2026</span></div>
+<p>Dữ liệu trong biến sẽ mất khi chương trình kết thúc. Muốn <b>lưu lâu dài</b>, ta ghi dữ liệu ra file và đọc lại khi cần. Các hàm làm việc với file nằm trong <code>stdio.h</code>.</p>
+      <div class="toc-inline" id="toc-inline"></div>
+<h2>1. Mở và đóng file</h2>
+<pre><code class="language-c">FILE *f = fopen(&quot;ten_file.txt&quot;, &quot;che_do&quot;);
+// ... đọc / ghi ...
+fclose(f);</code></pre>
+<table><tr><th>Chế độ</th><th>Ý nghĩa</th></tr><tr><td><code>&quot;r&quot;</code></td><td>Đọc. File phải tồn tại</td></tr><tr><td><code>&quot;w&quot;</code></td><td>Ghi. Tạo file mới, <b>xóa sạch</b> nội dung nếu file đã có</td></tr><tr><td><code>&quot;a&quot;</code></td><td>Ghi thêm vào cuối file</td></tr><tr><td><code>&quot;r+&quot;</code>, <code>&quot;w+&quot;</code>, <code>&quot;a+&quot;</code></td><td>Vừa đọc vừa ghi</td></tr></table>
+<p><code>fopen</code> trả về <code>NULL</code> nếu mở thất bại (ví dụ file không tồn tại), nên luôn kiểm tra.</p>
+<h2>2. Ghi file với fprintf</h2>
+<p><code>fprintf</code> hoạt động như <code>printf</code> nhưng ghi vào file:</p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    FILE *f = fopen(&quot;diem.txt&quot;, &quot;w&quot;);
+    if (f == NULL) {
+        printf(&quot;Khong mo duoc file\n&quot;);
+        return 1;
+    }
+    fprintf(f, &quot;3\n&quot;);
+    fprintf(f, &quot;An 7.5\n&quot;);
+    fprintf(f, &quot;Binh 9.0\n&quot;);
+    fprintf(f, &quot;Chi 8.25\n&quot;);
+    fclose(f);
+    printf(&quot;Da ghi file\n&quot;);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>Da ghi file</pre></div>
+<h2>3. Đọc file với fscanf</h2>
+<p><code>fscanf</code> hoạt động như <code>scanf</code> nhưng đọc từ file:</p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    // tạo file mẫu
+    FILE *f = fopen(&quot;diem.txt&quot;, &quot;w&quot;);
+    fprintf(f, &quot;3\nAn 7.5\nBinh 9.0\nChi 8.25\n&quot;);
+    fclose(f);
+
+    f = fopen(&quot;diem.txt&quot;, &quot;r&quot;);
+    if (f == NULL) return 1;
+    int n;
+    char ten[30];
+    double diem, tong = 0;
+    fscanf(f, &quot;%d&quot;, &amp;n);
+    for (int i = 0; i &lt; n; i++) {
+        fscanf(f, &quot;%s %lf&quot;, ten, &amp;diem);
+        printf(&quot;%s: %.2f\n&quot;, ten, diem);
+        tong += diem;
+    }
+    fclose(f);
+    printf(&quot;Trung binh: %.2f\n&quot;, tong / n);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>An: 7.50
+Binh: 9.00
+Chi: 8.25
+Trung binh: 8.25</pre></div>
+<h2>4. Đọc từng dòng với fgets</h2>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    FILE *f = fopen(&quot;thu.txt&quot;, &quot;w&quot;);
+    fprintf(f, &quot;Dong thu nhat\nDong thu hai\nDong thu ba\n&quot;);
+    fclose(f);
+
+    f = fopen(&quot;thu.txt&quot;, &quot;r&quot;);
+    char dong[200];
+    int stt = 1;
+    while (fgets(dong, sizeof(dong), f) != NULL) {
+        printf(&quot;%d: %s&quot;, stt++, dong);
+    }
+    fclose(f);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>1: Dong thu nhat
+2: Dong thu hai
+3: Dong thu ba</pre></div>
+<h2>5. Ghi thêm vào cuối file</h2>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    FILE *f = fopen(&quot;nhatky.txt&quot;, &quot;w&quot;);
+    fprintf(f, &quot;Ngay 1: hoc bien\n&quot;);
+    fclose(f);
+
+    f = fopen(&quot;nhatky.txt&quot;, &quot;a&quot;);        // ghi thêm, không xóa nội dung cũ
+    fprintf(f, &quot;Ngay 2: hoc vong lap\n&quot;);
+    fclose(f);
+
+    f = fopen(&quot;nhatky.txt&quot;, &quot;r&quot;);
+    char dong[100];
+    while (fgets(dong, sizeof(dong), f)) printf(&quot;%s&quot;, dong);
+    fclose(f);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>Ngay 1: hoc bien
+Ngay 2: hoc vong lap</pre></div>
+<h2>6. Các hàm khác</h2>
+<table><tr><th>Hàm</th><th>Công dụng</th></tr><tr><td><code>fgetc(f)</code> / <code>fputc(c, f)</code></td><td>Đọc / ghi một ký tự</td></tr><tr><td><code>fputs(s, f)</code></td><td>Ghi một chuỗi</td></tr><tr><td><code>feof(f)</code></td><td>Kiểm tra đã hết file chưa</td></tr><tr><td><code>rewind(f)</code></td><td>Quay về đầu file</td></tr></table>
+<div class="callout warn"><div class="callout-title">Luôn đóng file</div><p>Quên <code>fclose</code> có thể làm dữ liệu ghi bị mất (vì còn nằm trong bộ đệm) và làm cạn số file được phép mở cùng lúc.</p></div>
+      <nav class="pager" id="pager"></nav>
+    </main>
+
+    <aside class="toc" id="toc"></aside>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="../assets/lessons.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

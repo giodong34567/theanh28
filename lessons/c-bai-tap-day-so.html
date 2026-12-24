@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bài tập về dãy số | CodeViet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<!-- File này được sinh tự động từ content/c/c-bai-tap-day-so.md. Sửa file .md rồi chạy: python3 tools/build.py -->
+<body data-course="c" data-slug="c-bai-tap-day-so">
+  <header class="header">
+    <button class="icon-btn menu-btn" id="menu-btn" aria-label="Menu">☰</button>
+    <a class="logo" href="../index.html">Code<span>Viet</span></a>
+    <nav class="nav" id="nav"></nav>
+    <div class="header-right">
+      <input class="search" id="search" placeholder="Tìm bài học... (Enter)" />
+      <button class="icon-btn" id="theme-btn" aria-label="Đổi giao diện">Nền tối</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="article">
+      <div class="breadcrumb" id="breadcrumb"></div>
+      <h1>Bài tập về dãy số</h1>
+      <div class="meta"><span>3 phút đọc</span><span>24/12/2026</span></div>
+<p>Các bài toán về <b>dãy con liên tiếp</b> và quan hệ giữa các phần tử kề nhau, rất hay gặp trong đề thi.</p>
+      <div class="toc-inline" id="toc-inline"></div>
+<h2>1. Dãy con tăng liên tiếp dài nhất</h2>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    int a[] = {1, 2, 5, 3, 4, 6, 8, 2};
+    int n = 8;
+    int dai = 1, tot = 1, batDau = 0, kq = 0;
+    for (int i = 1; i &lt; n; i++) {
+        if (a[i] &gt; a[i - 1]) {
+            dai++;
+        } else {
+            dai = 1;
+            batDau = i;
+        }
+        if (dai &gt; tot) { tot = dai; kq = batDau; }
+    }
+    printf(&quot;Do dai: %d\n&quot;, tot);
+    for (int i = kq; i &lt; kq + tot; i++) printf(&quot;%d &quot;, a[i]);
+    printf(&quot;\n&quot;);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>Do dai: 4
+3 4 6 8</pre></div>
+<h2>2. Đếm số "đỉnh"</h2>
+<p>Phần tử là đỉnh nếu lớn hơn cả hai phần tử kề bên:</p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    int a[] = {1, 3, 2, 5, 4, 6, 1};
+    int n = 7, dem = 0;
+    for (int i = 1; i &lt; n - 1; i++)
+        if (a[i] &gt; a[i - 1] &amp;&amp; a[i] &gt; a[i + 1]) {
+            printf(&quot;%d &quot;, a[i]);
+            dem++;
+        }
+    printf(&quot;\nCo %d dinh\n&quot;, dem);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>3 5 6 
+Co 3 dinh</pre></div>
+<h2>3. Kiểm tra cấp số cộng</h2>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int capSoCong(int a[], int n) {
+    if (n &lt; 2) return 1;
+    int d = a[1] - a[0];
+    for (int i = 2; i &lt; n; i++)
+        if (a[i] - a[i - 1] != d) return 0;
+    return 1;
+}
+
+int main() {
+    int a[] = {3, 7, 11, 15, 19};
+    int b[] = {1, 2, 4, 8};
+    printf(&quot;%d %d\n&quot;, capSoCong(a, 5), capSoCong(b, 4));
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>1 0</pre></div>
+<h2>4. Đoạn con có tổng bằng S (hai con trỏ)</h2>
+<p>Với dãy số <b>dương</b>, dùng hai chỉ số <code>l</code> và <code>r</code> để giữ một "cửa sổ" có tổng không vượt quá S:</p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    int a[] = {1, 4, 20, 3, 10, 5};
+    int n = 6, S = 33;
+    int l = 0, tong = 0, timThay = 0;
+    for (int r = 0; r &lt; n; r++) {
+        tong += a[r];
+        while (tong &gt; S &amp;&amp; l &lt;= r) tong -= a[l++];
+        if (tong == S) {
+            printf(&quot;Doan [%d, %d]\n&quot;, l, r);
+            timThay = 1;
+            break;
+        }
+    }
+    if (!timThay) printf(&quot;Khong co\n&quot;);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>Doan [2, 4]</pre></div>
+<div class="callout tip"><div class="callout-title">Kỹ thuật hai con trỏ</div><p>Mỗi phần tử được thêm vào và bỏ ra khỏi cửa sổ nhiều nhất một lần, nên độ phức tạp chỉ là O(n) thay vì O(n²).</p></div>
+<h2>5. Tự luyện</h2>
+<div class="exercise"><b>Bài 1: Tìm độ dài dãy con liên tiếp dài nhất gồm toàn số chẵn. Ví dụ <code>2 4 1 6 8 10 3</code> có dãy dài nhất là <code>6 8 10</code> (độ dài 3).</b><details><summary>Xem lời giải</summary><pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    int a[] = {2, 4, 1, 6, 8, 10, 3};
+    int n = 7, dai = 0, tot = 0;
+    for (int i = 0; i &lt; n; i++) {
+        if (a[i] % 2 == 0) dai++;
+        else dai = 0;
+        if (dai &gt; tot) tot = dai;
+    }
+    printf(&quot;%d\n&quot;, tot);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>3</pre></div></details></div>
+      <nav class="pager" id="pager"></nav>
+    </main>
+
+    <aside class="toc" id="toc"></aside>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="../assets/lessons.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

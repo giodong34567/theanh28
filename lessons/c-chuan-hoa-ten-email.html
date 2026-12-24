@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chuẩn hóa tên và email | CodeViet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<!-- File này được sinh tự động từ content/c/c-chuan-hoa-ten-email.md. Sửa file .md rồi chạy: python3 tools/build.py -->
+<body data-course="c" data-slug="c-chuan-hoa-ten-email">
+  <header class="header">
+    <button class="icon-btn menu-btn" id="menu-btn" aria-label="Menu">☰</button>
+    <a class="logo" href="../index.html">Code<span>Viet</span></a>
+    <nav class="nav" id="nav"></nav>
+    <div class="header-right">
+      <input class="search" id="search" placeholder="Tìm bài học... (Enter)" />
+      <button class="icon-btn" id="theme-btn" aria-label="Đổi giao diện">Nền tối</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="article">
+      <div class="breadcrumb" id="breadcrumb"></div>
+      <h1>Chuẩn hóa tên và email</h1>
+      <div class="meta"><span>3 phút đọc</span><span>24/12/2026</span></div>
+<p>Bài tập tổng hợp về xâu rất hay gặp: <b>chuẩn hóa họ tên</b> (bỏ dấu cách thừa, viết hoa chữ cái đầu) và <b>tạo email</b> từ họ tên.</p>
+      <div class="toc-inline" id="toc-inline"></div>
+<h2>1. Chuẩn hóa họ tên</h2>
+<p>Yêu cầu: <code>&quot;  nGUYen   vAN   an &quot;</code> → <code>&quot;Nguyen Van An&quot;</code>.</p>
+<p>Ý tưởng: tách các từ bằng <code>strtok</code>, mỗi từ viết hoa chữ đầu và viết thường phần còn lại, rồi ghép lại với đúng một dấu cách.</p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+#include &lt;ctype.h&gt;
+
+void chuanHoaTu(char *w) {
+    w[0] = toupper((unsigned char)w[0]);
+    for (int i = 1; w[i]; i++) w[i] = tolower((unsigned char)w[i]);
+}
+
+int main() {
+    char s[200], kq[200] = &quot;&quot;;
+    fgets(s, sizeof(s), stdin);
+    for (char *p = strtok(s, &quot; \t\n&quot;); p; p = strtok(NULL, &quot; \t\n&quot;)) {
+        chuanHoaTu(p);
+        if (kq[0] != &#x27;\0&#x27;) strcat(kq, &quot; &quot;);
+        strcat(kq, p);
+    }
+    printf(&quot;[%s]\n&quot;, kq);
+    return 0;
+}</code></pre>
+<div class="output input"><div class="output-label">INPUT</div><pre>  nGUYen   vAN   an </pre></div>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>[Nguyen Van An]</pre></div>
+<h2>2. Tạo email từ họ tên</h2>
+<p>Quy tắc thường gặp: tên + chữ cái đầu của họ và tên đệm + <code>@codeviet.vn</code>, viết thường. Ví dụ <code>&quot;Nguyen Van An&quot;</code> → <code>annv@codeviet.vn</code>.</p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+#include &lt;ctype.h&gt;
+
+int main() {
+    char s[200], tu[20][50];
+    int n = 0;
+    fgets(s, sizeof(s), stdin);
+    for (char *p = strtok(s, &quot; \t\n&quot;); p; p = strtok(NULL, &quot; \t\n&quot;)) {
+        for (int i = 0; p[i]; i++) p[i] = tolower((unsigned char)p[i]);
+        strcpy(tu[n++], p);
+    }
+    char email[200];
+    strcpy(email, tu[n - 1]);                 // tên
+    int len = strlen(email);
+    for (int i = 0; i &lt; n - 1; i++) email[len++] = tu[i][0];   // chữ đầu họ, đệm
+    email[len] = &#x27;\0&#x27;;
+    strcat(email, &quot;@codeviet.vn&quot;);
+    printf(&quot;%s\n&quot;, email);
+    return 0;
+}</code></pre>
+<div class="output input"><div class="output-label">INPUT</div><pre>TRAN thi   MAI anh</pre></div>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>anhttm@codeviet.vn</pre></div>
+<h2>3. Chuẩn hóa dạng "TÊN, Họ Đệm"</h2>
+<p>Một biến thể khác: in tên viết hoa toàn bộ lên đầu, theo sau là dấu phẩy và họ đệm.</p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+#include &lt;ctype.h&gt;
+
+int main() {
+    char s[] = &quot;le   hoang  nam&quot;;
+    char tu[20][50];
+    int n = 0;
+    for (char *p = strtok(s, &quot; &quot;); p; p = strtok(NULL, &quot; &quot;)) strcpy(tu[n++], p);
+    for (int i = 0; tu[n - 1][i]; i++) tu[n - 1][i] = toupper((unsigned char)tu[n - 1][i]);
+    printf(&quot;%s,&quot;, tu[n - 1]);
+    for (int i = 0; i &lt; n - 1; i++) {
+        tu[i][0] = toupper((unsigned char)tu[i][0]);
+        printf(&quot; %s&quot;, tu[i]);
+    }
+    printf(&quot;\n&quot;);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>NAM, Le Hoang</pre></div>
+<div class="callout tip"><div class="callout-title">Chia nhỏ bài toán</div><p>Các bài chuẩn hóa đều theo một khuôn: <b>tách từ</b> → <b>xử lý từng từ</b> → <b>ghép lại</b>. Hãy viết mỗi bước thành một hàm riêng.</p></div>
+<h2>4. Bài tập</h2>
+<div class="exercise"><b>Bài 1: Chuẩn hóa một câu: bỏ dấu cách thừa, viết hoa chữ cái đầu câu, phần còn lại viết thường.</b><details><summary>Xem lời giải</summary><pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+#include &lt;ctype.h&gt;
+
+int main() {
+    char s[] = &quot;   hOM nay   TROI   dep  &quot;;
+    char kq[200] = &quot;&quot;;
+    for (char *p = strtok(s, &quot; &quot;); p; p = strtok(NULL, &quot; &quot;)) {
+        if (kq[0]) strcat(kq, &quot; &quot;);
+        strcat(kq, p);
+    }
+    for (int i = 0; kq[i]; i++) kq[i] = tolower((unsigned char)kq[i]);
+    kq[0] = toupper((unsigned char)kq[0]);
+    printf(&quot;%s\n&quot;, kq);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>Hom nay troi dep</pre></div></details></div>
+      <nav class="pager" id="pager"></nav>
+    </main>
+
+    <aside class="toc" id="toc"></aside>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="../assets/lessons.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

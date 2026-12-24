@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>If Else If | CodeViet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<!-- File này được sinh tự động từ content/c/c-if-else-if.md. Sửa file .md rồi chạy: python3 tools/build.py -->
+<body data-course="c" data-slug="c-if-else-if">
+  <header class="header">
+    <button class="icon-btn menu-btn" id="menu-btn" aria-label="Menu">☰</button>
+    <a class="logo" href="../index.html">Code<span>Viet</span></a>
+    <nav class="nav" id="nav"></nav>
+    <div class="header-right">
+      <input class="search" id="search" placeholder="Tìm bài học... (Enter)" />
+      <button class="icon-btn" id="theme-btn" aria-label="Đổi giao diện">Nền tối</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="article">
+      <div class="breadcrumb" id="breadcrumb"></div>
+      <h1>If Else If</h1>
+      <div class="meta"><span>3 phút đọc</span><span>24/12/2026</span></div>
+<p>Khi có <b>nhiều hơn hai</b> trường hợp, ta dùng chuỗi <code>if - else if - else</code>. Chương trình kiểm tra từng điều kiện từ trên xuống và chỉ thực hiện <b>nhánh đầu tiên</b> đúng.</p>
+      <div class="toc-inline" id="toc-inline"></div>
+<h2>1. Cú pháp</h2>
+<pre><code class="language-c">if (dk1) {
+    // dk1 đúng
+} else if (dk2) {
+    // dk1 sai, dk2 đúng
+} else {
+    // tất cả đều sai
+}</code></pre>
+<h2>2. Ví dụ xếp loại học lực</h2>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    double diem;
+    scanf(&quot;%lf&quot;, &amp;diem);
+    if (diem &gt;= 8) {
+        printf(&quot;Gioi\n&quot;);
+    } else if (diem &gt;= 6.5) {
+        printf(&quot;Kha\n&quot;);
+    } else if (diem &gt;= 5) {
+        printf(&quot;Trung binh\n&quot;);
+    } else {
+        printf(&quot;Yeu\n&quot;);
+    }
+    return 0;
+}</code></pre>
+<div class="output input"><div class="output-label">INPUT</div><pre>7.2</pre></div>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>Kha</pre></div>
+<p>Với điểm 7.2, điều kiện <code>diem &gt;= 8</code> sai, <code>diem &gt;= 6.5</code> đúng nên in "Kha" và <b>bỏ qua</b> các nhánh còn lại. Vì thế ở nhánh thứ hai không cần viết <code>diem &gt;= 6.5 &amp;&amp; diem &lt; 8</code>.</p>
+<div class="callout warn"><div class="callout-title">Thứ tự điều kiện rất quan trọng</div><p>Nếu đặt <code>diem &gt;= 5</code> lên đầu, mọi điểm từ 5 trở lên đều bị xếp "Trung bình". Hãy sắp các điều kiện từ chặt nhất đến lỏng nhất.</p></div>
+<h2>3. Ví dụ: dấu của một số</h2>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    int n;
+    scanf(&quot;%d&quot;, &amp;n);
+    if (n &gt; 0) printf(&quot;Duong\n&quot;);
+    else if (n &lt; 0) printf(&quot;Am\n&quot;);
+    else printf(&quot;Bang 0\n&quot;);
+    return 0;
+}</code></pre>
+<div class="output input"><div class="output-label">INPUT</div><pre>-4</pre></div>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>Am</pre></div>
+<h2>4. Bài tập</h2>
+<div class="exercise"><b>Bài 1: Nhập chỉ số BMI, in ra "Gay" (dưới 18.5), "Binh thuong" (18.5 đến dưới 25), "Thua can" (25 đến dưới 30), "Beo phi" (từ 30).</b><details><summary>Xem lời giải</summary><pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    double bmi;
+    scanf(&quot;%lf&quot;, &amp;bmi);
+    if (bmi &lt; 18.5) printf(&quot;Gay\n&quot;);
+    else if (bmi &lt; 25) printf(&quot;Binh thuong\n&quot;);
+    else if (bmi &lt; 30) printf(&quot;Thua can\n&quot;);
+    else printf(&quot;Beo phi\n&quot;);
+    return 0;
+}</code></pre>
+<div class="output input"><div class="output-label">INPUT</div><pre>26.1</pre></div>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>Thua can</pre></div></details></div>
+<div class="exercise"><b>Bài 2: Giải phương trình bậc nhất ax + b = 0, xét đủ các trường hợp.</b><details><summary>Xem lời giải</summary><pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    double a, b;
+    scanf(&quot;%lf %lf&quot;, &amp;a, &amp;b);
+    if (a != 0) printf(&quot;x = %.2f\n&quot;, -b / a);
+    else if (b == 0) printf(&quot;Vo so nghiem\n&quot;);
+    else printf(&quot;Vo nghiem\n&quot;);
+    return 0;
+}</code></pre>
+<div class="output input"><div class="output-label">INPUT</div><pre>2 -5</pre></div>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>x = 2.50</pre></div></details></div>
+      <nav class="pager" id="pager"></nav>
+    </main>
+
+    <aside class="toc" id="toc"></aside>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="../assets/lessons.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

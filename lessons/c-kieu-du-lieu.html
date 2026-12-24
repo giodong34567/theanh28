@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kiểu dữ liệu - Data Types | CodeViet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<!-- File này được sinh tự động từ content/c/c-kieu-du-lieu.md. Sửa file .md rồi chạy: python3 tools/build.py -->
+<body data-course="c" data-slug="c-kieu-du-lieu">
+  <header class="header">
+    <button class="icon-btn menu-btn" id="menu-btn" aria-label="Menu">☰</button>
+    <a class="logo" href="../index.html">Code<span>Viet</span></a>
+    <nav class="nav" id="nav"></nav>
+    <div class="header-right">
+      <input class="search" id="search" placeholder="Tìm bài học... (Enter)" />
+      <button class="icon-btn" id="theme-btn" aria-label="Đổi giao diện">Nền tối</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="article">
+      <div class="breadcrumb" id="breadcrumb"></div>
+      <h1>Kiểu dữ liệu - Data Types</h1>
+      <div class="meta"><span>3 phút đọc</span><span>24/12/2026</span></div>
+<p>Mỗi giá trị trong chương trình (số nguyên, số thực, ký tự…) đều thuộc một <b>kiểu dữ liệu</b>. Kiểu dữ liệu quyết định giá trị chiếm bao nhiêu byte bộ nhớ và nằm trong khoảng nào.</p>
+      <div class="toc-inline" id="toc-inline"></div>
+<h2>1. Các kiểu dữ liệu cơ bản</h2>
+<table><tr><th>Kiểu</th><th>Kích thước (thường gặp)</th><th>Phạm vi / ý nghĩa</th><th>Đặc tả printf</th></tr><tr><td><code>char</code></td><td>1 byte</td><td>Một ký tự, hoặc số từ -128 đến 127</td><td><code>%c</code></td></tr><tr><td><code>int</code></td><td>4 byte</td><td>Khoảng -2.1 tỷ đến 2.1 tỷ</td><td><code>%d</code></td></tr><tr><td><code>long long</code></td><td>8 byte</td><td>Khoảng ±9.2 × 10^18</td><td><code>%lld</code></td></tr><tr><td><code>float</code></td><td>4 byte</td><td>Số thực, chính xác khoảng 6-7 chữ số</td><td><code>%f</code></td></tr><tr><td><code>double</code></td><td>8 byte</td><td>Số thực, chính xác khoảng 15-16 chữ số</td><td><code>%lf</code> (scanf), <code>%f</code> (printf)</td></tr></table>
+<p>Thêm từ khóa <code>unsigned</code> để có kiểu <b>không âm</b>, khi đó phạm vi dương tăng gấp đôi, ví dụ <code>unsigned int</code> từ 0 đến khoảng 4.29 tỷ.</p>
+<h2>2. Xem kích thước bằng <code>sizeof</code></h2>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    printf(&quot;char      : %zu byte\n&quot;, sizeof(char));
+    printf(&quot;int       : %zu byte\n&quot;, sizeof(int));
+    printf(&quot;long long : %zu byte\n&quot;, sizeof(long long));
+    printf(&quot;float     : %zu byte\n&quot;, sizeof(float));
+    printf(&quot;double    : %zu byte\n&quot;, sizeof(double));
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>char      : 1 byte
+int       : 4 byte
+long long : 8 byte
+float     : 4 byte
+double    : 8 byte</pre></div>
+<div class="callout"><div class="callout-title">Kích thước phụ thuộc máy</div><p>Chuẩn C chỉ quy định kích thước <b>tối thiểu</b>. Kiểu <code>long</code> là 8 byte trên Linux 64-bit nhưng chỉ 4 byte trên Windows. Vì vậy, khi cần số nguyên lớn hãy dùng <code>long long</code>.</p></div>
+<h2>3. Tràn số (overflow)</h2>
+<p>Khi giá trị vượt quá phạm vi của kiểu, kết quả sẽ sai. Đây là lỗi rất hay gặp khi tính tích hoặc tổng lớn:</p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    int a = 1000000;
+    long long dung = 1LL * a * a;
+    printf(&quot;%lld\n&quot;, dung);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>1000000000000</pre></div>
+<p>Nếu viết <code>a * a</code> với hai số <code>int</code>, phép nhân được thực hiện trên kiểu <code>int</code> và bị tràn trước khi gán vào <code>long long</code>. Nhân thêm <code>1LL</code> để phép tính diễn ra trên kiểu <code>long long</code>.</p>
+<h2>4. Kiểu số thực</h2>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    float f = 1.0f / 3;
+    double d = 1.0 / 3;
+    printf(&quot;float : %.10f\n&quot;, f);
+    printf(&quot;double: %.10f\n&quot;, d);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>float : 0.3333333433
+double: 0.3333333333</pre></div>
+<p><code>double</code> chính xác hơn <code>float</code> nhiều, nên hãy ưu tiên dùng <code>double</code>.</p>
+<h2>5. Kiểu <code>char</code> thực chất là số</h2>
+<p>Mỗi ký tự được lưu bằng một số nguyên theo <a href="c-bang-ma-ascii.html">bảng mã ASCII</a>:</p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    char c = &#x27;A&#x27;;
+    printf(&quot;%c co ma %d\n&quot;, c, c);
+    printf(&quot;%c\n&quot;, c + 1);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>A co ma 65
+B</pre></div>
+<h2>6. Bài tập</h2>
+<div class="exercise"><b>Bài 1: Khai báo một biến cho mỗi thông tin sau và chọn kiểu phù hợp: số học sinh của lớp, điểm trung bình, chữ cái xếp loại, dân số thế giới.</b><details><summary>Xem đáp án</summary><p><code>int soHocSinh</code>, <code>double diemTB</code>, <code>char xepLoai</code>, <code>long long danSo</code> (dân số khoảng 8 tỷ, vượt phạm vi <code>int</code>).</p></details></div>
+      <nav class="pager" id="pager"></nav>
+    </main>
+
+    <aside class="toc" id="toc"></aside>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="../assets/lessons.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

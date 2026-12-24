@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Các dạng bài tập mảng 2 chiều | CodeViet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<!-- File này được sinh tự động từ content/c/c-bai-tap-mang-2-chieu.md. Sửa file .md rồi chạy: python3 tools/build.py -->
+<body data-course="c" data-slug="c-bai-tap-mang-2-chieu">
+  <header class="header">
+    <button class="icon-btn menu-btn" id="menu-btn" aria-label="Menu">☰</button>
+    <a class="logo" href="../index.html">Code<span>Viet</span></a>
+    <nav class="nav" id="nav"></nav>
+    <div class="header-right">
+      <input class="search" id="search" placeholder="Tìm bài học... (Enter)" />
+      <button class="icon-btn" id="theme-btn" aria-label="Đổi giao diện">Nền tối</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="article">
+      <div class="breadcrumb" id="breadcrumb"></div>
+      <h1>Các dạng bài tập mảng 2 chiều</h1>
+      <div class="meta"><span>3 phút đọc</span><span>24/12/2026</span></div>
+<p>Tổng hợp những dạng bài phổ biến nhất với mảng 2 chiều: tìm kiếm, đếm theo điều kiện, xét ô kề, sắp xếp hàng.</p>
+      <div class="toc-inline" id="toc-inline"></div>
+<h2>1. Tìm hàng có tổng lớn nhất</h2>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    int a[3][4] = {{1, 2, 3, 4}, {9, 0, 9, 1}, {5, 5, 5, 0}};
+    int best = -1, tongMax = -1000000;
+    for (int i = 0; i &lt; 3; i++) {
+        int s = 0;
+        for (int j = 0; j &lt; 4; j++) s += a[i][j];
+        if (s &gt; tongMax) { tongMax = s; best = i; }
+    }
+    printf(&quot;Hang %d, tong = %d\n&quot;, best, tongMax);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>Hang 1, tong = 19</pre></div>
+<h2>2. Đếm ô lớn hơn tất cả các ô kề</h2>
+<p>Dùng hai mảng hướng <code>dx</code>, <code>dy</code> để duyệt 4 ô kề (trên, dưới, trái, phải) gọn gàng:</p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    int n = 3, m = 3;
+    int a[3][3] = {{5, 1, 4}, {2, 3, 2}, {6, 1, 7}};
+    int dx[] = {-1, 1, 0, 0};
+    int dy[] = {0, 0, -1, 1};
+    int dem = 0;
+    for (int i = 0; i &lt; n; i++)
+        for (int j = 0; j &lt; m; j++) {
+            int ok = 1;
+            for (int k = 0; k &lt; 4; k++) {
+                int x = i + dx[k], y = j + dy[k];
+                if (x &gt;= 0 &amp;&amp; x &lt; n &amp;&amp; y &gt;= 0 &amp;&amp; y &lt; m &amp;&amp; a[x][y] &gt;= a[i][j]) ok = 0;
+            }
+            if (ok) { printf(&quot;(%d,%d)=%d\n&quot;, i, j, a[i][j]); dem++; }
+        }
+    printf(&quot;Co %d o\n&quot;, dem);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>(0,0)=5
+(0,2)=4
+(1,1)=3
+(2,0)=6
+(2,2)=7
+Co 5 o</pre></div>
+<div class="callout tip"><div class="callout-title">Kiểm tra biên</div><p>Điều kiện <code>x &gt;= 0 &amp;&amp; x &lt; n &amp;&amp; y &gt;= 0 &amp;&amp; y &lt; m</code> đảm bảo không truy cập ra ngoài mảng ở các ô nằm trên mép.</p></div>
+<h2>3. Sắp xếp từng hàng tăng dần</h2>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+int cmp(const void *a, const void *b) {
+    return *(const int *)a - *(const int *)b;
+}
+
+int main() {
+    int a[2][5] = {{5, 3, 9, 1, 4}, {8, 2, 7, 6, 0}};
+    for (int i = 0; i &lt; 2; i++) qsort(a[i], 5, sizeof(int), cmp);
+    for (int i = 0; i &lt; 2; i++) {
+        for (int j = 0; j &lt; 5; j++) printf(&quot;%d &quot;, a[i][j]);
+        printf(&quot;\n&quot;);
+    }
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>1 3 4 5 9 
+0 2 6 7 8 </pre></div>
+<p>Mỗi hàng <code>a[i]</code> là một mảng 1 chiều nên có thể truyền thẳng vào <code>qsort</code>.</p>
+<h2>4. Đếm số nguyên tố trên mỗi hàng</h2>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int nt(int n) {
+    if (n &lt; 2) return 0;
+    for (int i = 2; i * i &lt;= n; i++) if (n % i == 0) return 0;
+    return 1;
+}
+
+int main() {
+    int a[3][4] = {{2, 4, 5, 6}, {7, 11, 13, 1}, {8, 9, 10, 12}};
+    for (int i = 0; i &lt; 3; i++) {
+        int dem = 0;
+        for (int j = 0; j &lt; 4; j++) dem += nt(a[i][j]);
+        printf(&quot;Hang %d: %d\n&quot;, i, dem);
+    }
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>Hang 0: 2
+Hang 1: 3
+Hang 2: 0</pre></div>
+<h2>5. Tự luyện</h2>
+<div class="exercise"><b>Bài 1: Tìm giá trị nhỏ nhất của mỗi cột.</b><details><summary>Xem lời giải</summary><pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main() {
+    int a[3][3] = {{4, 9, 2}, {3, 5, 7}, {8, 1, 6}};
+    for (int j = 0; j &lt; 3; j++) {
+        int mn = a[0][j];
+        for (int i = 1; i &lt; 3; i++) if (a[i][j] &lt; mn) mn = a[i][j];
+        printf(&quot;%d &quot;, mn);
+    }
+    printf(&quot;\n&quot;);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>3 1 2</pre></div></details></div>
+      <nav class="pager" id="pager"></nav>
+    </main>
+
+    <aside class="toc" id="toc"></aside>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="../assets/lessons.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

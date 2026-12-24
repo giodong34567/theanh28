@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Các hàm kiểm tra loại ký tự | CodeViet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<!-- File này được sinh tự động từ content/c/c-ham-kiem-tra-ky-tu.md. Sửa file .md rồi chạy: python3 tools/build.py -->
+<body data-course="c" data-slug="c-ham-kiem-tra-ky-tu">
+  <header class="header">
+    <button class="icon-btn menu-btn" id="menu-btn" aria-label="Menu">☰</button>
+    <a class="logo" href="../index.html">Code<span>Viet</span></a>
+    <nav class="nav" id="nav"></nav>
+    <div class="header-right">
+      <input class="search" id="search" placeholder="Tìm bài học... (Enter)" />
+      <button class="icon-btn" id="theme-btn" aria-label="Đổi giao diện">Nền tối</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="article">
+      <div class="breadcrumb" id="breadcrumb"></div>
+      <h1>Các hàm kiểm tra loại ký tự</h1>
+      <div class="meta"><span>3 phút đọc</span><span>24/12/2026</span></div>
+<p>Thư viện <code>ctype.h</code> cung cấp các hàm kiểm tra loại ký tự (chữ, số, khoảng trắng…) và chuyển đổi hoa thường. Dùng chúng giúp code ngắn và dễ đọc hơn so với tự so sánh mã ASCII.</p>
+      <div class="toc-inline" id="toc-inline"></div>
+<h2>1. Các hàm kiểm tra</h2>
+<p>Các hàm trả về giá trị <b>khác 0</b> nếu đúng, <b>0</b> nếu sai.</p>
+<table><tr><th>Hàm</th><th>Kiểm tra</th></tr><tr><td><code>isalpha(c)</code></td><td>Chữ cái</td></tr><tr><td><code>isdigit(c)</code></td><td>Chữ số <code>0</code>-<code>9</code></td></tr><tr><td><code>isalnum(c)</code></td><td>Chữ cái hoặc chữ số</td></tr><tr><td><code>isupper(c)</code></td><td>Chữ hoa</td></tr><tr><td><code>islower(c)</code></td><td>Chữ thường</td></tr><tr><td><code>isspace(c)</code></td><td>Khoảng trắng: dấu cách, <code>\t</code>, <code>\n</code>…</td></tr><tr><td><code>ispunct(c)</code></td><td>Dấu câu: <code>. , ! ? ;</code> …</td></tr></table>
+<h2>2. Hàm chuyển đổi</h2>
+<ul><li><code>toupper(c)</code>: chuyển thành chữ hoa (ký tự không phải chữ thường thì giữ nguyên).</li><li><code>tolower(c)</code>: chuyển thành chữ thường.</li></ul>
+<h2>3. Ví dụ: thống kê ký tự</h2>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;ctype.h&gt;
+
+int main() {
+    char s[] = &quot;Hello C 2026, xin chao!&quot;;
+    int chu = 0, so = 0, cach = 0, khac = 0;
+    for (int i = 0; s[i]; i++) {
+        if (isalpha(s[i])) chu++;
+        else if (isdigit(s[i])) so++;
+        else if (isspace(s[i])) cach++;
+        else khac++;
+    }
+    printf(&quot;Chu: %d, So: %d, Cach: %d, Khac: %d\n&quot;, chu, so, cach, khac);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>Chu: 13, So: 4, Cach: 4, Khac: 2</pre></div>
+<h2>4. Ví dụ: đổi hoa thường</h2>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;ctype.h&gt;
+
+int main() {
+    char s[] = &quot;Lap Trinh C&quot;;
+    for (int i = 0; s[i]; i++) {
+        if (isupper(s[i])) s[i] = tolower(s[i]);
+        else s[i] = toupper(s[i]);
+    }
+    printf(&quot;%s\n&quot;, s);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>lAP tRINH c</pre></div>
+<h2>5. Tính tổng các chữ số trong chuỗi</h2>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;ctype.h&gt;
+
+int main() {
+    char s[] = &quot;a1b2c3d45&quot;;
+    int tong = 0;
+    for (int i = 0; s[i]; i++)
+        if (isdigit(s[i])) tong += s[i] - &#x27;0&#x27;;
+    printf(&quot;%d\n&quot;, tong);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>15</pre></div>
+<div class="callout warn"><div class="callout-title">Ký tự có dấu tiếng Việt</div><p>Các hàm trong <code>ctype.h</code> chỉ hoạt động đúng với ký tự ASCII. Chữ có dấu như "ă", "ộ" chiếm nhiều byte (UTF-8) và <b>không</b> được nhận là chữ cái.</p></div>
+<h2>6. Bài tập</h2>
+<div class="exercise"><b>Bài 1: Kiểm tra mật khẩu mạnh: dài ít nhất 8 ký tự, có chữ hoa, chữ thường và chữ số.</b><details><summary>Xem lời giải</summary><pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;ctype.h&gt;
+#include &lt;string.h&gt;
+
+int main() {
+    char s[100];
+    scanf(&quot;%s&quot;, s);
+    int hoa = 0, thuong = 0, so = 0;
+    for (int i = 0; s[i]; i++) {
+        if (isupper(s[i])) hoa = 1;
+        else if (islower(s[i])) thuong = 1;
+        else if (isdigit(s[i])) so = 1;
+    }
+    if (strlen(s) &gt;= 8 &amp;&amp; hoa &amp;&amp; thuong &amp;&amp; so) printf(&quot;Manh\n&quot;);
+    else printf(&quot;Yeu\n&quot;);
+    return 0;
+}</code></pre>
+<div class="output input"><div class="output-label">INPUT</div><pre>CodeViet2026</pre></div>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>Manh</pre></div></details></div>
+      <nav class="pager" id="pager"></nav>
+    </main>
+
+    <aside class="toc" id="toc"></aside>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="../assets/lessons.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

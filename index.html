@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CodeViet | Học lập trình từ con số 0</title>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <header class="header">
+    <a class="logo" href="index.html">Code<span>Viet</span></a>
+    <nav class="nav" id="nav"></nav>
+    <div class="header-right">
+      <button class="icon-btn" id="theme-btn" aria-label="Đổi giao diện">Nền tối</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1>Học lập trình <span style="color:var(--primary)">C / C++</span> từ con số 0</h1>
+    <p>Bài giảng ngắn gọn, có ví dụ chạy được và bài tập kèm lời giải.</p>
+    <a class="btn" href="lo-trinh-c.html">Xem lộ trình học C (10-12 tuần)</a>
+  </section>
+
+  <main class="home"><div class="grid" id="chapters"></div></main>
+  <footer class="footer">© 2026 CodeViet</footer>
+
+  <script src="assets/lessons.js"></script>
+  <script>
+    document.getElementById("chapters").outerHTML = COURSES.map(course => {
+      const total = course.chapters.reduce((n, ch) => n + ch.lessons.filter(l => !l.draft).length, 0);
+      return `<section class="course" id="course-${course.id}">
+        <h2>${course.title} <span class="count">· ${total} bài</span></h2>
+        <div class="grid">${course.chapters.map((ch, i) => `
+          <div class="card">
+            <h3>Chương ${i + 1}. ${ch.title} <span class="count">· ${ch.lessons.length} bài</span></h3>
+            <ol>${ch.lessons.map(l => l.draft
+              ? `<li style="color:var(--muted)">${l.title} <small>(sắp ra)</small></li>`
+              : `<li><a href="lessons/${l.slug}.html">${l.title}</a></li>`).join("")}</ol>
+          </div>`).join("")}
+        </div></section>`;
+    }).join("");
+  </script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

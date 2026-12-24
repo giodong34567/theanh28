@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đếm từ trong xâu | CodeViet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<!-- File này được sinh tự động từ content/c/c-dem-tu.md. Sửa file .md rồi chạy: python3 tools/build.py -->
+<body data-course="c" data-slug="c-dem-tu">
+  <header class="header">
+    <button class="icon-btn menu-btn" id="menu-btn" aria-label="Menu">☰</button>
+    <a class="logo" href="../index.html">Code<span>Viet</span></a>
+    <nav class="nav" id="nav"></nav>
+    <div class="header-right">
+      <input class="search" id="search" placeholder="Tìm bài học... (Enter)" />
+      <button class="icon-btn" id="theme-btn" aria-label="Đổi giao diện">Nền tối</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="article">
+      <div class="breadcrumb" id="breadcrumb"></div>
+      <h1>Đếm từ trong xâu</h1>
+      <div class="meta"><span>3 phút đọc</span><span>24/12/2026</span></div>
+<p>Đếm số từ trong một câu nghe đơn giản, nhưng cần xử lý cẩn thận các dấu cách thừa ở đầu, cuối và giữa câu.</p>
+      <div class="toc-inline" id="toc-inline"></div>
+<h2>1. Đếm theo điểm bắt đầu từ</h2>
+<p>Một <b>từ mới bắt đầu</b> khi ký tự hiện tại không phải khoảng trắng và ký tự trước nó là khoảng trắng (hoặc là đầu chuỗi):</p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;ctype.h&gt;
+
+int demTu(const char *s) {
+    int dem = 0;
+    for (int i = 0; s[i]; i++) {
+        if (!isspace((unsigned char)s[i]) &amp;&amp; (i == 0 || isspace((unsigned char)s[i - 1])))
+            dem++;
+    }
+    return dem;
+}
+
+int main() {
+    printf(&quot;%d\n&quot;, demTu(&quot;hoc lap trinh C&quot;));
+    printf(&quot;%d\n&quot;, demTu(&quot;   nhieu    dau   cach   &quot;));
+    printf(&quot;%d\n&quot;, demTu(&quot;&quot;));
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>4
+3
+0</pre></div>
+<h2>2. Đếm bằng strtok</h2>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+int main() {
+    char s[] = &quot;  mot  hai ba   bon &quot;;
+    int dem = 0;
+    for (char *p = strtok(s, &quot; \t\n&quot;); p; p = strtok(NULL, &quot; \t\n&quot;)) dem++;
+    printf(&quot;%d\n&quot;, dem);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>4</pre></div>
+<h2>3. Đếm số lần xuất hiện của mỗi từ</h2>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+int main() {
+    char s[] = &quot;an ba an hai ba an&quot;;
+    char tu[50][30];
+    int dem[50], n = 0;
+    for (char *p = strtok(s, &quot; &quot;); p; p = strtok(NULL, &quot; &quot;)) {
+        int i;
+        for (i = 0; i &lt; n; i++)
+            if (strcmp(tu[i], p) == 0) break;
+        if (i == n) {              // từ mới
+            strcpy(tu[n], p);
+            dem[n] = 0;
+            n++;
+        }
+        dem[i]++;
+    }
+    for (int i = 0; i &lt; n; i++) printf(&quot;%s: %d\n&quot;, tu[i], dem[i]);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>an: 3
+ba: 2
+hai: 1</pre></div>
+<h2>4. Bài tập</h2>
+<div class="exercise"><b>Bài 1: Nhập một dòng, in ra từ xuất hiện nhiều nhất (nếu bằng nhau, lấy từ xuất hiện trước).</b><details><summary>Xem lời giải</summary><pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+int main() {
+    char s[500], tu[100][50];
+    int dem[100], n = 0;
+    fgets(s, sizeof(s), stdin);
+    for (char *p = strtok(s, &quot; \n&quot;); p; p = strtok(NULL, &quot; \n&quot;)) {
+        int i;
+        for (i = 0; i &lt; n; i++) if (strcmp(tu[i], p) == 0) break;
+        if (i == n) { strcpy(tu[n], p); dem[n++] = 0; }
+        dem[i]++;
+    }
+    int best = 0;
+    for (int i = 1; i &lt; n; i++) if (dem[i] &gt; dem[best]) best = i;
+    printf(&quot;%s %d\n&quot;, tu[best], dem[best]);
+    return 0;
+}</code></pre>
+<div class="output input"><div class="output-label">INPUT</div><pre>c java c python java c</pre></div>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>c 3</pre></div></details></div>
+      <nav class="pager" id="pager"></nav>
+    </main>
+
+    <aside class="toc" id="toc"></aside>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="../assets/lessons.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

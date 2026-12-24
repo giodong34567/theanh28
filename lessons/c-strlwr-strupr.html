@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hàm strlwr() và strupr() | CodeViet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<!-- File này được sinh tự động từ content/c/c-strlwr-strupr.md. Sửa file .md rồi chạy: python3 tools/build.py -->
+<body data-course="c" data-slug="c-strlwr-strupr">
+  <header class="header">
+    <button class="icon-btn menu-btn" id="menu-btn" aria-label="Menu">☰</button>
+    <a class="logo" href="../index.html">Code<span>Viet</span></a>
+    <nav class="nav" id="nav"></nav>
+    <div class="header-right">
+      <input class="search" id="search" placeholder="Tìm bài học... (Enter)" />
+      <button class="icon-btn" id="theme-btn" aria-label="Đổi giao diện">Nền tối</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="article">
+      <div class="breadcrumb" id="breadcrumb"></div>
+      <h1>Hàm strlwr() và strupr()</h1>
+      <div class="meta"><span>3 phút đọc</span><span>24/12/2026</span></div>
+<p><code>strlwr(s)</code> chuyển cả chuỗi thành <b>chữ thường</b>, <code>strupr(s)</code> chuyển thành <b>chữ hoa</b>. Hai hàm này rất tiện nhưng có một điểm quan trọng cần biết.</p>
+      <div class="toc-inline" id="toc-inline"></div>
+<h2>1. Không phải hàm chuẩn</h2>
+<p><code>strlwr</code> và <code>strupr</code> <b>không thuộc chuẩn C</b>. Chúng chỉ có trên một số trình biên dịch Windows (Dev-C++, Code::Blocks với MinGW, Visual Studio):</p>
+<pre><code class="language-c">#include &lt;string.h&gt;
+
+char s[] = &quot;Hello World&quot;;
+strupr(s);   // &quot;HELLO WORLD&quot;   (chỉ chạy trên Windows)
+strlwr(s);   // &quot;hello world&quot;</code></pre>
+<p>Trên Linux, macOS hoặc các trang chấm bài online dùng GCC, code trên sẽ <b>báo lỗi</b> không tìm thấy hàm.</p>
+<h2>2. Tự viết hàm thay thế</h2>
+<p>Cách an toàn là tự viết bằng <code>tolower</code> / <code>toupper</code> trong <code>ctype.h</code>, chạy được ở mọi nơi:</p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;ctype.h&gt;
+
+void chuThuong(char *s) {
+    for (int i = 0; s[i]; i++) s[i] = tolower((unsigned char)s[i]);
+}
+
+void chuHoa(char *s) {
+    for (int i = 0; s[i]; i++) s[i] = toupper((unsigned char)s[i]);
+}
+
+int main() {
+    char s[] = &quot;Lap Trinh C 2026&quot;;
+    chuHoa(s);
+    printf(&quot;%s\n&quot;, s);
+    chuThuong(s);
+    printf(&quot;%s\n&quot;, s);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>LAP TRINH C 2026
+lap trinh c 2026</pre></div>
+<p>Các ký tự không phải chữ cái (số, dấu cách) được giữ nguyên.</p>
+<h2>3. Viết hoa chữ cái đầu mỗi từ</h2>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;ctype.h&gt;
+
+int main() {
+    char s[] = &quot;hoc lap TRINH c&quot;;
+    for (int i = 0; s[i]; i++) {
+        if (i == 0 || s[i - 1] == &#x27; &#x27;) s[i] = toupper((unsigned char)s[i]);
+        else s[i] = tolower((unsigned char)s[i]);
+    }
+    printf(&quot;%s\n&quot;, s);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>Hoc Lap Trinh C</pre></div>
+<p>Kỹ thuật này được dùng trong bài <a href="c-chuan-hoa-ten-email.html">Chuẩn hóa tên</a>.</p>
+<div class="callout tip"><div class="callout-title">Vì sao ép kiểu <code>(unsigned char)</code>?</div><p>Với ký tự có mã lớn hơn 127 (ví dụ chữ có dấu UTF-8), <code>char</code> có thể mang giá trị âm. Truyền số âm vào <code>tolower</code> là hành vi không xác định, nên ép sang <code>unsigned char</code> cho an toàn.</p></div>
+      <nav class="pager" id="pager"></nav>
+    </main>
+
+    <aside class="toc" id="toc"></aside>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="../assets/lessons.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

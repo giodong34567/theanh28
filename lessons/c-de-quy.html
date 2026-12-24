@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hàm đệ quy | CodeViet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<!-- File này được sinh tự động từ content/c/c-de-quy.md. Sửa file .md rồi chạy: python3 tools/build.py -->
+<body data-course="c" data-slug="c-de-quy">
+  <header class="header">
+    <button class="icon-btn menu-btn" id="menu-btn" aria-label="Menu">☰</button>
+    <a class="logo" href="../index.html">Code<span>Viet</span></a>
+    <nav class="nav" id="nav"></nav>
+    <div class="header-right">
+      <input class="search" id="search" placeholder="Tìm bài học... (Enter)" />
+      <button class="icon-btn" id="theme-btn" aria-label="Đổi giao diện">Nền tối</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="article">
+      <div class="breadcrumb" id="breadcrumb"></div>
+      <h1>Hàm đệ quy</h1>
+      <div class="meta"><span>3 phút đọc</span><span>24/12/2026</span></div>
+<p><b>Đệ quy</b> là khi một hàm <b>gọi lại chính nó</b>. Đệ quy giúp giải quyết những bài toán có thể chia thành bài toán nhỏ hơn cùng dạng.</p>
+      <div class="toc-inline" id="toc-inline"></div>
+<h2>1. Cấu trúc hàm đệ quy</h2>
+<p>Mỗi hàm đệ quy cần hai phần:</p>
+<ul><li><b>Trường hợp cơ sở</b> (base case): bài toán đủ nhỏ để trả lời ngay, giúp đệ quy dừng lại.</li><li><b>Lời gọi đệ quy</b>: đưa bài toán về bài toán nhỏ hơn.</li></ul>
+<h2>2. Ví dụ: giai thừa</h2>
+<p>n! = n × (n-1)!, và 0! = 1.</p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+long long giaiThua(int n) {
+    if (n == 0) return 1;           // trường hợp cơ sở
+    return n * giaiThua(n - 1);     // lời gọi đệ quy
+}
+
+int main() {
+    printf(&quot;%lld\n&quot;, giaiThua(5));
+    printf(&quot;%lld\n&quot;, giaiThua(20));
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>120
+2432902008176640000</pre></div>
+<p>Quá trình tính <code>giaiThua(4)</code>:</p>
+<pre><code class="language-text">giaiThua(4) = 4 * giaiThua(3)
+            = 4 * 3 * giaiThua(2)
+            = 4 * 3 * 2 * giaiThua(1)
+            = 4 * 3 * 2 * 1 * giaiThua(0)
+            = 4 * 3 * 2 * 1 * 1 = 24</code></pre>
+<h2>3. Ví dụ: tổng chữ số</h2>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int tongChuSo(int n) {
+    if (n &lt; 10) return n;
+    return n % 10 + tongChuSo(n / 10);
+}
+
+int main() {
+    printf(&quot;%d\n&quot;, tongChuSo(98765));
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>35</pre></div>
+<h2>4. Ví dụ: Fibonacci đệ quy</h2>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int fibo(int n) {
+    if (n &lt;= 1) return n;
+    return fibo(n - 1) + fibo(n - 2);
+}
+
+int main() {
+    for (int i = 0; i &lt;= 10; i++) printf(&quot;%d &quot;, fibo(i));
+    printf(&quot;\n&quot;);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>0 1 1 2 3 5 8 13 21 34 55</pre></div>
+<div class="callout warn"><div class="callout-title">Đệ quy có thể rất chậm</div><p><code>fibo(n)</code> gọi lại <code>fibo(n-2)</code> nhiều lần, số lời gọi tăng theo cấp số nhân. Với n = 45, chương trình chạy rất lâu. Hãy dùng <a href="c-fibonacci.html">vòng lặp</a> cho bài này.</p></div>
+<h2>5. Ngăn xếp lời gọi</h2>
+<p>Mỗi lời gọi hàm chiếm một phần bộ nhớ trên <b>stack</b>. Nếu đệ quy quá sâu (ví dụ hàng triệu tầng) hoặc <b>quên trường hợp cơ sở</b>, chương trình bị lỗi <b>stack overflow</b> và dừng đột ngột.</p>
+<h2>6. Bài tập</h2>
+<div class="exercise"><b>Bài 1: Viết hàm đệ quy tính a mũ n (n ≥ 0) theo cách nhanh: a^n = (a^(n/2))² nếu n chẵn.</b><details><summary>Xem lời giải</summary><pre><code class="language-c">#include &lt;stdio.h&gt;
+
+long long luyThua(long long a, int n) {
+    if (n == 0) return 1;
+    long long half = luyThua(a, n / 2);
+    if (n % 2 == 0) return half * half;
+    return half * half * a;
+}
+
+int main() {
+    printf(&quot;%lld\n&quot;, luyThua(2, 30));
+    printf(&quot;%lld\n&quot;, luyThua(3, 13));
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>1073741824
+1594323</pre></div>
+<p>Cách này chỉ cần khoảng log(n) lời gọi thay vì n.</p></details></div>
+      <nav class="pager" id="pager"></nav>
+    </main>
+
+    <aside class="toc" id="toc"></aside>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="../assets/lessons.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

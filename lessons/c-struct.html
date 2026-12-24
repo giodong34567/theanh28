@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Struct - Kiểu cấu trúc | CodeViet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<!-- File này được sinh tự động từ content/c/c-struct.md. Sửa file .md rồi chạy: python3 tools/build.py -->
+<body data-course="c" data-slug="c-struct">
+  <header class="header">
+    <button class="icon-btn menu-btn" id="menu-btn" aria-label="Menu">☰</button>
+    <a class="logo" href="../index.html">Code<span>Viet</span></a>
+    <nav class="nav" id="nav"></nav>
+    <div class="header-right">
+      <input class="search" id="search" placeholder="Tìm bài học... (Enter)" />
+      <button class="icon-btn" id="theme-btn" aria-label="Đổi giao diện">Nền tối</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="article">
+      <div class="breadcrumb" id="breadcrumb"></div>
+      <h1>Struct - Kiểu cấu trúc</h1>
+      <div class="meta"><span>3 phút đọc</span><span>24/12/2026</span></div>
+<p><b>Struct</b> (cấu trúc) cho phép gom nhiều dữ liệu <b>khác kiểu</b> liên quan đến nhau thành một kiểu mới. Ví dụ một sinh viên có mã, tên, tuổi, điểm: thay vì 4 biến rời rạc, ta tạo kiểu <code>SinhVien</code>.</p>
+      <div class="toc-inline" id="toc-inline"></div>
+<h2>1. Định nghĩa struct</h2>
+<pre><code class="language-c">struct SinhVien {
+    char ma[10];
+    char ten[50];
+    int tuoi;
+    double diem;
+};</code></pre>
+<p>Mỗi thành phần bên trong gọi là một <b>trường</b> (field, member). Nhớ dấu <code>;</code> sau dấu <code>}</code>.</p>
+<h2>2. Khai báo và truy cập</h2>
+<p>Dùng toán tử <b>chấm</b> <code>.</code> để truy cập trường:</p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+struct SinhVien {
+    char ma[10];
+    char ten[50];
+    int tuoi;
+    double diem;
+};
+
+int main() {
+    struct SinhVien a = {&quot;SV01&quot;, &quot;Nguyen Van An&quot;, 19, 8.5};
+    struct SinhVien b;
+    strcpy(b.ma, &quot;SV02&quot;);
+    strcpy(b.ten, &quot;Tran Thi Binh&quot;);
+    b.tuoi = 20;
+    b.diem = 9.0;
+
+    printf(&quot;%s | %s | %d | %.1f\n&quot;, a.ma, a.ten, a.tuoi, a.diem);
+    printf(&quot;%s | %s | %d | %.1f\n&quot;, b.ma, b.ten, b.tuoi, b.diem);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>SV01 | Nguyen Van An | 19 | 8.5
+SV02 | Tran Thi Binh | 20 | 9.0</pre></div>
+<div class="callout"><div class="callout-title">Gán chuỗi trong struct</div><p>Trường kiểu mảng ký tự không gán được bằng <code>=</code> sau khi khai báo, phải dùng <code>strcpy</code>. Tuy nhiên gán <b>cả struct</b> thì được: <code>b = a;</code> sao chép toàn bộ các trường.</p></div>
+<h2>3. Dùng typedef cho gọn</h2>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+typedef struct {
+    int x, y;
+} Diem;
+
+int main() {
+    Diem a = {3, 4};
+    Diem b = a;          // sao chép toàn bộ
+    b.x = 10;
+    printf(&quot;a = (%d, %d)\n&quot;, a.x, a.y);
+    printf(&quot;b = (%d, %d)\n&quot;, b.x, b.y);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>a = (3, 4)
+b = (10, 4)</pre></div>
+<h2>4. Nhập xuất struct bằng hàm</h2>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+typedef struct {
+    char ten[50];
+    int tuoi;
+    double diem;
+} SinhVien;
+
+SinhVien nhap() {
+    SinhVien sv;
+    fgets(sv.ten, sizeof(sv.ten), stdin);
+    sv.ten[strcspn(sv.ten, &quot;\n&quot;)] = &#x27;\0&#x27;;
+    scanf(&quot;%d %lf&quot;, &amp;sv.tuoi, &amp;sv.diem);
+    return sv;
+}
+
+void in(SinhVien sv) {
+    printf(&quot;%s, %d tuoi, diem %.2f\n&quot;, sv.ten, sv.tuoi, sv.diem);
+}
+
+int main() {
+    SinhVien sv = nhap();
+    in(sv);
+    return 0;
+}</code></pre>
+<div class="output input"><div class="output-label">INPUT</div><pre>Le Hoang Nam
+21 7.75</pre></div>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>Le Hoang Nam, 21 tuoi, diem 7.75</pre></div>
+<h2>5. Struct lồng nhau</h2>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+typedef struct {
+    int ngay, thang, nam;
+} Ngay;
+
+typedef struct {
+    char ten[50];
+    Ngay sinh;
+} Nguoi;
+
+int main() {
+    Nguoi p = {&quot;Mai&quot;, {15, 8, 2005}};
+    printf(&quot;%s sinh ngay %02d/%02d/%d\n&quot;, p.ten, p.sinh.ngay, p.sinh.thang, p.sinh.nam);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>Mai sinh ngay 15/08/2005</pre></div>
+<h2>6. Bài tập</h2>
+<div class="exercise"><b>Bài 1: Định nghĩa struct <code>PhanSo</code> gồm tử và mẫu. Viết hàm cộng hai phân số và rút gọn kết quả.</b><details><summary>Xem lời giải</summary><pre><code class="language-c">#include &lt;stdio.h&gt;
+
+typedef struct { int tu, mau; } PhanSo;
+
+int ucln(int a, int b) {
+    while (b) { int r = a % b; a = b; b = r; }
+    return a &lt; 0 ? -a : a;
+}
+
+PhanSo cong(PhanSo a, PhanSo b) {
+    PhanSo c = {a.tu * b.mau + b.tu * a.mau, a.mau * b.mau};
+    int g = ucln(c.tu, c.mau);
+    c.tu /= g;
+    c.mau /= g;
+    return c;
+}
+
+int main() {
+    PhanSo a = {1, 6}, b = {1, 3};
+    PhanSo c = cong(a, b);
+    printf(&quot;%d/%d\n&quot;, c.tu, c.mau);
+    return 0;
+}</code></pre>
+<div class="output output"><div class="output-label">OUTPUT</div><pre>1/2</pre></div></details></div>
+      <nav class="pager" id="pager"></nav>
+    </main>
+
+    <aside class="toc" id="toc"></aside>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="../assets/lessons.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

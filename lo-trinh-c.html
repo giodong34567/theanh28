@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lộ trình học C từ con số 0 | CodeViet</title>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body data-page="roadmap">
+  <header class="header">
+    <a class="logo" href="index.html">Code<span>Viet</span></a>
+    <nav class="nav" id="nav"></nav>
+    <div class="header-right">
+      <button class="icon-btn" id="theme-btn" aria-label="Đổi giao diện">Nền tối</button>
+    </div>
+  </header>
+
+  <main class="roadmap">
+    <section class="hero">
+      <h1>Lộ trình học <span style="color:var(--primary)">C</span> từ con số 0</h1>
+      <p>Từ người chưa biết gì lên mức trung bình trong khoảng <b>10-12 tuần</b>, mỗi ngày 1-1,5 tiếng.</p>
+    </section>
+
+    <div class="progress-card">
+      <div class="progress-head">
+        <b>Tiến độ của bạn</b>
+        <span id="progress-text">0 / 0 bài</span>
+      </div>
+      <div class="progress-bar"><div id="progress-fill"></div></div>
+      <small>Tích vào ô bên cạnh mỗi bài khi học xong. Tiến độ được lưu trên trình duyệt này.</small>
+    </div>
+
+    <ol class="timeline" id="timeline"></ol>
+
+    <section class="roadmap-extra">
+      <h2>Thế nào là "mức trung bình"?</h2>
+      <ul>
+        <li>Đọc đề xong biết nên dùng vòng lặp, mảng, struct hay hàm nào.</li>
+        <li>Tự sửa được hầu hết lỗi biên dịch và lỗi logic.</li>
+        <li>Làm được bài mức Easy đến Medium trên các trang luyện tập (Codeforces Div 3 bài A-B, HackerRank C).</li>
+        <li>Hiểu con trỏ đủ để không sợ nó.</li>
+      </ul>
+
+      <h2>Thói quen nên giữ</h2>
+      <ol>
+        <li><b>Gõ lại code, đừng copy.</b></li>
+        <li><b>Đoán kết quả trước khi chạy</b>, rồi chạy để đối chiếu.</li>
+        <li><b>Mỗi ngày ít nhất 2-3 bài</b>, đều đặn quan trọng hơn học dồn.</li>
+        <li><b>Bí quá 30 phút thì xem gợi ý</b>, nhưng sau đó phải tự viết lại từ đầu.</li>
+        <li><b>Ôn lại cuối mỗi tuần:</b> làm lại 2-3 bài khó nhất của tuần đó.</li>
+      </ol>
+
+      <h2>Sau mức trung bình</h2>
+      <div class="grid">
+        <div class="card"><h3>Cấu trúc dữ liệu & giải thuật</h3>Danh sách liên kết, stack, queue, cây, đồ thị.</div>
+        <div class="card"><h3>C++ và STL</h3>Phù hợp nếu bạn muốn thi lập trình. <a href="lessons/cpp-gioi-thieu.html">Bắt đầu khóa C++ →</a></div>
+        <div class="card"><h3>Nhúng / hệ thống</h3>Arduino, vi điều khiển, lập trình trên Linux.</div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">© 2026 CodeViet</footer>
+
+  <script src="assets/lessons.js"></script>
+  <script>
+    // Mỗi giai đoạn gồm các chương (chỉ số chương trong khóa C, tính từ 0, theo assets/lessons.js)
+    const STAGES = [
+      {
+        name: "Làm quen", weeks: "Tuần 1", chapters: [0],
+        goal: "Cài được công cụ, viết và chạy được chương trình đầu tiên.",
+        practice: "Cài Code::Blocks hoặc VS Code + GCC. Cố tình xóa dấu <code>;</code> hoặc gõ sai tên hàm để tập đọc thông báo lỗi.",
+        done: "Tự viết được chương trình in ra vài dòng mà không cần nhìn mẫu.",
+      },
+      {
+        name: "Nền tảng cú pháp", weeks: "Tuần 2-3", chapters: [1, 2],
+        goal: "Làm việc được với dữ liệu và nhập xuất.",
+        practice: "Khoảng 20 bài: chu vi và diện tích, chẵn lẻ, năm nhuận, xếp loại học lực, phương trình bậc 1 và bậc 2, máy tính bỏ túi bằng <code>switch</code>. Riêng <code>goto</code> chỉ cần đọc cho biết.",
+        done: "Hiểu vì sao <code>7 / 2 = 3</code>, khi nào dùng <code>long long</code>, và không còn nhầm <code>=</code> với <code>==</code>.",
+      },
+      {
+        name: "Vòng lặp và hàm", weeks: "Tuần 4-5", chapters: [3, 4], key: true,
+        goal: "Có tư duy lặp và biết chia nhỏ bài toán. Đây là giai đoạn quan trọng nhất.",
+        practice: "Khoảng 30 bài: in hình tam giác bằng dấu <code>*</code>, đếm và tính tổng chữ số, đảo ngược số, liệt kê số nguyên tố, phân tích thừa số nguyên tố. Mỗi bài nên viết thành một hàm riêng.",
+        done: "Tự chạy tay được vòng lặp lồng nhau trên giấy, và biết vì sao chỉ cần duyệt đến √n.",
+        project: "Trò chơi đoán số, hoặc chương trình menu chọn chức năng (máy tính, kiểm tra số nguyên tố…).",
+      },
+      {
+        name: "Mảng và đệ quy", weeks: "Tuần 6-7", chapters: [5, 6, 9],
+        goal: "Xử lý được nhiều dữ liệu cùng lúc.",
+        practice: "Khoảng 30 bài: tìm max/min, đếm tần suất, đảo mảng, sắp xếp nổi bọt, tổng dồn (prefix sum), dãy con dài nhất, nhân ma trận.",
+        done: "Không còn truy cập ra ngoài mảng, và biết lúc nào nên dùng mảng đánh dấu.",
+      },
+      {
+        name: "Con trỏ và chuỗi", weeks: "Tuần 8-9", chapters: [7, 10], key: true,
+        goal: "Hiểu bộ nhớ hoạt động thế nào. Đây là phần khó nhất của C.",
+        practice: "Khoảng 25 bài: hàm hoán vị hai số, mảng động, đếm từ, xâu đối xứng, chuẩn hóa họ tên, tạo email từ họ tên.",
+        done: "Giải thích được vì sao <code>scanf</code> cần dấu <code>&amp;</code>, vì sao không so sánh chuỗi bằng <code>==</code>, và luôn nhớ <code>free</code> bộ nhớ đã cấp phát.",
+        tip: "Nếu thấy con trỏ khó hiểu, hãy vẽ sơ đồ bộ nhớ ra giấy (ô nhớ, địa chỉ, mũi tên). Gần như ai học con trỏ cũng phải vẽ.",
+      },
+      {
+        name: "Struct, sắp xếp, file", weeks: "Tuần 10-11", chapters: [8, 11, 12],
+        goal: "Viết được chương trình quản lý dữ liệu hoàn chỉnh.",
+        practice: "Sắp xếp và tìm kiếm danh sách sinh viên, sản phẩm. Đọc dữ liệu từ file, lọc rồi ghi ra file mới.",
+        done: "Tự đọc được danh sách struct từ file, sắp xếp theo nhiều tiêu chí và ghi kết quả ra file.",
+      },
+      {
+        name: "Dự án tốt nghiệp", weeks: "Tuần 12", chapters: [],
+        goal: "Tự làm chương trình <b>Quản lý sinh viên</b> mà không cần xem lời giải.",
+        project: "<ul><li>Menu: thêm, sửa, xóa, tìm kiếm theo mã hoặc tên</li><li>Sắp xếp theo điểm, rồi theo tên</li><li>Thống kê: điểm trung bình, số sinh viên trượt</li><li>Lưu danh sách ra file và đọc lại khi mở chương trình</li></ul>",
+        done: "Làm xong dự án này là bạn đã đạt mức trung bình.",
+      },
+    ];
+
+    const course = COURSES.find(c => c.id === "c");
+    const KEY = "done-lessons";
+    const done = new Set(JSON.parse(localStorage.getItem(KEY) || "[]"));
+    const allSlugs = [];
+
+    document.getElementById("timeline").innerHTML = STAGES.map((st, i) => {
+      const lessons = st.chapters.flatMap(ci => course.chapters[ci].lessons.filter(l => !l.draft));
+      allSlugs.push(...lessons.map(l => l.slug));
+      const chapterNames = st.chapters.map(ci => `Chương ${ci + 1}: ${course.chapters[ci].title}`).join(" · ");
+      return `<li class="stage${st.key ? " key" : ""}">
+        <div class="stage-dot">${i + 1}</div>
+        <div class="stage-body">
+          <div class="stage-head">
+            <h2>Giai đoạn ${i + 1}: ${st.name}</h2>
+            <span class="badge">${st.weeks}</span>${st.key ? '<span class="badge hot">Quan trọng</span>' : ""}
+          </div>
+          <p class="goal"><b>Mục tiêu:</b> ${st.goal}</p>
+          ${chapterNames ? `<p class="chapters">${chapterNames}</p>` : ""}
+          ${lessons.length ? `<ul class="lesson-check">${lessons.map(l => `
+            <li><label><input type="checkbox" data-slug="${l.slug}"${done.has(l.slug) ? " checked" : ""}>
+            <a href="lessons/${l.slug}.html">${l.title}</a></label></li>`).join("")}</ul>` : ""}
+          ${st.practice ? `<p><b>Luyện tập:</b> ${st.practice}</p>` : ""}
+          ${st.tip ? `<div class="callout tip"><div class="callout-title">Mẹo</div>${st.tip}</div>` : ""}
+          ${st.project ? `<div class="callout"><div class="callout-title">${lessons.length ? "Mini project" : "Yêu cầu"}</div>${st.project}</div>` : ""}
+          <p class="done-when"><b>Đạt khi:</b> ${st.done}</p>
+        </div></li>`;
+    }).join("");
+
+    function updateProgress() {
+      const n = allSlugs.filter(s => done.has(s)).length;
+      document.getElementById("progress-text").textContent = `${n} / ${allSlugs.length} bài`;
+      document.getElementById("progress-fill").style.width = (allSlugs.length ? n / allSlugs.length * 100 : 0) + "%";
+    }
+    document.querySelectorAll(".lesson-check input").forEach(cb => cb.addEventListener("change", () => {
+      cb.checked ? done.add(cb.dataset.slug) : done.delete(cb.dataset.slug);
+      localStorage.setItem(KEY, JSON.stringify([...done]));
+      updateProgress();
+    }));
+    updateProgress();
+  </script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
