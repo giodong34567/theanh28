@@ -1,4 +1,4 @@
-# CodeViet: web dạy lập trình (HTML/CSS/JS thuần)
+# TheAnh28: web dạy lập trình (HTML/CSS/JS thuần)
 
 ## Chạy thử
 Mở thẳng `index.html` bằng trình duyệt, hoặc chạy server: `python3 -m http.server 8000` rồi vào http://localhost:8000

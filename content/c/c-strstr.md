@@ -9,7 +9,7 @@ title: Hàm strstr()
 #include <string.h>
 
 int main() {
-    char s[] = "hoc lap trinh C tai CodeViet";
+    char s[] = "hoc lap trinh C tai TheAnh28";
     char *p = strstr(s, "trinh");
     if (p != NULL) {
         printf("Tim thay tai vi tri %ld\n", (long)(p - s));
@@ -21,7 +21,7 @@ int main() {
 ```
 ```output
 Tim thay tai vi tri 8
-Phan con lai: trinh C tai CodeViet
+Phan con lai: trinh C tai TheAnh28
 Khong co Java
 ```
 Lấy vị trí bằng cách trừ hai con trỏ: `p - s`.

@@ -39,7 +39,7 @@ Doc 6 so, tong = 105
 
 int main() {
     FILE *f = fopen("vanban.txt", "w");
-    fprintf(f, "Hoc lap trinh C\nthat la thu vi\n\nCodeViet\n");
+    fprintf(f, "Hoc lap trinh C\nthat la thu vi\n\nTheAnh28\n");
     fclose(f);
 
     f = fopen("vanban.txt", "r");

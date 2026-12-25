@@ -34,7 +34,7 @@ Mọi thứ nằm giữa `/*` và `*/` là chú thích, có thể kéo dài nhi�
 ```c
 /*
    Chương trình tính diện tích hình chữ nhật
-   Tác giả: CodeViet
+   Tác giả: TheAnh28
 */
 #include <stdio.h>
 

@@ -2,7 +2,7 @@
 // Thêm bài mới: tạo file trong /lessons rồi khai báo ở đây.
 // Thứ tự trong mảng = thứ tự "Bài trước / Bài tiếp".
 window.SITE = {
-  name: "CodeViet",
+  name: "TheAnh28",
   tagline: "Học lập trình từ con số 0",
 };
 

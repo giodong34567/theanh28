@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hàm strstr() | CodeViet</title>
+  <title>Hàm strstr() | TheAnh28</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../assets/style.css" />
@@ -12,7 +12,7 @@
 <body data-course="c" data-slug="c-strstr">
   <header class="header">
     <button class="icon-btn menu-btn" id="menu-btn" aria-label="Menu">☰</button>
-    <a class="logo" href="../index.html">Code<span>Viet</span></a>
+    <a class="logo" href="../index.html">TheAnh<span>28</span></a>
     <nav class="nav" id="nav"></nav>
     <div class="header-right">
       <input class="search" id="search" placeholder="Tìm bài học... (Enter)" />
@@ -34,7 +34,7 @@
 #include &lt;string.h&gt;
 
 int main() {
-    char s[] = &quot;hoc lap trinh C tai CodeViet&quot;;
+    char s[] = &quot;hoc lap trinh C tai TheAnh28&quot;;
     char *p = strstr(s, &quot;trinh&quot;);
     if (p != NULL) {
         printf(&quot;Tim thay tai vi tri %ld\n&quot;, (long)(p - s));
@@ -44,7 +44,7 @@ int main() {
     return 0;
 }</code></pre>
 <div class="output output"><div class="output-label">OUTPUT</div><pre>Tim thay tai vi tri 8
-Phan con lai: trinh C tai CodeViet
+Phan con lai: trinh C tai TheAnh28
 Khong co Java</pre></div>
 <p>Lấy vị trí bằng cách trừ hai con trỏ: <code>p - s</code>.</p>
 <h2>2. Đếm số lần xuất hiện</h2>
